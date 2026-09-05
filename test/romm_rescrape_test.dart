@@ -183,15 +183,19 @@ void main() {
 
   test('RomM\'s info replaces what the game had, column by column', () async {
     await link(42);
-    await ScraperRepository.saveGameMetadata({
-      'filename': _file,
-      'real_name': 'Old name',
-      'description_en': 'Old description.',
-      'developer': 'Old developer',
-      'publisher': 'Old publisher',
-      'description_fr': 'Description en français.',
-      'esde_media_subdir': 'snes/sub',
-    }, 'snes');
+    await ScraperRepository.saveGameMetadata(
+      {
+        'filename': _file,
+        'real_name': 'Old name',
+        'description_en': 'Old description.',
+        'developer': 'Old developer',
+        'publisher': 'Old publisher',
+        'description_fr': 'Description en français.',
+        'esde_media_subdir': 'snes/sub',
+      },
+      'snes',
+      source: MetadataSource.romm,
+    );
 
     expect(await rescrape(), RommRescrapeOutcome.done);
 
@@ -300,10 +304,11 @@ void main() {
   test('an entry RomM never identified (no info, no art) changes nothing '
       'and is a failure', () async {
     await link(42);
-    await ScraperRepository.saveGameMetadata({
-      'filename': _file,
-      'real_name': 'Kept',
-    }, 'snes');
+    await ScraperRepository.saveGameMetadata(
+      {'filename': _file, 'real_name': 'Kept'},
+      'snes',
+      source: MetadataSource.romm,
+    );
     // As RomM serves one: a file-made name, default values, even a cover.
     service.detail = {
       'is_identified': false,
@@ -341,10 +346,11 @@ void main() {
     'RomM fails to answer: a failure, and the game keeps what it had',
     () async {
       await link(42);
-      await ScraperRepository.saveGameMetadata({
-        'filename': _file,
-        'real_name': 'Kept',
-      }, 'snes');
+      await ScraperRepository.saveGameMetadata(
+        {'filename': _file, 'real_name': 'Kept'},
+        'snes',
+        source: MetadataSource.romm,
+      );
       service.detail = null;
 
       expect(await rescrape(), RommRescrapeOutcome.failed);
@@ -408,6 +414,7 @@ void main() {
       await ScraperRepository.saveGameMetadata(
         {'filename': _file, 'real_name': 'Old', 'esde_imported': 1},
         'snes',
+        source: MetadataSource.esde,
         isFullyScraped: true,
       );
 
