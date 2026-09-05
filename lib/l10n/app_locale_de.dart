@@ -1819,4 +1819,27 @@ const Map<String, dynamic> appLocaleDe = {
   AppLocale.rommFetchMetadataReplaceOption: 'Alles ersetzen',
   AppLocale.rommFetchMetadataReplaced:
       '{count} Felder und {media} Artworks von RomM ersetzt',
+  AppLocale.rommSystemFetchAction: 'Metadaten von RomM abrufen',
+  AppLocale.rommSystemFetchActionSubtitle: 'Lücken füllen oder Metadaten und Artwork aller verknüpften Spiele dieses Systems ersetzen',
+  AppLocale.rommSystemFetchRequiresConnection:
+      'Mit RomM verbinden, um diese Aktion zu aktivieren',
+  AppLocale.rommSystemFetchRowRunning:
+      'Abruf {done}/{total} — drücken zum Abbrechen',
+  AppLocale.rommSystemFetchChooserTitle:
+      'Metadaten von RomM für {system} abrufen',
+  AppLocale.rommSystemFetchModeFillGaps: 'Lücken füllen (empfohlen)',
+  AppLocale.rommSystemFetchModeFillGapsHint: 'Nur leere Felder und fehlendes Artwork werden geschrieben. Vorhandene Daten bleiben erhalten.',
+  AppLocale.rommSystemFetchModeReplace: 'Alles ersetzen',
+  AppLocale.rommSystemFetchModeReplaceWarning: 'Überschreibt jedes Feld und jede Artwork-Datei. Nicht-englische Beschreibungen werden gelöscht und RomM liefert keinen Publisher.',
+  AppLocale.rommSystemFetchStarted:
+      'RomM-Metadaten für {system} werden im Hintergrund abgerufen',
+  AppLocale.rommSystemFetchPreparing:
+      'RomM-Metadatenabruf für {system} wird vorbereitet…',
+  AppLocale.rommSystemFetchProgress:
+      'RomM-Metadaten für {system} werden abgerufen: {done}/{total}',
+  AppLocale.rommSystemFetchSummary: 'RomM-Metadaten für {system}: {linked} verknüpft, {filled} gefüllt, {replaced} ersetzt, {unlinked} nicht verknüpft übersprungen, {notFound} nicht gefunden, {failed} fehlgeschlagen',
+  AppLocale.rommSystemFetchCancelled: 'Abgebrochen — {summary}',
+  AppLocale.rommSystemFetchBusy: 'Für {system} läuft bereits ein RomM-Metadatenabruf. Warte, bis er abgeschlossen ist, und versuche es erneut.',
+  AppLocale.rommSystemFetchFailedToStart:
+      'RomM-Metadaten für {system} konnten nicht abgerufen werden: {error}',
 };

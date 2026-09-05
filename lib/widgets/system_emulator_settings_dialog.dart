@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'package:provider/provider.dart';
 import '../constants/system_folder_names.dart';
 import '../models/core_emulator_model.dart';
 import '../models/database_game_model.dart';
+import '../models/romm_metadata_fetch.dart';
 import '../models/standalone_emulator_model.dart';
 import '../themes/corner_radii.dart';
 import 'neo_glass.dart';
@@ -20,14 +22,19 @@ import 'system_emulator_settings_dialog/executable_picker_button.dart';
 import 'system_emulator_settings_dialog/models/emulator_list_item.dart';
 import '../models/system_model.dart';
 import '../providers/discovery_provider.dart';
+import '../providers/file_provider.dart';
+import '../providers/romm_provider.dart';
+import '../providers/scraping_provider.dart';
 import '../providers/sqlite_config_provider.dart';
 import '../providers/sqlite_database_provider.dart';
 import '../repositories/system_repository.dart';
 import '../repositories/emulator_repository.dart';
 import '../repositories/game_repository.dart';
+import '../repositories/romm_save_map_repository.dart';
 import '../services/config_service.dart';
+import '../services/global_notification_service.dart';
 import '../services/launch_display_service.dart';
-
+import '../services/romm/romm_metadata_fetch.dart';
 import 'package:neostation/services/logger_service.dart';
 
 import '../utils/gamepad_nav.dart';
@@ -46,11 +53,13 @@ import '../utils/image_utils.dart';
 import '../services/permission_service.dart';
 import '../widgets/tv_directory_picker.dart';
 import '../utils/user_data_move_guard.dart';
+import 'romm_system_fetch_mode_dialog.dart';
 
 part 'system_emulator_settings_dialog/gamepad_nav.dart';
 part 'system_emulator_settings_dialog/row_builders.dart';
 part 'system_emulator_settings_dialog/chrome.dart';
 part 'system_emulator_settings_dialog/tabs.dart';
+part 'system_emulator_settings_dialog/romm_fetch.dart';
 
 /// Steam-style dialog to configure emulators/cores for a system
 class SystemEmulatorSettingsDialog extends StatefulWidget {
@@ -92,7 +101,8 @@ class _SystemEmulatorSettingsDialogState
   // 0: Prefer filename, 1: Hide ext, 2: (), 3: [], 4: Recursive (only when
   // [_offersRecursiveScan]), 5: Show subfolders (only when
   // [_offersSubfolderView]), 6: Open games on the secondary screen (only when
-  // [_offersLaunchDisplay]).
+  // [_offersLaunchDisplay]), then "Fetch metadata from RomM" at
+  // [_rommFetchIndex] (only when [_offersRommFetch]).
   late int _totalGeneralItems;
 
   /// Index of the "Open games on secondary screen" row in the General tab.
@@ -142,12 +152,12 @@ class _SystemEmulatorSettingsDialogState
     // 'favorites', 'collections', a single collection) own none, and a
     // collection's id has no `app_systems` row for the setting to be written
     // against at all.
-    _totalGeneralItems = _baseGeneralItems;
+    _totalGeneralItems = _computeTotalGeneralItems();
 
     _generalScrollController = ScrollController();
     _hiddenScrollController = ScrollController();
     _generalItemKeys = List.generate(
-      _launchDisplayIndex + 1,
+      _launchDisplayIndex + 2,
       (index) => GlobalKey(
         debugLabel:
             'general_item_${_system.folderName}_${index}_${identityHashCode(this)}',
@@ -178,9 +188,14 @@ class _SystemEmulatorSettingsDialogState
     setState(() {
       _hasSecondaryDisplay = true;
       _openOnSecondary = display == LaunchDisplay.secondary;
-      _totalGeneralItems = _baseGeneralItems + (_offersLaunchDisplay ? 1 : 0);
+      _totalGeneralItems = _computeTotalGeneralItems();
     });
   }
+
+  int _computeTotalGeneralItems() =>
+      _baseGeneralItems +
+      (_offersLaunchDisplay ? 1 : 0) +
+      (_offersRommFetch ? 1 : 0);
 
   /// General-tab rows that do not depend on the display lookup.
   int get _baseGeneralItems =>
@@ -421,6 +436,21 @@ class _SystemEmulatorSettingsDialogState
   bool get _offersSubfolderView =>
       !SystemFolderNames.subfolderViewExcluded.contains(_system.folderName) &&
       !SystemFolderNames.isCollection(_system.folderName);
+
+  /// Whether this system offers the "Fetch metadata from RomM" row.
+  ///
+  /// Only a hardware system has games of its own to link: the aggregate
+  /// libraries would fetch every system's games under the wrong folder, and
+  /// the Android apps grid has no ROMs to link at all.
+  // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Per-System Fetch Pass"
+  bool get _offersRommFetch =>
+      !SystemFolderNames.isAggregate(_system.folderName) &&
+      _system.folderName != SystemFolderNames.android;
+
+  /// General-tab index of the RomM fetch row — always the last row, so the
+  /// existing indices are untouched whichever optional rows are offered.
+  int get _rommFetchIndex =>
+      _baseGeneralItems + (_offersLaunchDisplay ? 1 : 0);
 
   // ── Hidden games ──────────────────────────────────────────────────────────
 

@@ -523,6 +523,31 @@ mixin AppLocale {
       'romm_fetch_metadata_replace_option';
   static const String rommFetchMetadataReplaced =
       'romm_fetch_metadata_replaced';
+  static const String rommSystemFetchAction = 'romm_system_fetch_action';
+  static const String rommSystemFetchActionSubtitle =
+      'romm_system_fetch_action_subtitle';
+  static const String rommSystemFetchRequiresConnection =
+      'romm_system_fetch_requires_connection';
+  static const String rommSystemFetchRowRunning =
+      'romm_system_fetch_row_running';
+  static const String rommSystemFetchChooserTitle =
+      'romm_system_fetch_chooser_title';
+  static const String rommSystemFetchModeFillGaps =
+      'romm_system_fetch_mode_fill_gaps';
+  static const String rommSystemFetchModeFillGapsHint =
+      'romm_system_fetch_mode_fill_gaps_hint';
+  static const String rommSystemFetchModeReplace =
+      'romm_system_fetch_mode_replace';
+  static const String rommSystemFetchModeReplaceWarning =
+      'romm_system_fetch_mode_replace_warning';
+  static const String rommSystemFetchStarted = 'romm_system_fetch_started';
+  static const String rommSystemFetchPreparing = 'romm_system_fetch_preparing';
+  static const String rommSystemFetchProgress = 'romm_system_fetch_progress';
+  static const String rommSystemFetchSummary = 'romm_system_fetch_summary';
+  static const String rommSystemFetchCancelled = 'romm_system_fetch_cancelled';
+  static const String rommSystemFetchBusy = 'romm_system_fetch_busy';
+  static const String rommSystemFetchFailedToStart =
+      'romm_system_fetch_failed_to_start';
 
   // ---------------------------------------------------------------------------
   // Game settings panel
