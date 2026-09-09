@@ -69,9 +69,8 @@ extension _RommFetch on _SystemEmulatorSettingsDialogState {
               trailing: Icon(
                 Symbols.hourglass_top_rounded,
                 size: 16.r,
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.5),
+                color: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: 0.5),
               ),
             );
           },
@@ -358,6 +357,9 @@ Future<void> _runRommFetchDetached({
   );
 
   try {
+    // Terminal rows go through `show`, which replaces the row wholesale:
+    // `update` keeps the running row's progress when given null, leaving the
+    // summary under a stale bar.
     final summary = await pass.run(system, mode);
     if (summary.wroteSomething) {
       // Once, after the pass, through the owners' existing paths: the games
@@ -368,7 +370,7 @@ Future<void> _runRommFetchDetached({
       scraping.markArtworkUpdated();
       romm.scheduleLibraryRefresh(system);
     }
-    notifications.update(
+    notifications.show(
       id: notificationId,
       message: strings.summary(summary),
       type: summary.cancelled
@@ -376,23 +378,20 @@ Future<void> _runRommFetchDetached({
           : (summary.failed > 0
                 ? GlobalNotificationType.error
                 : GlobalNotificationType.success),
-      progress: null,
     );
   } on RommMetadataFetchBusyException catch (e) {
     log.w('$e');
-    notifications.update(
+    notifications.show(
       id: notificationId,
       message: strings.busy(e.runningSystemFolder),
       type: GlobalNotificationType.error,
-      progress: null,
     );
   } catch (e, st) {
     log.e('RomM metadata fetch pass did not run', error: e, stackTrace: st);
-    notifications.update(
+    notifications.show(
       id: notificationId,
       message: strings.failedToStart(e),
       type: GlobalNotificationType.error,
-      progress: null,
     );
   }
 }
