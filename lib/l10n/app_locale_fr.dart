@@ -1795,4 +1795,445 @@ const Map<String, dynamic> appLocaleFr = {
   AppLocale.genreEducational: 'Éducatif',
   AppLocale.genreQuiz: 'Quiz',
   AppLocale.genreCompilation: 'Compilation',
+
+  // SPEC-0004 REQ "Link Picker Dialog" — results are for the cleaned query
+  AppLocale.rommLinkPickerCleanedQuery: 'Résultats pour « {query} »',
+
+  // SPEC-0005 REQ "Per-Game Fetch Action" — Manage tab fetch row, mode
+  // chooser, and outcome notifications
+  AppLocale.rommFetchMetadataRow: 'Récupérer les métadonnées depuis RomM',
+  AppLocale.rommFetchMetadataRowSubtitle:
+      'Compléter ou remplacer les métadonnées et les visuels de ce jeu depuis RomM',
+  AppLocale.rommFetchMetadataRowNotLinked: 'Liez d’abord ce jeu à RomM',
+  AppLocale.rommFetchMetadataAction: 'Récupérer',
+  AppLocale.rommFetchMetadataChooserTitle:
+      'Récupérer les métadonnées depuis RomM',
+  AppLocale.rommFetchMetadataFillGapsOption: 'Combler les manques (recommandé)',
+  AppLocale.rommFetchMetadataFillGapsDescription:
+      'N’écrit que les champs vides et les visuels manquants. Tout ce que vous avez déjà est conservé.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Tout remplacer',
+  AppLocale.rommFetchMetadataReplaceDescription:
+      'Écrase tous les champs et visuels avec les données de RomM. Les descriptions non anglaises sont effacées et l’éditeur reste vide, car RomM ne les fournit pas.',
+  AppLocale.rommFetchMetadataInProgress: 'Récupération depuis RomM…',
+  AppLocale.rommFetchMetadataFilled:
+      '{count} champs et {media} visuels complétés depuis RomM',
+  AppLocale.rommFetchMetadataReplaced:
+      '{count} champs et {media} visuels remplacés depuis RomM',
+  AppLocale.rommFetchMetadataNothingToFill:
+      'Rien à compléter : ce jeu a déjà tout ce que RomM fournit',
+  AppLocale.rommFetchMetadataNotFound:
+      'Introuvable sur RomM : la ROM liée n’y existe plus',
+  AppLocale.rommFetchMetadataPartial:
+      '{count} champs écrits, mais {media} visuels n’ont pas pu être téléchargés',
+  AppLocale.rommFetchMetadataFailed:
+      'Échec de la récupération des métadonnées depuis RomM',
+
+  // SPEC-0005 REQ "Per-System Fetch Pass" — system settings fetch action
+  AppLocale.rommSystemFetchAction: 'Récupérer les métadonnées depuis RomM',
+  AppLocale.rommSystemFetchActionSubtitle:
+      'Compléter les manques ou remplacer les métadonnées et les visuels de tous les jeux liés de ce système',
+  AppLocale.rommSystemFetchRequiresConnection:
+      'Connectez-vous à RomM pour activer cette action',
+  AppLocale.rommSystemFetchRowRunning:
+      'Récupération {done}/{total} — appuyez pour annuler',
+  AppLocale.rommSystemFetchChooserTitle:
+      'Récupérer les métadonnées depuis RomM pour {system}',
+  AppLocale.rommSystemFetchModeFillGaps: 'Compléter les manques (recommandé)',
+  AppLocale.rommSystemFetchModeFillGapsHint:
+      'Seuls les champs vides et les visuels manquants sont écrits. Les données existantes sont conservées.',
+  AppLocale.rommSystemFetchModeReplace: 'Tout remplacer',
+  AppLocale.rommSystemFetchModeReplaceWarning:
+      'Écrase tous les champs et fichiers de visuels. Les descriptions non anglaises sont effacées et RomM ne fournit pas d\'éditeur.',
+  AppLocale.rommSystemFetchStarted:
+      'Récupération des métadonnées RomM pour {system} en arrière-plan',
+  AppLocale.rommSystemFetchPreparing:
+      'Préparation de la récupération des métadonnées RomM pour {system}…',
+  AppLocale.rommSystemFetchProgress:
+      'Récupération des métadonnées RomM pour {system} : {done}/{total}',
+  AppLocale.rommSystemFetchSummary:
+      'Métadonnées RomM pour {system} : {linked} liés, {filled} complétés, {replaced} remplacés, {unlinked} non liés ignorés, {notFound} introuvables, {failed} en échec',
+  AppLocale.rommSystemFetchCancelled: 'Annulé — {summary}',
+  AppLocale.rommSystemFetchBusy:
+      'Une récupération de métadonnées RomM est déjà en cours pour {system}. Attendez qu\'elle se termine, puis réessayez.',
+  AppLocale.rommSystemFetchFailedToStart:
+      'Impossible de récupérer les métadonnées RomM pour {system} : {error}',
+  AppLocale.scrapeFetchingFromRomm: 'Récupération des métadonnées depuis RomM…',
+  AppLocale.scrapeCompletedFromRomm: 'Scraping effectué depuis RomM',
+  AppLocale.scrapeCompletedFromScreenscraper:
+      'Scraping effectué depuis ScreenScraper',
+  AppLocale.scrapeCompletedFallback:
+      'RomM n’avait rien pour ce jeu ; scraping effectué depuis ScreenScraper',
+  AppLocale.scrapeFailedWithReason: 'Échec du scraping : {reason}',
+  AppLocale.scrapeSystemIdMissing: 'Erreur : l’ID du système est manquant.',
+  AppLocale.scrapeSummaryFromRomm: 'Depuis RomM : {count}',
+  AppLocale.scrapeSummaryFromScreenscraper: 'Depuis ScreenScraper : {count}',
+  AppLocale.scrapeBulkRommOnlyStarted:
+      "Scraping depuis RomM uniquement ; ScreenScraper n'est pas configuré",
+  AppLocale.scrapeBulkNoSourceAvailable:
+      'Connectez-vous à ScreenScraper ou connectez RomM avant de lancer le scraping',
+  AppLocale.screenscraperDevCredentialsMissing:
+      'Cette version ne contient pas d’identifiants développeur ScreenScraper ; la connexion et le scraping ScreenScraper sont indisponibles.',
+  AppLocale.rommAuthModePairCode: 'Appairage',
+  AppLocale.rommPairCodeLabel: 'Code d’appairage',
+  AppLocale.rommPairCodePlaceholder: 'XXXX-XXXX',
+  AppLocale.rommPairCodeHint:
+      'Dans RomM, ouvrez Paramètres → Client API Tokens → Appairer un appareil. Le code expire environ une minute après sa génération.',
+  AppLocale.rommPairCodeInvalidLength:
+      'Saisissez l’URL du serveur et le code d’appairage à 8 caractères (XXXX-XXXX)',
+  AppLocale.rommPairCodeInvalid:
+      'Ce code d’appairage n’est pas valide ; vérifiez les 8 caractères',
+  AppLocale.rommPairCodeExpired:
+      'Code d’appairage expiré ou déjà utilisé ; générez-en un nouveau dans RomM',
+  AppLocale.rommPairRateLimited:
+      'Trop de tentatives ; attendez une minute puis réessayez',
+  AppLocale.rommPairedTokenExpires: 'Le jeton expire le {date}',
+  AppLocale.rommPairedTokenName: 'Jeton : {name}',
+  AppLocale.rommScanQrAction: 'Scanner le code QR',
+  AppLocale.rommScanQrTitle: 'Scanner le code d’appairage',
+  AppLocale.rommScanQrPrompt:
+      'Pointez la caméra vers le code QR d’appairage affiché dans RomM',
+  AppLocale.rommScanQrNotPairingCode: 'Ce n’est pas un code d’appairage RomM',
+  AppLocale.rommScanQrCameraDenied:
+      'L’accès à la caméra a été refusé ; saisissez le code à la place',
+  AppLocale.rommScanQrCameraUnavailable:
+      'Aucune caméra disponible ; saisissez le code à la place',
+  AppLocale.scraperScreenscraperOptional:
+      'RomM est connecté et utilisé en premier pour le scraping. Connectez-vous à ScreenScraper pour l’ajouter comme source de secours.',
+  AppLocale.scraperLoginToScreenscraper: 'Se connecter à ScreenScraper',
+  AppLocale.scraperSubtitleRomm:
+      'Télécharger les métadonnées des jeux depuis RomM',
+  AppLocale.scraperSubtitleBoth:
+      'Télécharger les métadonnées des jeux depuis RomM, ScreenScraper complétant ce que RomM n’a pas',
+  AppLocale.rommSyncConfirmCollection:
+      'La collection « {name} » sera créée ou mise à jour dans NeoStation.',
+  AppLocale.rommSyncOutcomeCollection: 'Collection « {name} » : {count} jeux',
+  AppLocale.rommSyncOutcomeCollectionFailed:
+      'La collection « {name} » n\'a pas pu être mise à jour',
+  AppLocale.collectionRommMirrored: 'Synchronisée depuis RomM',
+  AppLocale.collectionUnlinkRomm: 'Dissocier de RomM',
+  AppLocale.collectionUnlinkRommConfirm:
+      'Cette collection ne suivra plus la collection RomM. Ses jeux sont conservés.',
+  AppLocale.rommPairServerTooOld:
+      'Ce serveur RomM est trop ancien pour l\'appairage (nécessite 4.8.0 ou plus récent)',
+
+  // RomM firmware/BIOS panel (SPEC-0012)
+  AppLocale.rommFirmwareRowTitle: 'Fichiers BIOS depuis RomM',
+  AppLocale.rommFirmwareRowSubtitle:
+      'Vérifiez les fichiers BIOS nécessaires à ce système et téléchargez ceux qui manquent',
+  AppLocale.rommFirmwareRowRequiresConnection:
+      'Connectez-vous à RomM pour gérer les fichiers BIOS',
+  AppLocale.rommFirmwarePanelTitle: 'Fichiers BIOS pour {system}',
+  AppLocale.rommFirmwareLoading: 'Chargement des fichiers BIOS…',
+  AppLocale.rommFirmwareEmpty:
+      "RomM n'a aucun fichier BIOS pour cette plateforme",
+  AppLocale.rommFirmwareScopeDenied:
+      "Ce compte RomM n'a pas accès aux firmwares",
+  AppLocale.rommFirmwareListFailed:
+      'Impossible de charger les fichiers BIOS : {error}',
+  AppLocale.rommFirmwareStatePresent: 'Présent',
+  AppLocale.rommFirmwareStateMissing: 'Manquant',
+  AppLocale.rommFirmwareStateServerMissing: 'Absent du serveur',
+  AppLocale.rommFirmwareStateNoFolder: 'Aucun dossier BIOS choisi',
+  AppLocale.rommFirmwareVerifiedByServer: 'Vérifié par RomM',
+  AppLocale.rommFirmwareVerifyChecking: 'Vérification…',
+  AppLocale.rommFirmwareVerifyMatch: 'Identique à la copie du serveur',
+  AppLocale.rommFirmwareVerifyMismatch: 'Différent de la copie du serveur',
+  AppLocale.rommFirmwareVerifyUnreadable: 'Impossible de lire le fichier local',
+  AppLocale.rommFirmwareActionDownload: 'Télécharger',
+  AppLocale.rommFirmwareActionVerify: 'Vérifier',
+  AppLocale.rommFirmwareActionDownloadAll: 'Télécharger tous les manquants',
+  AppLocale.rommFirmwareActionChooseFolder: 'Choisir le dossier BIOS',
+  AppLocale.rommFirmwareDestination: 'Destination : {path}',
+  AppLocale.rommFirmwareDestinationMissing:
+      'Choisissez un dossier BIOS avant de télécharger',
+  AppLocale.rommFirmwareFolderFailed:
+      'Ce dossier ne peut pas servir aux fichiers BIOS',
+  AppLocale.rommFirmwareDownloadProgress:
+      'Téléchargement de {file} ({done}/{total})',
+  AppLocale.rommFirmwareDownloadSummary:
+      'Fichiers BIOS : {downloaded} téléchargés, {failed} en échec',
+  AppLocale.rommFirmwareDownloadCancelled:
+      'Téléchargement des BIOS arrêté — {summary}',
+  AppLocale.rommFirmwareDownloadFailedFile: 'Impossible de télécharger {file}',
+  AppLocale.rommFavoritesCollectionName: 'Favoris',
+  AppLocale.rommGalleryTitle: 'Galerie RomM',
+  AppLocale.rommGalleryEmpty: 'Aucune capture sur RomM pour l’instant',
+  AppLocale.rommGalleryError: 'Impossible de charger la galerie RomM',
+  AppLocale.rommUploadScreenshots: 'Envoyer les captures vers RomM',
+  AppLocale.rommUploadScreenshotsHint:
+      'Envoie les nouvelles captures RetroArch vers RomM à la fin de chaque session',
+  AppLocale.rommFirmwareDestinationRetroArch:
+      'Destination (depuis RetroArch) : {path}',
+  AppLocale.rommFilterMenuTitle: 'Filtres',
+  AppLocale.rommFilterMenuAction: 'Filtres',
+  AppLocale.rommFilterFavorites: 'Favoris',
+  AppLocale.rommFilterHasSaves: 'Avec sauvegardes',
+  AppLocale.rommFilterHasStates: 'Avec sauvegardes instantanées',
+  AppLocale.rommFilterHasAchievements: 'Avec succès',
+  AppLocale.rommFilterPlayable: 'Jouables',
+  AppLocale.rommFilterDuplicates: 'Doublons',
+  AppLocale.rommFilterMissing: 'Fichiers manquants',
+  AppLocale.rommFilterChipsLabel: 'Filtres :',
+  AppLocale.rommFilterClearAll: 'Effacer les filtres',
+  AppLocale.rommFilterNoMatches: 'Aucune ROM ne correspond à ces filtres',
+  AppLocale.rommSurpriseMe: 'Surprends-moi',
+  AppLocale.rommSurpriseMeEmpty: 'Rien à tirer au sort ici',
+  AppLocale.rommSurpriseMeUnsupported:
+      'Ce serveur RomM est trop ancien pour un tirage au sort',
+  AppLocale.rommSurpriseMeFailed: 'Le tirage au sort n\'a pas pu être chargé',
+  AppLocale.rommSurpriseMePicked: 'Choisi : {name}',
+  AppLocale.rommMaintenanceNotRunnable:
+      'Ce serveur ne laisse pas NeoStation lancer cette tâche. Lancez-la depuis l\'interface web de RomM.',
+  AppLocale.rommScanStatus: 'État de l\'analyse',
+  AppLocale.rommScanWatchWaiting:
+      'Vérification d\'une analyse en cours sur le serveur…',
+  AppLocale.rommScanWatchProgress: 'Analyse : {done} ROM sur {total}',
+  AppLocale.rommScanWatchProgressUnknown: 'Le serveur analyse sa bibliothèque…',
+  AppLocale.rommScanWatchResults:
+      'Analyse terminée : {new} nouveaux, {identified} identifiés',
+  AppLocale.rommScanWatchNothing:
+      'Analyse terminée. Rien de nouveau n\'a été trouvé.',
+  AppLocale.rommScanWatchFailed: 'L\'analyse sur le serveur a échoué.',
+  AppLocale.rommScanWatchNone:
+      'Aucune analyse n\'est en cours sur le serveur. Lancez-en une depuis l\'interface web de RomM.',
+  AppLocale.rommScanWatchTimeout:
+      'Toujours en cours après {minutes} minutes. Consultez la suite dans RomM.',
+  AppLocale.rommScanWatchUnreachable:
+      'Impossible de vérifier l\'analyse sur le serveur. Ouvrez RomM pour voir où elle en est.',
+  AppLocale.rommMaintenanceTitle: 'Maintenance du serveur',
+  AppLocale.rommMaintenanceRescan: 'Réanalyser la bibliothèque',
+  AppLocale.rommMaintenanceRescanConfirm:
+      'RomM va réanalyser toute la bibliothèque. Cela peut être long sur un gros serveur.',
+  AppLocale.rommMaintenanceSyncFolders: 'Synchroniser l\'analyse des dossiers',
+  AppLocale.rommMaintenanceSyncFoldersConfirm:
+      'RomM va relire ses dossiers de ROM et prendre en compte les fichiers ajoutés ou supprimés en dehors de l\'application.',
+  AppLocale.rommMaintenanceCleanup: 'Nettoyer les ROM manquantes',
+  AppLocale.rommMaintenanceCleanupConfirm:
+      'RomM va supprimer les entrées de la bibliothèque dont les fichiers ne sont plus sur le serveur. Cette action est irréversible.',
+  AppLocale.rommMaintenanceRun: 'Lancer',
+  AppLocale.rommMaintenanceQueued:
+      'Tâche mise en file d\'attente sur le serveur',
+  AppLocale.rommMaintenanceBusy: 'Cette tâche est déjà en cours',
+  AppLocale.rommMaintenanceFailed: 'La tâche n\'a pas pu être lancée',
+  AppLocale.rommFixMatchAction: 'Corriger la correspondance sur RomM',
+  AppLocale.rommChangeCoverAction: 'Changer la jaquette',
+  AppLocale.rommFixMatchTitle: 'Corriger la correspondance sur RomM',
+  AppLocale.rommChangeCoverTitle: 'Changer la jaquette sur RomM',
+  AppLocale.rommFixMatchSearchHint:
+      'Rechercher dans les sources de métadonnées du serveur',
+  AppLocale.rommFixMatchLoading: 'Interrogation de RomM…',
+  AppLocale.rommFixMatchNoResults: 'Aucun candidat trouvé',
+  AppLocale.rommFixMatchNoSource:
+      'Ce serveur RomM n’a aucune source de métadonnées activée',
+  AppLocale.rommFixMatchFailed:
+      'La recherche RomM a échoué — sélectionnez pour réessayer',
+  AppLocale.rommFixMatchConfirmTitle: 'Appliquer cette correspondance ?',
+  AppLocale.rommFixMatchConfirmBody:
+      'RomM enregistrera « {name} » comme ce jeu pour tous les clients, et les métadonnées locales seront remplacées depuis RomM.',
+  AppLocale.rommChangeCoverConfirmTitle: 'Appliquer cette jaquette ?',
+  AppLocale.rommChangeCoverConfirmBody:
+      'RomM enregistrera cette jaquette pour « {name} » pour tous les clients, et l’image locale sera remplacée depuis RomM.',
+  AppLocale.rommFixMatchApply: 'Appliquer sur RomM',
+  AppLocale.rommFixMatchApplying: 'Application sur RomM…',
+  AppLocale.rommFixMatchApplied: 'Correspondance appliquée sur RomM',
+  AppLocale.rommChangeCoverApplied: 'Jaquette appliquée sur RomM',
+  AppLocale.rommFixMatchApplyFailed:
+      'Impossible d’appliquer la modification sur RomM',
+  AppLocale.rommConnectionFailedDetail: 'Échec de la connexion : {error}',
+  AppLocale.rommPairingFailedDetail: 'Échec de l’association : {error}',
+  AppLocale.rommLoadPlatformsFailedDetail:
+      'Échec du chargement des plateformes : {error}',
+  AppLocale.rommLoadCollectionsFailedDetail:
+      'Échec du chargement des collections : {error}',
+  AppLocale.rommLoadRomsFailedDetail: 'Échec du chargement des ROM : {error}',
+  AppLocale.neoSyncNetworkError: 'Erreur réseau : {error}',
+  AppLocale.neoSyncServerError: 'Erreur du serveur : {error}',
+  AppLocale.neoSyncLoginFailed: 'Échec de la connexion',
+  AppLocale.neoSyncRegistrationFailed: 'Échec de l’inscription',
+  AppLocale.neoSyncVerificationFailed: 'Échec de la vérification',
+  AppLocale.neoSyncResendVerificationFailed:
+      'Échec de l’envoi de l’e-mail de vérification',
+  AppLocale.neoSyncPasswordResetEmailFailed:
+      'Échec de l’envoi de l’e-mail de réinitialisation du mot de passe',
+  AppLocale.neoSyncPasswordResetFailed:
+      'Échec de la réinitialisation du mot de passe',
+  AppLocale.neoSyncCheckoutFailed:
+      'Échec de la création de la session de paiement',
+  AppLocale.neoSyncCancelSubscriptionFailed:
+      'Échec de l’annulation de l’abonnement',
+  AppLocale.neoSyncPlansFailed: 'Échec du chargement des plans',
+  AppLocale.rommServerVersionLine: 'Version du serveur {version}',
+  AppLocale.rommPasswordLoginDisabledHint:
+      'La connexion par mot de passe est désactivée sur ce serveur',
+  AppLocale.rommPushPlayState: 'Envoyer l’état de jeu à RomM',
+  AppLocale.rommPushPlayStateHint:
+      'Envoie à RomM les changements de masquage, de favori et de dernière partie des jeux liés',
+  AppLocale.rommLinkSourceHash: 'Lié par hash à {name}',
+  AppLocale.rommMatchByHash: 'Trouver par hash',
+  AppLocale.rommMatchByHashBusy: 'Recherche par hash…',
+  AppLocale.rommMatchByHashNoMatch:
+      'Aucune entrée RomM ne porte le hash de ce fichier',
+  AppLocale.rommMatchByHashSkipped:
+      'Impossible de hacher ce fichier : {reason}',
+  AppLocale.rommMatchByHashFailed: 'La recherche par hash a échoué',
+  AppLocale.rommMatchByHashReasonDisc: 'les images disque ne sont pas hachées',
+  AppLocale.rommMatchByHashReasonOversize:
+      'le fichier est trop volumineux pour être haché',
+  AppLocale.rommMatchByHashReasonMissing: 'le fichier est introuvable',
+  AppLocale.rommMatchByHashReasonExtractFailed:
+      'l\'archive n\'a pas pu être ouverte',
+  AppLocale.rommMatchByHashReasonError: 'le fichier n\'a pas pu être lu',
+  AppLocale.rommShowLibrary: 'Afficher la bibliothèque RomM dans mes systèmes',
+  AppLocale.rommShowLibrarySubtitle:
+      'Liste tous les jeux du serveur RomM sous leur système, marqués lorsqu’ils ne sont pas sur cet appareil',
+  AppLocale.rommLibraryDefaultScope: 'Portée par défaut de la bibliothèque',
+  AppLocale.rommLibraryDefaultScopeSubtitle:
+      'Ce qu’une liste de jeux affiche à l’ouverture : tout le serveur ou seulement les jeux téléchargés',
+  AppLocale.rommCoverCacheSize: 'Taille du cache des jaquettes RomM',
+  AppLocale.rommCoverCacheSizeSubtitle:
+      'Espace disque réservé aux jaquettes RomM pour que les jeux distants aient des visuels hors ligne',
+  AppLocale.rommCoverCacheSizeValue: '{size} Mo',
+  AppLocale.libraryScopeAll: 'Tous les jeux',
+  AppLocale.libraryScopeDownloaded: 'Téléchargés',
+  AppLocale.libraryScopeFooter: 'Bibliothèque : {scope}',
+  AppLocale.libraryScopeToggle: 'Changer la portée de la bibliothèque',
+  AppLocale.libraryOfflineCached:
+      'Hors ligne — bibliothèque RomM en cache affichée',
+  AppLocale.rommRemoteOnlySystemLabel: 'Uniquement sur le serveur RomM',
+  AppLocale.rommRefreshLibraryNow: 'Actualiser la bibliothèque RomM maintenant',
+  AppLocale.rommRefreshLibraryRunning: 'Actualisation de la bibliothèque RomM…',
+  AppLocale.rommRefreshLibraryDone:
+      'Bibliothèque RomM actualisée : {count} jeux sur {platforms} plateformes',
+  AppLocale.rommRefreshLibraryFailed:
+      'La bibliothèque RomM n’a pas pu être actualisée',
+  AppLocale.rommRefreshLibraryUnavailable:
+      'La bibliothèque RomM ne peut pas être actualisée pour le moment',
+  AppLocale.rommClearCachedLibrary: 'Vider le cache de la bibliothèque RomM',
+  AppLocale.rommClearCachedLibraryDone: 'Cache de la bibliothèque RomM vidé',
+  AppLocale.rommCatalogAsOf: 'Bibliothèque au {time}',
+  AppLocale.rommCatalogNeverRefreshed: 'Bibliothèque pas encore actualisée',
+  AppLocale.rommRemoteNotDownloaded: 'Non téléchargé',
+  AppLocale.rommRemoteBadge: 'Sur le serveur RomM, non téléchargé',
+  AppLocale.rommRemoteRetryBadge:
+      'Échec du téléchargement, appuyez sur A pour réessayer',
+  AppLocale.rommRemoteDownloadingBadge: 'Téléchargement {percent}%',
+  AppLocale.rommRemoteDownloadingIndeterminate: 'Téléchargement…',
+  AppLocale.rommRemoteCancelDownload: 'Annuler le téléchargement',
+  AppLocale.rommRemoteDownloadConfirmTitle: 'Télécharger depuis RomM',
+  AppLocale.rommRemoteDownloadConfirmBody:
+      'Télécharger {name} ({size}) dans {folder} ?',
+  AppLocale.rommRemoteSizeUnknown: 'taille inconnue',
+  AppLocale.rommRemoteCancelConfirmTitle: 'Annuler le téléchargement',
+  AppLocale.rommRemoteCancelConfirmBody:
+      'Arrêter le téléchargement de {name} ? Le fichier partiel sera supprimé.',
+  AppLocale.rommRemoteOfflineNotice:
+      'Indisponible hors ligne : le serveur RomM est injoignable',
+  AppLocale.rommRemotePlayNow: 'Jouer maintenant',
+  AppLocale.rommRemotePlayLater: 'Plus tard',
+  AppLocale.rommRemoteDownloadReadyTitle: 'Téléchargement terminé',
+  AppLocale.rommRemoteDownloadReadyBody: '{name} est prêt à être lancé.',
+  AppLocale.rommRemoteSecondaryState: 'Sur le serveur RomM, non téléchargé',
+  AppLocale.collectionPushRomm: 'Envoyer vers RomM',
+  AppLocale.collectionRommPushed: 'Envoyée vers RomM',
+  AppLocale.collectionPushRommOutcome:
+      '« {name} » envoyée vers RomM : {pushed} envoyés, {unlinked} non liés',
+  AppLocale.collectionPushRommAlreadyExists:
+      'Une collection portant ce nom existe déjà sur RomM',
+  AppLocale.collectionPushRommDenied:
+      'Cette connexion RomM ne peut pas modifier les collections',
+  AppLocale.collectionPushRommFailed:
+      'Impossible d\'envoyer « {name} » vers RomM',
+  AppLocale.collectionDeleteRommTitle: 'Supprimer aussi sur RomM ?',
+  AppLocale.collectionDeleteRommBody:
+      '« {name} » a été envoyée vers RomM. La supprimer là-bas aussi, ou garder la copie RomM ?',
+  AppLocale.collectionDeleteRommConfirm: 'Supprimer sur RomM',
+  AppLocale.collectionDeleteRommKeep: 'Garder sur RomM',
+  AppLocale.collectionUnlinkPushedConfirm:
+      'Cette collection cessera d\'envoyer ses modifications vers RomM. Ses jeux restent ici et sur RomM.',
+  AppLocale.rommSyncOutcomeCollectionManagedHere:
+      'La collection « {name} » est gérée depuis cet appareil et n\'a pas été mise à jour depuis RomM',
+  AppLocale.collectionPushRommMembersQueued:
+      '« {name} » est sur RomM ; ses jeux suivront dès que le serveur sera joignable',
+  AppLocale.neoSyncLoginSuccessfulEmailNotVerified:
+      'Connexion réussie, mais votre e-mail n’est pas encore vérifié',
+  AppLocale.neoSyncVerificationEmailSent: 'E-mail de vérification envoyé',
+  AppLocale.neoSyncPasswordResetEmailSent:
+      'E-mail de réinitialisation du mot de passe envoyé',
+  AppLocale.neoSyncNotAuthenticated: 'Non connecté',
+  AppLocale.rommUploadMenuItem: 'Envoyer vers RomM',
+  AppLocale.rommUploadTitle: 'Envoyer vers RomM',
+  AppLocale.rommUploadSystemRowTitle: 'Envoyer les jeux absents de RomM',
+  AppLocale.rommUploadSystemRowSubtitle:
+      'Envoyer les jeux de ce système que RomM ne possède pas',
+  AppLocale.rommUploadSystemRowRunning: 'Envoi de {name} ({current}/{total})',
+  AppLocale.rommUploadConfirmBody:
+      '{count} jeux ({size}) seront envoyés vers RomM les uns après les autres. Les playlists et les images de disque sont ignorées.',
+  AppLocale.rommUploadConfirmAction: 'Envoyer',
+  AppLocale.rommUploadPreparing: 'Préparation de l’envoi vers RomM…',
+  AppLocale.rommUploadProgress: 'Envoi de {name} ({current}/{total})',
+  AppLocale.rommUploadNoPlatform:
+      'RomM n’a aucune plateforme pour {system}. Ajoutez-la sur votre serveur RomM, puis relancez l’envoi.',
+  AppLocale.rommUploadUnknownSystem:
+      'NeoStation ne connaît aucun système nommé {system} et ne peut donc pas choisir de plateforme RomM. Vérifiez le nom du dossier de ROM.',
+  AppLocale.rommUploadAmbiguousPlatform:
+      'RomM a plusieurs plateformes pour {system} : {platforms}. Fusionnez-les sur le serveur, puis relancez l’envoi.',
+  AppLocale.rommUploadNothingToUpload:
+      'Rien à envoyer : RomM possède déjà tous les jeux de {system}',
+  AppLocale.rommUploadAlreadyLinked: 'Ce jeu est déjà lié à RomM',
+  AppLocale.rommUploadBusy: 'Un envoi vers RomM est déjà en cours',
+  AppLocale.rommUploadNotOffered:
+      'RomM ne peut pas recevoir d’envois pour le moment',
+  AppLocale.rommUploadSummary:
+      '{uploaded} envoyés, {skipped} ignorés, {failed} échoués',
+  AppLocale.rommUploadSummaryCancelled: 'Envoi annulé — {summary}',
+  AppLocale.rommUploadSummaryDisconnected:
+      'Envoi interrompu, RomM est injoignable — {summary}',
+  AppLocale.rommUploadScanRequested:
+      'Analyse de la bibliothèque demandée sur le serveur',
+  AppLocale.rommUploadScanPending:
+      'En attente d’une analyse de la bibliothèque sur le serveur',
+  AppLocale.rommUploadScanRefused:
+      'Envoyé, mais ce serveur ne laisse pas NeoStation lancer d\'analyse. Lancez-en une dans RomM pour indexer les fichiers.',
+  AppLocale.rommUploadLinkNow: 'Lier maintenant',
+  AppLocale.rommUploadLinkNowResult: '{count} jeux liés',
+  AppLocale.rommUploadLinkNowNothing:
+      'Rien de lié pour l’instant ; le serveur analyse peut-être encore',
+  AppLocale.rommUploadMetadataPushed: 'Détails envoyés pour {count} jeux',
+  AppLocale.rommUploadSkippedLine: 'Ignoré {name} : {reason}',
+  AppLocale.rommUploadFailedLine: 'Échec {name} : {reason}',
+  AppLocale.rommUploadMore: '+{count} de plus',
+  AppLocale.rommUploadSkipMultiFile: 'jeu multi-fichiers',
+  AppLocale.rommUploadSkipDiscContainer: 'image de disque',
+  AppLocale.rommUploadSkipMissing: 'fichier introuvable',
+  AppLocale.rommUploadSkipEmpty: 'fichier vide',
+  AppLocale.rommUploadSkipUnsendableName:
+      'le nom du fichier contient des caractères que le serveur ne peut pas stocker',
+  AppLocale.rommUploadSkipAlreadyExists: 'déjà sur le serveur',
+  AppLocale.rommUploadFailScopeDenied:
+      'cet identifiant RomM ne peut pas écrire de ROMs',
+  AppLocale.rommUploadFailCancelled: 'annulé',
+  AppLocale.rommUploadFailBusy: 'un autre envoi était en cours',
+  AppLocale.rommUploadFailGated: 'le serveur ne peut pas recevoir d’envois',
+  AppLocale.rommUploadFailOther: 'l’envoi a échoué',
+
+  // Setup wizard: RomM step (ADR-0021, SPEC-0020)
+  AppLocale.wizardRommStepTitle: 'Se connecter à RomM',
+  AppLocale.wizardRommStepDesc:
+      'Votre bibliothèque est sur un serveur RomM ? Connectez-vous maintenant : NeoStation associe les jeux que vous avez déjà et peut afficher les autres. Vous pourrez aussi le faire plus tard depuis l\'onglet RomM.',
+  AppLocale.wizardRommStepConnectedDesc:
+      'Connecté. Vos jeux sont associés au serveur en arrière-plan.',
+  AppLocale.resetNeoStation: 'Réinitialiser NeoStation',
+  AppLocale.resetNeoStationDesc:
+      'Efface tout ce que NeoStation a enregistré et revient à la configuration initiale',
+  AppLocale.resetDialogTitle: 'Réinitialiser NeoStation ?',
+  AppLocale.resetDialogDeletes:
+      'Cette action supprime la base de données de la bibliothèque, les métadonnées et illustrations récupérées, les jaquettes RomM en cache, les identifiants enregistrés, les réglages et le journal.',
+  AppLocale.resetDialogKeeps:
+      'Vos fichiers de ROM, sauvegardes, états et BIOS sont conservés.',
+  AppLocale.resetDialogHint: 'Saisissez RESET pour confirmer',
+  AppLocale.resetDialogButton: 'Réinitialiser NeoStation',
+  AppLocale.resetFailuresHeading:
+      'Certaines données n\'ont pas pu être supprimées :',
+  AppLocale.resetRestartNotice:
+      'NeoStation a été réinitialisé. Relancez-le pour lancer l\'assistant de configuration.',
 };

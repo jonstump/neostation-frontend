@@ -1761,4 +1761,427 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.genreEducational: 'Обучающая',
   AppLocale.genreQuiz: 'Викторина',
   AppLocale.genreCompilation: 'Сборник',
+
+  // SPEC-0004 REQ "Link Picker Dialog" — results are for the cleaned query
+  AppLocale.rommLinkPickerCleanedQuery: 'Результаты для «{query}»',
+
+  // SPEC-0005 REQ "Per-Game Fetch Action" — Manage tab fetch row, mode
+  // chooser, and outcome notifications
+  AppLocale.rommFetchMetadataRow: 'Получить метаданные из RomM',
+  AppLocale.rommFetchMetadataRowSubtitle:
+      'Дополнить или заменить метаданные и обложки этой игры из RomM',
+  AppLocale.rommFetchMetadataRowNotLinked: 'Сначала свяжите эту игру с RomM',
+  AppLocale.rommFetchMetadataAction: 'Получить',
+  AppLocale.rommFetchMetadataChooserTitle: 'Получить метаданные из RomM',
+  AppLocale.rommFetchMetadataFillGapsOption:
+      'Заполнить пробелы (рекомендуется)',
+  AppLocale.rommFetchMetadataFillGapsDescription:
+      'Записывает только пустые поля и недостающие обложки. Всё, что уже есть, сохраняется.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Заменить всё',
+  AppLocale.rommFetchMetadataReplaceDescription:
+      'Перезаписывает все поля и обложки данными из RomM. Описания не на английском языке удаляются, а издатель остаётся пустым, поскольку RomM их не предоставляет.',
+  AppLocale.rommFetchMetadataInProgress: 'Получение из RomM…',
+  AppLocale.rommFetchMetadataFilled:
+      'Из RomM заполнено полей: {count}, обложек: {media}',
+  AppLocale.rommFetchMetadataReplaced:
+      'Из RomM заменено полей: {count}, обложек: {media}',
+  AppLocale.rommFetchMetadataNothingToFill:
+      'Нечего заполнять: у этой игры уже есть всё, что предоставляет RomM',
+  AppLocale.rommFetchMetadataNotFound:
+      'Не найдено в RomM: связанный ROM там больше не существует',
+  AppLocale.rommFetchMetadataPartial:
+      'Записано полей: {count}, но не удалось загрузить обложек: {media}',
+  AppLocale.rommFetchMetadataFailed: 'Не удалось получить метаданные из RomM',
+
+  // SPEC-0005 REQ "Per-System Fetch Pass" — system settings fetch action
+  AppLocale.rommSystemFetchAction: 'Получить метаданные из RomM',
+  AppLocale.rommSystemFetchActionSubtitle:
+      'Заполнить пробелы или заменить метаданные и обложки для всех привязанных игр этой системы',
+  AppLocale.rommSystemFetchRequiresConnection:
+      'Подключитесь к RomM, чтобы включить это действие',
+  AppLocale.rommSystemFetchRowRunning:
+      'Получение {done}/{total} — нажмите, чтобы отменить',
+  AppLocale.rommSystemFetchChooserTitle:
+      'Получить метаданные из RomM для {system}',
+  AppLocale.rommSystemFetchModeFillGaps: 'Заполнить пробелы (рекомендуется)',
+  AppLocale.rommSystemFetchModeFillGapsHint:
+      'Записываются только пустые поля и отсутствующие обложки. Существующие данные сохраняются.',
+  AppLocale.rommSystemFetchModeReplace: 'Заменить всё',
+  AppLocale.rommSystemFetchModeReplaceWarning:
+      'Перезаписывает все поля и файлы обложек. Описания не на английском языке удаляются, а издателя RomM не предоставляет.',
+  AppLocale.rommSystemFetchStarted:
+      'Метаданные RomM для {system} загружаются в фоновом режиме',
+  AppLocale.rommSystemFetchPreparing:
+      'Подготовка загрузки метаданных RomM для {system}…',
+  AppLocale.rommSystemFetchProgress:
+      'Загрузка метаданных RomM для {system}: {done}/{total}',
+  AppLocale.rommSystemFetchSummary:
+      'Метаданные RomM для {system}: привязано {linked}, заполнено {filled}, заменено {replaced}, пропущено без привязки {unlinked}, не найдено {notFound}, с ошибкой {failed}',
+  AppLocale.rommSystemFetchCancelled: 'Отменено — {summary}',
+  AppLocale.rommSystemFetchBusy:
+      'Загрузка метаданных RomM для {system} уже выполняется. Дождитесь её завершения и попробуйте снова.',
+  AppLocale.rommSystemFetchFailedToStart:
+      'Не удалось получить метаданные RomM для {system}: {error}',
+  AppLocale.scrapeFetchingFromRomm: 'Получение метаданных из RomM…',
+  AppLocale.scrapeCompletedFromRomm: 'Скрапинг выполнен из RomM',
+  AppLocale.scrapeCompletedFromScreenscraper:
+      'Скрапинг выполнен из ScreenScraper',
+  AppLocale.scrapeCompletedFallback:
+      'В RomM ничего нет для этой игры; скрапинг выполнен из ScreenScraper',
+  AppLocale.scrapeFailedWithReason: 'Ошибка скрапинга: {reason}',
+  AppLocale.scrapeSystemIdMissing: 'Ошибка: отсутствует ID системы.',
+  AppLocale.scrapeSummaryFromRomm: 'Из RomM: {count}',
+  AppLocale.scrapeSummaryFromScreenscraper: 'Из ScreenScraper: {count}',
+  AppLocale.scrapeBulkRommOnlyStarted:
+      'Скрапинг только из RomM; ScreenScraper не настроен',
+  AppLocale.scrapeBulkNoSourceAvailable:
+      'Войдите в ScreenScraper или подключите RomM перед запуском скрапинга',
+  AppLocale.screenscraperDevCredentialsMissing:
+      'В этой сборке нет учётных данных разработчика ScreenScraper, поэтому вход и скрапинг ScreenScraper недоступны.',
+  AppLocale.rommAuthModePairCode: 'Код сопряжения',
+  AppLocale.rommPairCodeLabel: 'Код сопряжения',
+  AppLocale.rommPairCodePlaceholder: 'XXXX-XXXX',
+  AppLocale.rommPairCodeHint:
+      'В RomM откройте Настройки → Client API Tokens → Pair device. Код истекает примерно через минуту после создания.',
+  AppLocale.rommPairCodeInvalidLength:
+      'Введите URL сервера и 8-символьный код сопряжения (XXXX-XXXX)',
+  AppLocale.rommPairCodeInvalid:
+      'Этот код сопряжения недействителен; проверьте 8 символов',
+  AppLocale.rommPairCodeExpired:
+      'Код сопряжения истёк или уже использован; создайте новый в RomM',
+  AppLocale.rommPairRateLimited:
+      'Слишком много попыток; подождите минуту и попробуйте снова',
+  AppLocale.rommPairedTokenExpires: 'Токен истекает {date}',
+  AppLocale.rommPairedTokenName: 'Токен: {name}',
+  AppLocale.rommScanQrAction: 'Сканировать QR-код',
+  AppLocale.rommScanQrTitle: 'Сканировать код сопряжения',
+  AppLocale.rommScanQrPrompt:
+      'Наведите камеру на QR-код сопряжения, показанный в RomM',
+  AppLocale.rommScanQrNotPairingCode: 'Это не код сопряжения RomM',
+  AppLocale.rommScanQrCameraDenied:
+      'Доступ к камере запрещён; введите код вручную',
+  AppLocale.rommScanQrCameraUnavailable:
+      'Камера недоступна; введите код вручную',
+  AppLocale.scraperScreenscraperOptional:
+      'RomM подключён и используется для скрапинга в первую очередь. Войдите в ScreenScraper, чтобы добавить его как резервный источник.',
+  AppLocale.scraperLoginToScreenscraper: 'Войти в ScreenScraper',
+  AppLocale.scraperSubtitleRomm: 'Загрузить метаданные игр из RomM',
+  AppLocale.scraperSubtitleBoth:
+      'Загрузить метаданные игр из RomM, а недостающее — из ScreenScraper',
+  AppLocale.rommSyncConfirmCollection:
+      'Коллекция «{name}» будет создана или обновлена в NeoStation.',
+  AppLocale.rommSyncOutcomeCollection: 'Коллекция «{name}»: игр: {count}',
+  AppLocale.rommSyncOutcomeCollectionFailed:
+      'Не удалось обновить коллекцию «{name}»',
+  AppLocale.collectionRommMirrored: 'Синхронизировано из RomM',
+  AppLocale.collectionUnlinkRomm: 'Отвязать от RomM',
+  AppLocale.collectionUnlinkRommConfirm:
+      'Эта коллекция больше не будет следовать за коллекцией RomM. Её игры останутся.',
+  AppLocale.rommPairServerTooOld:
+      'Этот сервер RomM слишком старый для сопряжения (требуется 4.8.0 или новее)',
+
+  // RomM firmware/BIOS panel (SPEC-0012)
+  AppLocale.rommFirmwareRowTitle: 'Файлы BIOS из RomM',
+  AppLocale.rommFirmwareRowSubtitle:
+      'Проверьте, какие файлы BIOS нужны этой системе, и скачайте недостающие',
+  AppLocale.rommFirmwareRowRequiresConnection:
+      'Подключитесь к RomM, чтобы управлять файлами BIOS',
+  AppLocale.rommFirmwarePanelTitle: 'Файлы BIOS для {system}',
+  AppLocale.rommFirmwareLoading: 'Загрузка файлов BIOS…',
+  AppLocale.rommFirmwareEmpty: 'В RomM нет файлов BIOS для этой платформы',
+  AppLocale.rommFirmwareScopeDenied:
+      'У этой учётной записи RomM нет доступа к прошивкам',
+  AppLocale.rommFirmwareListFailed: 'Не удалось загрузить файлы BIOS: {error}',
+  AppLocale.rommFirmwareStatePresent: 'Есть',
+  AppLocale.rommFirmwareStateMissing: 'Отсутствует',
+  AppLocale.rommFirmwareStateServerMissing: 'Не хранится на сервере',
+  AppLocale.rommFirmwareStateNoFolder: 'Папка BIOS не выбрана',
+  AppLocale.rommFirmwareVerifiedByServer: 'Проверено RomM',
+  AppLocale.rommFirmwareVerifyChecking: 'Проверка…',
+  AppLocale.rommFirmwareVerifyMatch: 'Совпадает с копией на сервере',
+  AppLocale.rommFirmwareVerifyMismatch: 'Отличается от копии на сервере',
+  AppLocale.rommFirmwareVerifyUnreadable: 'Не удалось прочитать локальный файл',
+  AppLocale.rommFirmwareActionDownload: 'Скачать',
+  AppLocale.rommFirmwareActionVerify: 'Проверить',
+  AppLocale.rommFirmwareActionDownloadAll: 'Скачать все недостающие',
+  AppLocale.rommFirmwareActionChooseFolder: 'Выбрать папку BIOS',
+  AppLocale.rommFirmwareDestination: 'Назначение: {path}',
+  AppLocale.rommFirmwareDestinationMissing:
+      'Выберите папку BIOS перед загрузкой',
+  AppLocale.rommFirmwareFolderFailed:
+      'Эту папку нельзя использовать для файлов BIOS',
+  AppLocale.rommFirmwareDownloadProgress: 'Загрузка {file} ({done}/{total})',
+  AppLocale.rommFirmwareDownloadSummary:
+      'Файлы BIOS: скачано {downloaded}, с ошибками {failed}',
+  AppLocale.rommFirmwareDownloadCancelled:
+      'Загрузка BIOS остановлена — {summary}',
+  AppLocale.rommFirmwareDownloadFailedFile: 'Не удалось скачать {file}',
+  AppLocale.rommFavoritesCollectionName: 'Избранное',
+  AppLocale.rommGalleryTitle: 'Галерея RomM',
+  AppLocale.rommGalleryEmpty: 'В RomM пока нет скриншотов',
+  AppLocale.rommGalleryError: 'Не удалось загрузить галерею RomM',
+  AppLocale.rommUploadScreenshots: 'Загружать скриншоты в RomM',
+  AppLocale.rommUploadScreenshotsHint:
+      'Отправлять новые скриншоты RetroArch в RomM после каждой сессии',
+  AppLocale.rommFirmwareDestinationRetroArch:
+      'Назначение (из RetroArch): {path}',
+  AppLocale.rommFilterMenuTitle: 'Фильтры',
+  AppLocale.rommFilterMenuAction: 'Фильтры',
+  AppLocale.rommFilterFavorites: 'Избранное',
+  AppLocale.rommFilterHasSaves: 'С сохранениями',
+  AppLocale.rommFilterHasStates: 'С быстрыми сохранениями',
+  AppLocale.rommFilterHasAchievements: 'С достижениями',
+  AppLocale.rommFilterPlayable: 'Играбельные',
+  AppLocale.rommFilterDuplicates: 'Дубликаты',
+  AppLocale.rommFilterMissing: 'Отсутствующие файлы',
+  AppLocale.rommFilterChipsLabel: 'Фильтры:',
+  AppLocale.rommFilterClearAll: 'Сбросить фильтры',
+  AppLocale.rommFilterNoMatches: 'Нет ROM, подходящих под эти фильтры',
+  AppLocale.rommSurpriseMe: 'Удиви меня',
+  AppLocale.rommSurpriseMeEmpty: 'Здесь не из чего выбирать',
+  AppLocale.rommSurpriseMeUnsupported:
+      'Этот сервер RomM слишком старый для случайного выбора',
+  AppLocale.rommSurpriseMeFailed: 'Не удалось загрузить случайный выбор',
+  AppLocale.rommSurpriseMePicked: 'Выбрано: {name}',
+  AppLocale.rommMaintenanceNotRunnable:
+      'Этот сервер не позволяет NeoStation запускать эту задачу. Запустите её в веб-интерфейсе RomM.',
+  AppLocale.rommScanStatus: 'Состояние сканирования',
+  AppLocale.rommScanWatchWaiting: 'Проверяем, идёт ли сканирование на сервере…',
+  AppLocale.rommScanWatchProgress: 'Сканирование: {done} из {total} ROM',
+  AppLocale.rommScanWatchProgressUnknown: 'Сервер сканирует библиотеку…',
+  AppLocale.rommScanWatchResults:
+      'Сканирование завершено: {new} новых, {identified} опознано',
+  AppLocale.rommScanWatchNothing:
+      'Сканирование завершено. Ничего нового не найдено.',
+  AppLocale.rommScanWatchFailed: 'Сканирование на сервере завершилось ошибкой.',
+  AppLocale.rommScanWatchNone:
+      'На сервере не выполняется сканирование. Запустите его в веб-интерфейсе RomM.',
+  AppLocale.rommScanWatchTimeout:
+      'Сканирование идёт уже {minutes} мин. Остальное смотрите в RomM.',
+  AppLocale.rommScanWatchUnreachable:
+      'Не удалось проверить сканирование на сервере. Откройте RomM, чтобы увидеть его состояние.',
+  AppLocale.rommMaintenanceTitle: 'Обслуживание сервера',
+  AppLocale.rommMaintenanceRescan: 'Пересканировать библиотеку',
+  AppLocale.rommMaintenanceRescanConfirm:
+      'RomM заново просканирует всю библиотеку. На большом сервере это может занять много времени.',
+  AppLocale.rommMaintenanceSyncFolders: 'Синхронизировать сканирование папок',
+  AppLocale.rommMaintenanceSyncFoldersConfirm:
+      'RomM перечитает свои папки с ROM и учтёт файлы, добавленные или удалённые вне приложения.',
+  AppLocale.rommMaintenanceCleanup: 'Убрать отсутствующие ROM',
+  AppLocale.rommMaintenanceCleanupConfirm:
+      'RomM удалит записи библиотеки, файлов которых больше нет на сервере. Это действие необратимо.',
+  AppLocale.rommMaintenanceRun: 'Запустить',
+  AppLocale.rommMaintenanceQueued: 'Задача поставлена в очередь на сервере',
+  AppLocale.rommMaintenanceBusy: 'Эта задача уже выполняется',
+  AppLocale.rommMaintenanceFailed: 'Не удалось запустить задачу',
+  AppLocale.rommFixMatchAction: 'Исправить совпадение в RomM',
+  AppLocale.rommChangeCoverAction: 'Сменить обложку',
+  AppLocale.rommFixMatchTitle: 'Исправить совпадение в RomM',
+  AppLocale.rommChangeCoverTitle: 'Сменить обложку в RomM',
+  AppLocale.rommFixMatchSearchHint: 'Поиск по источникам метаданных сервера',
+  AppLocale.rommFixMatchLoading: 'Запрос к RomM…',
+  AppLocale.rommFixMatchNoResults: 'Подходящих вариантов не найдено',
+  AppLocale.rommFixMatchNoSource:
+      'На этом сервере RomM не включён ни один источник метаданных',
+  AppLocale.rommFixMatchFailed:
+      'Поиск в RomM не удался — выберите, чтобы повторить',
+  AppLocale.rommFixMatchConfirmTitle: 'Применить это совпадение?',
+  AppLocale.rommFixMatchConfirmBody:
+      'RomM сохранит «{name}» как эту игру для всех клиентов, а локальные метаданные будут заменены данными из RomM.',
+  AppLocale.rommChangeCoverConfirmTitle: 'Применить эту обложку?',
+  AppLocale.rommChangeCoverConfirmBody:
+      'RomM сохранит эту обложку для «{name}» для всех клиентов, а локальное изображение будет заменено данными из RomM.',
+  AppLocale.rommFixMatchApply: 'Применить в RomM',
+  AppLocale.rommFixMatchApplying: 'Применение в RomM…',
+  AppLocale.rommFixMatchApplied: 'Совпадение применено в RomM',
+  AppLocale.rommChangeCoverApplied: 'Обложка применена в RomM',
+  AppLocale.rommFixMatchApplyFailed: 'Не удалось применить изменение в RomM',
+  AppLocale.rommConnectionFailedDetail: 'Не удалось подключиться: {error}',
+  AppLocale.rommPairingFailedDetail: 'Не удалось выполнить сопряжение: {error}',
+  AppLocale.rommLoadPlatformsFailedDetail:
+      'Не удалось загрузить платформы: {error}',
+  AppLocale.rommLoadCollectionsFailedDetail:
+      'Не удалось загрузить коллекции: {error}',
+  AppLocale.rommLoadRomsFailedDetail: 'Не удалось загрузить ROM: {error}',
+  AppLocale.neoSyncNetworkError: 'Ошибка сети: {error}',
+  AppLocale.neoSyncServerError: 'Ошибка сервера: {error}',
+  AppLocale.neoSyncLoginFailed: 'Не удалось войти',
+  AppLocale.neoSyncRegistrationFailed: 'Не удалось зарегистрироваться',
+  AppLocale.neoSyncVerificationFailed: 'Не удалось подтвердить',
+  AppLocale.neoSyncResendVerificationFailed:
+      'Не удалось отправить письмо с подтверждением',
+  AppLocale.neoSyncPasswordResetEmailFailed:
+      'Не удалось отправить письмо для сброса пароля',
+  AppLocale.neoSyncPasswordResetFailed: 'Не удалось сбросить пароль',
+  AppLocale.neoSyncCheckoutFailed: 'Не удалось создать сессию оплаты',
+  AppLocale.neoSyncCancelSubscriptionFailed: 'Не удалось отменить подписку',
+  AppLocale.neoSyncPlansFailed: 'Не удалось загрузить тарифы',
+  AppLocale.rommServerVersionLine: 'Версия сервера {version}',
+  AppLocale.rommPasswordLoginDisabledHint:
+      'Вход по паролю отключён на этом сервере',
+  AppLocale.rommPushPlayState: 'Отправлять состояние игры в RomM',
+  AppLocale.rommPushPlayStateHint:
+      'Отправлять в RomM изменения скрытия, избранного и последней игры для связанных игр',
+  AppLocale.rommLinkSourceHash: 'Связано по хешу с {name}',
+  AppLocale.rommMatchByHash: 'Найти по хешу',
+  AppLocale.rommMatchByHashBusy: 'Поиск по хешу…',
+  AppLocale.rommMatchByHashNoMatch:
+      'Ни одна запись RomM не имеет хеш этого файла',
+  AppLocale.rommMatchByHashSkipped: 'Не удалось вычислить хеш файла: {reason}',
+  AppLocale.rommMatchByHashFailed: 'Поиск по хешу не удался',
+  AppLocale.rommMatchByHashReasonDisc: 'образы дисков не хешируются',
+  AppLocale.rommMatchByHashReasonOversize:
+      'файл слишком большой для хеширования',
+  AppLocale.rommMatchByHashReasonMissing: 'файл не найден',
+  AppLocale.rommMatchByHashReasonExtractFailed: 'не удалось открыть архив',
+  AppLocale.rommMatchByHashReasonError: 'не удалось прочитать файл',
+  AppLocale.rommShowLibrary: 'Показывать библиотеку RomM в моих системах',
+  AppLocale.rommShowLibrarySubtitle:
+      'Показывает каждую игру с сервера RomM под её системой с отметкой, если её нет на этом устройстве',
+  AppLocale.rommLibraryDefaultScope: 'Область библиотеки по умолчанию',
+  AppLocale.rommLibraryDefaultScopeSubtitle:
+      'С чем открывается список игр: всё на сервере или только загруженные игры',
+  AppLocale.rommCoverCacheSize: 'Размер кэша обложек RomM',
+  AppLocale.rommCoverCacheSizeSubtitle:
+      'Место на диске под обложки RomM, чтобы у удалённых игр были изображения офлайн',
+  AppLocale.rommCoverCacheSizeValue: '{size} МБ',
+  AppLocale.libraryScopeAll: 'Все игры',
+  AppLocale.libraryScopeDownloaded: 'Загруженные',
+  AppLocale.libraryScopeFooter: 'Библиотека: {scope}',
+  AppLocale.libraryScopeToggle: 'Переключить область библиотеки',
+  AppLocale.libraryOfflineCached:
+      'Офлайн — показана кэшированная библиотека RomM',
+  AppLocale.rommRemoteOnlySystemLabel: 'Только на сервере RomM',
+  AppLocale.rommRefreshLibraryNow: 'Обновить библиотеку RomM сейчас',
+  AppLocale.rommRefreshLibraryRunning: 'Обновление библиотеки RomM…',
+  AppLocale.rommRefreshLibraryDone:
+      'Библиотека RomM обновлена: {count} игр на {platforms} платформах',
+  AppLocale.rommRefreshLibraryFailed: 'Не удалось обновить библиотеку RomM',
+  AppLocale.rommRefreshLibraryUnavailable:
+      'Библиотеку RomM сейчас нельзя обновить',
+  AppLocale.rommClearCachedLibrary: 'Очистить кэш библиотеки RomM',
+  AppLocale.rommClearCachedLibraryDone: 'Кэш библиотеки RomM очищен',
+  AppLocale.rommCatalogAsOf: 'Библиотека на {time}',
+  AppLocale.rommCatalogNeverRefreshed: 'Библиотека ещё не обновлялась',
+  AppLocale.rommRemoteNotDownloaded: 'Не загружено',
+  AppLocale.rommRemoteBadge: 'На сервере RomM, не загружено',
+  AppLocale.rommRemoteRetryBadge:
+      'Не удалось загрузить, нажмите A, чтобы повторить',
+  AppLocale.rommRemoteDownloadingBadge: 'Загрузка {percent}%',
+  AppLocale.rommRemoteDownloadingIndeterminate: 'Загрузка…',
+  AppLocale.rommRemoteCancelDownload: 'Отменить загрузку',
+  AppLocale.rommRemoteDownloadConfirmTitle: 'Загрузить с RomM',
+  AppLocale.rommRemoteDownloadConfirmBody:
+      'Загрузить {name} ({size}) в {folder}?',
+  AppLocale.rommRemoteSizeUnknown: 'размер неизвестен',
+  AppLocale.rommRemoteCancelConfirmTitle: 'Отменить загрузку',
+  AppLocale.rommRemoteCancelConfirmBody:
+      'Остановить загрузку {name}? Частично загруженный файл будет удалён.',
+  AppLocale.rommRemoteOfflineNotice:
+      'Недоступно офлайн: сервер RomM недоступен',
+  AppLocale.rommRemotePlayNow: 'Играть сейчас',
+  AppLocale.rommRemotePlayLater: 'Позже',
+  AppLocale.rommRemoteDownloadReadyTitle: 'Загрузка завершена',
+  AppLocale.rommRemoteDownloadReadyBody: '{name} готова к запуску.',
+  AppLocale.rommRemoteSecondaryState: 'На сервере RomM, не загружено',
+  AppLocale.collectionPushRomm: 'Отправить в RomM',
+  AppLocale.collectionRommPushed: 'Отправлена в RomM',
+  AppLocale.collectionPushRommOutcome:
+      '«{name}» отправлена в RomM: отправлено {pushed}, не привязано {unlinked}',
+  AppLocale.collectionPushRommAlreadyExists:
+      'Коллекция с таким названием уже есть в RomM',
+  AppLocale.collectionPushRommDenied:
+      'Этот вход в RomM не может изменять коллекции',
+  AppLocale.collectionPushRommFailed: 'Не удалось отправить «{name}» в RomM',
+  AppLocale.collectionDeleteRommTitle: 'Удалить и в RomM?',
+  AppLocale.collectionDeleteRommBody:
+      '«{name}» была отправлена в RomM. Удалить её и там или оставить копию в RomM?',
+  AppLocale.collectionDeleteRommConfirm: 'Удалить в RomM',
+  AppLocale.collectionDeleteRommKeep: 'Оставить в RomM',
+  AppLocale.collectionUnlinkPushedConfirm:
+      'Эта коллекция перестанет отправлять изменения в RomM. Её игры остаются здесь и в RomM.',
+  AppLocale.rommSyncOutcomeCollectionManagedHere:
+      'Коллекция «{name}» управляется с этого устройства и не была обновлена из RomM',
+  AppLocale.collectionPushRommMembersQueued:
+      '«{name}» создана на RomM; игры будут отправлены, когда сервер станет доступен',
+  AppLocale.neoSyncLoginSuccessfulEmailNotVerified:
+      'Вход выполнен, но email ещё не подтвержден',
+  AppLocale.neoSyncVerificationEmailSent: 'Письмо с подтверждением отправлено',
+  AppLocale.neoSyncPasswordResetEmailSent:
+      'Письмо для сброса пароля отправлено',
+  AppLocale.neoSyncNotAuthenticated: 'Вход не выполнен',
+  AppLocale.rommUploadMenuItem: 'Загрузить в RomM',
+  AppLocale.rommUploadTitle: 'Загрузить в RomM',
+  AppLocale.rommUploadSystemRowTitle: 'Загрузить игры, которых нет в RomM',
+  AppLocale.rommUploadSystemRowSubtitle:
+      'Отправить игры этой системы, которых нет в RomM',
+  AppLocale.rommUploadSystemRowRunning: 'Загрузка {name} ({current}/{total})',
+  AppLocale.rommUploadConfirmBody:
+      '{count} игр ({size}) будут загружены в RomM по очереди. Плейлисты и образы дисков пропускаются.',
+  AppLocale.rommUploadConfirmAction: 'Загрузить',
+  AppLocale.rommUploadPreparing: 'Подготовка загрузки в RomM…',
+  AppLocale.rommUploadProgress: 'Загрузка {name} ({current}/{total})',
+  AppLocale.rommUploadNoPlatform:
+      'В RomM нет платформы для {system}. Добавьте её на сервере RomM и загрузите снова.',
+  AppLocale.rommUploadUnknownSystem:
+      'NeoStation не знает системы с именем {system}, поэтому не может выбрать платформу RomM. Проверьте имя папки с ROM.',
+  AppLocale.rommUploadAmbiguousPlatform:
+      'В RomM несколько платформ для {system}: {platforms}. Объедините их на сервере и загрузите снова.',
+  AppLocale.rommUploadNothingToUpload:
+      'Нечего загружать: в RomM уже есть все игры {system}',
+  AppLocale.rommUploadAlreadyLinked: 'Эта игра уже связана с RomM',
+  AppLocale.rommUploadBusy: 'Загрузка в RomM уже выполняется',
+  AppLocale.rommUploadNotOffered: 'RomM сейчас не может принимать загрузки',
+  AppLocale.rommUploadSummary:
+      '{uploaded} загружено, {skipped} пропущено, {failed} с ошибкой',
+  AppLocale.rommUploadSummaryCancelled: 'Загрузка отменена — {summary}',
+  AppLocale.rommUploadSummaryDisconnected:
+      'Загрузка остановлена, RomM недоступен — {summary}',
+  AppLocale.rommUploadScanRequested:
+      'Сканирование библиотеки запрошено на сервере',
+  AppLocale.rommUploadScanPending:
+      'Ожидается сканирование библиотеки на сервере',
+  AppLocale.rommUploadScanRefused:
+      'Загружено, но этот сервер не позволяет NeoStation запустить сканирование. Запустите его в RomM, чтобы файлы попали в библиотеку.',
+  AppLocale.rommUploadLinkNow: 'Связать сейчас',
+  AppLocale.rommUploadLinkNowResult: 'Связано игр: {count}',
+  AppLocale.rommUploadLinkNowNothing:
+      'Пока ничего не связано; сервер, возможно, ещё сканирует',
+  AppLocale.rommUploadMetadataPushed: 'Отправлены сведения об играх: {count}',
+  AppLocale.rommUploadSkippedLine: 'Пропущено {name}: {reason}',
+  AppLocale.rommUploadFailedLine: 'Ошибка {name}: {reason}',
+  AppLocale.rommUploadMore: '+{count} ещё',
+  AppLocale.rommUploadSkipMultiFile: 'игра из нескольких файлов',
+  AppLocale.rommUploadSkipDiscContainer: 'образ диска',
+  AppLocale.rommUploadSkipMissing: 'файл не найден',
+  AppLocale.rommUploadSkipEmpty: 'пустой файл',
+  AppLocale.rommUploadSkipUnsendableName:
+      'имя файла содержит символы, которые сервер не может сохранить',
+  AppLocale.rommUploadSkipAlreadyExists: 'уже есть на сервере',
+  AppLocale.rommUploadFailScopeDenied:
+      'этот аккаунт RomM не может записывать ROM',
+  AppLocale.rommUploadFailCancelled: 'отменено',
+  AppLocale.rommUploadFailBusy: 'выполнялась другая загрузка',
+  AppLocale.rommUploadFailGated: 'сервер не может принимать загрузки',
+  AppLocale.rommUploadFailOther: 'ошибка загрузки',
+
+  // Setup wizard: RomM step (ADR-0021, SPEC-0020)
+  AppLocale.wizardRommStepTitle: 'Подключение к RomM',
+  AppLocale.wizardRommStepDesc:
+      'Ваша библиотека хранится на сервере RomM? Подключитесь сейчас — NeoStation свяжет уже имеющиеся игры и сможет показать остальные. Это можно сделать и позже на вкладке RomM.',
+  AppLocale.wizardRommStepConnectedDesc:
+      'Подключено. Игры связываются с сервером в фоновом режиме.',
+  AppLocale.resetNeoStation: 'Сбросить NeoStation',
+  AppLocale.resetNeoStationDesc:
+      'Удаляет всё, что сохранил NeoStation, и возвращает к первичной настройке',
+  AppLocale.resetDialogTitle: 'Сбросить NeoStation?',
+  AppLocale.resetDialogDeletes:
+      'Это удалит базу данных библиотеки, полученные метаданные и изображения, кэшированные обложки RomM, сохранённые учётные данные, настройки и журнал.',
+  AppLocale.resetDialogKeeps:
+      'Ваши файлы ROM, сохранений, состояний и BIOS останутся на месте.',
+  AppLocale.resetDialogHint: 'Введите RESET для подтверждения',
+  AppLocale.resetDialogButton: 'Сбросить NeoStation',
+  AppLocale.resetFailuresHeading: 'Не удалось удалить часть данных:',
+  AppLocale.resetRestartNotice:
+      'NeoStation сброшен. Запустите его снова, чтобы открылся мастер настройки.',
 };
