@@ -339,6 +339,8 @@ class SqliteConfigService {
             ? userConfig!['game_details_tab'].toString()
             : 'wheel',
         // Missing column/row => '0' => tab visible (see migration v106).
+        gamepadGlyphStyle:
+            userConfig?['gamepad_glyph_style']?.toString() ?? 'auto',
         hideTabSync:
             (int.tryParse(userConfig?['hide_tab_sync']?.toString() ?? '0') ??
                 0) ==
@@ -523,6 +525,7 @@ class SqliteConfigService {
   // older whole-config save cannot revert a concurrent import.
   static Future<void> saveConfig(ConfigModel config) async {
     try {
+        gamepadGlyphStyle: config.gamepadGlyphStyle,
       // One transaction, so a save that fails partway (say, the folders after
       // the settings) stores nothing rather than half the config, and the
       // provider's revert leaves memory matching the database.

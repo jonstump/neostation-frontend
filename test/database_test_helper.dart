@@ -162,6 +162,7 @@ class DatabaseTestHelper {
         hide_search_card INTEGER DEFAULT 1,
         android_apps_as_tab INTEGER DEFAULT 0,
         hide_tab_discovery INTEGER DEFAULT 0,
+        gamepad_glyph_style TEXT DEFAULT 'auto',
         game_grid_columns TEXT DEFAULT 'M',
         game_list_size TEXT DEFAULT 'S',
         game_carousel_card_style TEXT DEFAULT 'fanart',
