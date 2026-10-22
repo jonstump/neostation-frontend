@@ -103,6 +103,8 @@ class ScrapingProgressPanel extends StatelessWidget {
   String _getStepText(BuildContext context, ThreadProcessingStep? step) {
     if (step == null) return AppLocale.idle.getString(context);
     switch (step) {
+      case ThreadProcessingStep.fetchingFromRomm:
+        return AppLocale.scrapeFetchingFromRomm.getString(context);
       case ThreadProcessingStep.fetchingMetadata:
         return AppLocale.fetchingMetadata.getString(context);
       case ThreadProcessingStep.scanningImages:

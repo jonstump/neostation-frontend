@@ -57,6 +57,7 @@ Map<String, dynamic> _detail({int id = 42, String? cover}) => {
   'fs_extension': 'sfc',
   'platform_id': 1,
   'platform_slug': 'snes',
+  'is_identified': true,
   'summary': 'A time-travel RPG.',
   'metadatum': {
     'genres': ['RPG'],
@@ -73,6 +74,7 @@ Map<String, dynamic> _bareDetail() => {
   'fs_extension': 'sfc',
   'platform_id': 1,
   'platform_slug': 'snes',
+  'is_identified': true,
 };
 
 class _FakeRommService extends RommService {
@@ -347,7 +349,6 @@ void main() {
       },
       'snes',
       source: MetadataSource.screenscraper,
-      mode: MetadataWriteMode.replace,
     );
 
     setUp(() async {

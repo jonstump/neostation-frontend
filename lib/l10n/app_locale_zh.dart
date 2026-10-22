@@ -1658,4 +1658,19 @@ const Map<String, dynamic> appLocaleZh = {
   AppLocale.rommSystemFetchFailedToStart: '无法获取 {system} 的 RomM 元数据：{error}',
   AppLocale.rommSystemFetchServerStop:
       '提前停止：RomM 服务器已停止响应或要求降低请求频率。已获取的游戏会保留其元数据。',
+  AppLocale.scrapeFetchingFromRomm: '正在从 RomM 获取元数据…',
+  AppLocale.scrapeCompletedFromRomm: '已从 RomM 抓取',
+  AppLocale.scrapeCompletedFromScreenscraper: '已从 ScreenScraper 抓取',
+  AppLocale.scrapeCompletedFallback: 'RomM 中没有此游戏的数据；已从 ScreenScraper 抓取',
+  AppLocale.scrapeFailedWithReason: '抓取失败：{reason}',
+  AppLocale.scrapeSystemIdMissing: '错误：缺少系统 ID。',
+  AppLocale.scrapeSummaryFromRomm: '来自 RomM：{count}',
+  AppLocale.scrapeSummaryFromScreenscraper: '来自 ScreenScraper：{count}',
+  AppLocale.scrapeBulkRommOnlyStarted: '仅从 RomM 抓取；尚未设置 ScreenScraper',
+  AppLocale.scrapeBulkNoSourceAvailable: '开始抓取前请先登录 ScreenScraper 或连接 RomM',
+  AppLocale.scraperScreenscraperOptional:
+      '已连接 RomM，抓取时会优先使用。登录 ScreenScraper 可将其作为备用来源。',
+  AppLocale.scraperLoginToScreenscraper: '登录 ScreenScraper',
+  AppLocale.scraperSubtitleBoth: '从 RomM 下载游戏元数据，RomM 缺少的部分由 ScreenScraper 补充',
+  AppLocale.scraperSubtitleRomm: '从 RomM 下载游戏元数据',
 };
