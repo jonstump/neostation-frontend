@@ -1848,6 +1848,8 @@ const Map<String, dynamic> appLocaleDe = {
   AppLocale.scrapeCompletedFromScreenscraper: 'Von ScreenScraper gescrapt',
   AppLocale.scrapeCompletedFallback:
       'RomM hatte nichts zu diesem Spiel; von ScreenScraper gescrapt',
+  AppLocale.metadataRommOnly: 'Nur von RomM scrapen',
+  AppLocale.metadataRommOnlyDesc: 'RomM ist verbunden, du kannst also nur von RomM scrapen. Verbinde später einen Anbieter, um zu ergänzen, was RomM fehlt.',
   AppLocale.scrapeCompletedFromNeoAssets: 'Von NeoAssets gescrapt',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM hatte nichts zu diesem Spiel; von NeoAssets gescrapt',
   AppLocale.scrapeFailedWithReason: 'Scraping fehlgeschlagen: {reason}',

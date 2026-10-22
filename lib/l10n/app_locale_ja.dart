@@ -1719,6 +1719,8 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.scrapeCompletedFromScreenscraper: 'ScreenScraper からスクレイピングしました',
   AppLocale.scrapeCompletedFallback:
       'RomM にはこのゲームのデータがなかったため、ScreenScraper からスクレイピングしました',
+  AppLocale.metadataRommOnly: 'RomM のみからスクレイピング',
+  AppLocale.metadataRommOnlyDesc: 'RomM に接続済みのため、RomM だけからスクレイピングできます。RomM にないデータは、後でプロバイダーに接続して補えます。',
   AppLocale.scrapeCompletedFromNeoAssets: 'NeoAssets からスクレイピングしました',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM にはこのゲームのデータがなかったため、NeoAssets からスクレイピングしました',
   AppLocale.scrapeFailedWithReason: 'スクレイピングに失敗しました: {reason}',

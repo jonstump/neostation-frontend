@@ -1730,6 +1730,8 @@ const Map<String, dynamic> appLocaleKo = {
   AppLocale.scrapeCompletedFromScreenscraper: 'ScreenScraper에서 게임 정보를 가져왔습니다',
   AppLocale.scrapeCompletedFallback:
       'RomM에 이 게임의 정보가 없어 ScreenScraper에서 가져왔습니다',
+  AppLocale.metadataRommOnly: 'RomM에서만 정보 가져오기',
+  AppLocale.metadataRommOnlyDesc: 'RomM이 연결되어 있어 RomM에서만 정보를 가져올 수 있습니다. RomM에 없는 정보는 나중에 제공자를 연결해 채울 수 있습니다.',
   AppLocale.scrapeCompletedFromNeoAssets: 'NeoAssets에서 게임 정보를 가져왔습니다',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM에 이 게임의 정보가 없어 NeoAssets에서 가져왔습니다',
   AppLocale.scrapeFailedWithReason: '게임 정보 가져오기 실패: {reason}',

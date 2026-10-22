@@ -1428,6 +1428,8 @@ mixin AppLocale {
   static const String scrapeCompletedFromScreenscraper =
       'scrape_completed_from_screenscraper';
   static const String scrapeCompletedFallback = 'scrape_completed_fallback';
+  static const String metadataRommOnly = 'metadata_romm_only';
+  static const String metadataRommOnlyDesc = 'metadata_romm_only_desc';
   static const String scrapeCompletedFromNeoAssets =
       'scrape_completed_from_neoassets';
   static const String scrapeCompletedFallbackNeoAssets =

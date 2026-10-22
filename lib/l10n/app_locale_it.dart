@@ -1851,6 +1851,8 @@ const Map<String, dynamic> appLocaleIt = {
       'Scraping completato da ScreenScraper',
   AppLocale.scrapeCompletedFallback:
       'RomM non aveva nulla per questo gioco; scraping completato da ScreenScraper',
+  AppLocale.metadataRommOnly: 'Scraping solo da RomM',
+  AppLocale.metadataRommOnlyDesc: 'RomM è connesso, quindi puoi fare scraping solo da RomM. Collega un provider in seguito per completare ciò che manca a RomM.',
   AppLocale.scrapeCompletedFromNeoAssets: 'Scraping completato da NeoAssets',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM non aveva nulla per questo gioco; scraping completato da NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Scraping non riuscito: {reason}',

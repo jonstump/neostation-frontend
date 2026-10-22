@@ -1819,6 +1819,8 @@ const Map<String, dynamic> appLocaleRu = {
       'Скрапинг выполнен из ScreenScraper',
   AppLocale.scrapeCompletedFallback:
       'В RomM ничего нет для этой игры; скрапинг выполнен из ScreenScraper',
+  AppLocale.metadataRommOnly: 'Скрапинг только из RomM',
+  AppLocale.metadataRommOnlyDesc: 'RomM подключён, поэтому можно выполнять скрапинг только из него. Позже подключите провайдера, чтобы дополнить то, чего нет в RomM.',
   AppLocale.scrapeCompletedFromNeoAssets: 'Скрапинг выполнен из NeoAssets',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'В RomM ничего нет для этой игры; скрапинг выполнен из NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Ошибка скрапинга: {reason}',

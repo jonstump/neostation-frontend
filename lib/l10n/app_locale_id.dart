@@ -1829,6 +1829,8 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.scrapeCompletedFromScreenscraper: 'Data diambil dari ScreenScraper',
   AppLocale.scrapeCompletedFallback:
       'RomM tidak memiliki data untuk game ini; data diambil dari ScreenScraper',
+  AppLocale.metadataRommOnly: 'Ambil data dari RomM saja',
+  AppLocale.metadataRommOnlyDesc: 'RomM sudah terhubung, jadi kamu bisa mengambil data dari RomM saja. Hubungkan penyedia nanti untuk melengkapi yang tidak ada di RomM.',
   AppLocale.scrapeCompletedFromNeoAssets: 'Data diambil dari NeoAssets',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM tidak memiliki data untuk game ini; data diambil dari NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Scraping gagal: {reason}',
