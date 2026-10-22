@@ -1854,6 +1854,8 @@ const Map<String, dynamic> appLocaleFr = {
       'Scraping effectué depuis ScreenScraper',
   AppLocale.scrapeCompletedFallback:
       'RomM n’avait rien pour ce jeu ; scraping effectué depuis ScreenScraper',
+  AppLocale.scrapeCompletedFromNeoAssets: 'Scraping effectué depuis NeoAssets',
+  AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM n’avait rien pour ce jeu ; scraping effectué depuis NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Échec du scraping : {reason}',
   AppLocale.scrapeSystemIdMissing: 'Erreur : l’ID du système est manquant.',
   AppLocale.scrapeSummaryFromRomm: 'Depuis RomM : {count}',

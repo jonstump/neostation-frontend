@@ -1662,6 +1662,8 @@ const Map<String, dynamic> appLocaleZh = {
   AppLocale.scrapeCompletedFromRomm: '已从 RomM 抓取',
   AppLocale.scrapeCompletedFromScreenscraper: '已从 ScreenScraper 抓取',
   AppLocale.scrapeCompletedFallback: 'RomM 中没有此游戏的数据；已从 ScreenScraper 抓取',
+  AppLocale.scrapeCompletedFromNeoAssets: '已从 NeoAssets 抓取',
+  AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM 中没有此游戏的数据；已从 NeoAssets 抓取',
   AppLocale.scrapeFailedWithReason: '抓取失败：{reason}',
   AppLocale.scrapeSystemIdMissing: '错误：缺少系统 ID。',
   AppLocale.scrapeSummaryFromRomm: '来自 RomM：{count}',

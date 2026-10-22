@@ -1,3 +1,7 @@
+import 'package:flutter/foundation.dart';
+
+import '../constants/system_folder_names.dart';
+import '../models/romm_scrape_step.dart';
 import '../repositories/scraper_repository.dart';
 import 'logger_service.dart';
 import 'neoassets_scraper/neoassets_scrape_service.dart';
@@ -18,6 +22,8 @@ class MetadataProviderService {
   /// The provider with a stored session, or null when signed out of both.
   /// NeoAssets wins if both somehow hold one.
   static Future<MetadataProviderKind?> active() async {
+    final override = activeOverride;
+    if (override != null) return override();
     if (await NeoAssetsScrapeService.isSignedIn()) {
       return MetadataProviderKind.neoAssets;
     }
@@ -27,14 +33,35 @@ class MetadataProviderService {
     return null;
   }
 
+  /// Replaces [active] in tests, which have no stored sessions to read.
+  @visibleForTesting
+  static Future<MetadataProviderKind?> Function()? activeOverride;
+
+  /// Replaces the NeoAssets scrape in tests; given the ROM filename.
+  @visibleForTesting
+  static Future<Map<String, dynamic>> Function(String romName)?
+  neoAssetsScrapeOverride;
+
   static Future<bool> hasActiveSession() async => (await active()) != null;
 
   /// Whether the active provider can search for a game by hand (Identify…).
   static Future<bool> supportsIdentify() async =>
       (await active()) == MetadataProviderKind.screenScraper;
 
-  /// Scrapes one game with the active provider. Same result shape as
-  /// [ScreenScraperService.scrapeSingleGame].
+  /// `source` value of a scrape result map when NeoAssets handled the game.
+  static const String scrapeSourceNeoAssets = 'neoassets';
+
+  /// Scrapes one game: RomM first when [rommStep] is given (the app is
+  /// connected to RomM), then the active provider for whatever RomM did not
+  /// supply. Same result shape as [ScreenScraperService.scrapeSingleGame]:
+  /// every map carries `source` (`romm`, `screenscraper` or `neoassets`) and
+  /// `rommAttempted`.
+  ///
+  /// With ScreenScraper active, or no provider signed in, the whole chain is
+  /// [ScreenScraperService.scrapeSingleGame]'s, which also covers a RomM-only
+  /// install. With NeoAssets active the RomM step runs here and NeoAssets
+  /// follows it.
+  // Governing: ADR-0006, SPEC-0006 REQ "RomM Scrape Step"
   static Future<Map<String, dynamic>> scrapeSingleGame({
     required String appSystemId,
     required String romName,
@@ -43,17 +70,39 @@ class MetadataProviderService {
     String? gameName,
     Function(String status, double progress)? onProgress,
     bool forceOverwrite = false,
+    RommScrapeStep? rommStep,
   }) async {
     if (await active() == MetadataProviderKind.neoAssets) {
-      return NeoAssetsScrapeService.scrapeSingleGame(
-        appSystemId: appSystemId,
-        romName: romName,
-        systemFolder: systemFolder,
-        romPath: romPath,
-        gameName: gameName,
-        onProgress: onProgress,
-        forceOverwrite: forceOverwrite,
-      );
+      if (rommStep != null) {
+        final step = await ScreenScraperService.runRommStep(
+          rommStep,
+          RommScrapeTarget(
+            appSystemId: SystemFolderNames.rowSystemFolder(appSystemId),
+            filename: romName,
+            systemFolder: systemFolder,
+            forceOverwrite: forceOverwrite,
+          ),
+          onProgress: onProgress,
+        );
+        if (step.scraped) return ScreenScraperService.rommScrapedResult();
+      }
+      final neoAssetsScrape = neoAssetsScrapeOverride;
+      final result = neoAssetsScrape != null
+          ? await neoAssetsScrape(romName)
+          : await NeoAssetsScrapeService.scrapeSingleGame(
+            appSystemId: appSystemId,
+            romName: romName,
+            systemFolder: systemFolder,
+            romPath: romPath,
+            gameName: gameName,
+            onProgress: onProgress,
+            forceOverwrite: forceOverwrite,
+          );
+      return {
+        ...result,
+        'source': scrapeSourceNeoAssets,
+        'rommAttempted': rommStep != null,
+      };
     }
     return ScreenScraperService.scrapeSingleGame(
       appSystemId: appSystemId,
@@ -63,6 +112,7 @@ class MetadataProviderService {
       gameName: gameName,
       onProgress: onProgress,
       forceOverwrite: forceOverwrite,
+      rommStep: rommStep,
     );
   }
 

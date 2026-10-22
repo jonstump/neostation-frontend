@@ -37,6 +37,7 @@ import '../../utils/gamepad_nav.dart';
 import '../../utils/performance_mode.dart';
 import '../../utils/letter_jump.dart';
 import '../../providers/file_provider.dart';
+import '../../providers/romm_provider.dart';
 import '../../providers/sqlite_config_provider.dart';
 import '../../providers/collections_provider.dart';
 import '../../providers/sqlite_database_provider.dart';
@@ -71,6 +72,7 @@ import '../../constants/system_folder_names.dart';
 import '../search_screen/search_screen.dart';
 import '../../utils/artwork_cache.dart';
 import '../../utils/game_list_update.dart';
+import '../../utils/scrape_result_message.dart';
 
 import 'package:neostation/themes/chrome_surface.dart';
 import 'package:neostation/widgets/neo_glass.dart';
@@ -2206,7 +2208,16 @@ class _SystemGamesListState extends State<SystemGamesList> {
   /// grids already render. Bound to the Select + A chord in those views.
   ///
   /// With [identifyAs], the ROM is first pointed at that ScreenScraper game
-  /// (Identify…) and scraped from it, overwriting what was there.
+  /// (Identify…) and scraped from it, overwriting what was there. An
+  /// Identify… scrape is a ScreenScraper correction of a wrong match and so
+  /// stays ScreenScraper-only.
+  static NotificationType _scrapeNotificationTypeFor(ScrapeResultTone tone) =>
+      switch (tone) {
+        ScrapeResultTone.success => NotificationType.success,
+        ScrapeResultTone.info => NotificationType.info,
+        ScrapeResultTone.error => NotificationType.error,
+      };
+
   Future<void> _scrapeSelectedGame({int? identifyAs}) async {
     final game = _selectedGame;
     if (game == null || _isScrapingSelectedGame) return;
@@ -2222,7 +2233,12 @@ class _SystemGamesListState extends State<SystemGamesList> {
     final scrapeSystemId = game.systemId ?? widget.system.id;
     if (scrapeSystemId == null) return;
 
-    if (!await MetadataProviderService.hasActiveSession()) {
+    // RomM goes first when connected, so a RomM-only install can scrape with
+    // no metadata provider signed in. Read the step before the first await.
+    final rommStep = identifyAs == null
+        ? context.read<RommProvider>().scrapeStep(_fileProvider)
+        : null;
+    if (rommStep == null && !await MetadataProviderService.hasActiveSession()) {
       if (!mounted) return;
       AppNotification.showNotification(
         context,
@@ -2307,10 +2323,13 @@ class _SystemGamesListState extends State<SystemGamesList> {
               romPath: game.romPath ?? '',
               gameName: game.name,
               forceOverwrite: forceOverwrite,
+              rommStep: rommStep,
               onProgress: onProgress,
             );
 
       if (!mounted) return;
+      // The notification names the source that handled the game.
+      final message = scrapeResultMessageFor(result);
       if (result['success'] == true) {
         // Drop the decoded copies of every artwork file the scrape may have
         // rewritten, so the rebuild below reads the new files from disk.
@@ -2323,15 +2342,15 @@ class _SystemGamesListState extends State<SystemGamesList> {
         if (mounted) {
           AppNotification.showNotification(
             context,
-            AppLocale.scrapeSuccessful.getString(context),
-            type: NotificationType.success,
+            message.format((key) => key.getString(context)),
+            type: _scrapeNotificationTypeFor(message.tone),
           );
         }
       } else {
         AppNotification.showNotification(
           context,
-          result['message'].toString().getString(context),
-          type: NotificationType.error,
+          message.format((key) => key.getString(context)),
+          type: _scrapeNotificationTypeFor(message.tone),
         );
       }
     } catch (e) {

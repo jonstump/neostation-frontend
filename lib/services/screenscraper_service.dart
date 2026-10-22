@@ -763,6 +763,49 @@ class ScreenScraperService {
   /// (whether or not RomM was attempted first).
   static const String scrapeSourceScreenscraper = 'screenscraper';
 
+  /// The result map of a game the RomM step scraped.
+  static Map<String, dynamic> rommScrapedResult() => {
+    'success': true,
+    'message': AppLocale.scrapeSuccessful,
+    'source': scrapeSourceRomm,
+    'rommAttempted': true,
+  };
+
+  /// Offers [target] to the RomM [step], the first link of every per-game
+  /// scrape chain whichever provider comes after it.
+  ///
+  /// Never throws: a throwing step is a failed one, and a failed step, like
+  /// any step that did not scrape, is logged and left for the next source.
+  // Governing: ADR-0006, SPEC-0006 REQ "RomM Scrape Step"
+  static Future<RommScrapeStepResult> runRommStep(
+    RommScrapeStep step,
+    RommScrapeTarget target, {
+    Function(String status, double progress)? onProgress,
+  }) async {
+    onProgress?.call(AppLocale.scrapeFetchingFromRomm, 0.05);
+    RommScrapeStepResult result;
+    try {
+      result = await step(target);
+    } catch (e) {
+      result = RommScrapeStepResult.failed(e);
+    }
+    if (result.scraped) return result;
+    if (result.status == RommScrapeStepStatus.failed) {
+      _log.w(
+        'RomM scrape step failed, falling through to the next source '
+        '(filename=${target.filename}, system=${target.systemFolder}, '
+        'error=${result.error})',
+      );
+    } else {
+      _log.i(
+        'RomM scrape step ${result.status.name}, '
+        'falling through to the next source '
+        '(filename=${target.filename}, system=${target.systemFolder})',
+      );
+    }
+    return result;
+  }
+
   /// Scrapes a single game by its filename and updates its local state.
   ///
   /// With a [rommStep] the game is offered to RomM first; when the step
@@ -819,44 +862,19 @@ class ScreenScraperService {
     var rommAlreadyComplete = false;
 
     if (rommStep != null) {
-      onProgress?.call(AppLocale.scrapeFetchingFromRomm, 0.05);
-      final target = RommScrapeTarget(
-        appSystemId: appSystemId,
-        filename: romName,
-        systemFolder: systemFolder,
-        forceOverwrite: forceOverwrite,
+      final stepResult = await runRommStep(
+        rommStep,
+        RommScrapeTarget(
+          appSystemId: appSystemId,
+          filename: romName,
+          systemFolder: systemFolder,
+          forceOverwrite: forceOverwrite,
+        ),
+        onProgress: onProgress,
       );
-      RommScrapeStepResult stepResult;
-      try {
-        stepResult = await rommStep(target);
-      } catch (e) {
-        // A step never throws by contract; a throw is a failed step and the
-        // chain still falls through to ScreenScraper.
-        stepResult = RommScrapeStepResult.failed(e);
-      }
-      if (stepResult.scraped) {
-        return {
-          'success': true,
-          'message': AppLocale.scrapeSuccessful,
-          'source': scrapeSourceRomm,
-          'rommAttempted': true,
-        };
-      }
+      if (stepResult.scraped) return rommScrapedResult();
       rommAlreadyComplete =
           stepResult.status == RommScrapeStepStatus.alreadyComplete;
-      if (stepResult.status == RommScrapeStepStatus.failed) {
-        _log.w(
-          'RomM scrape step failed, falling through to ScreenScraper '
-          '(filename=$romName, system=$systemFolder, '
-          'error=${stepResult.error})',
-        );
-      } else {
-        _log.i(
-          'RomM scrape step ${stepResult.status.name}, '
-          'falling through to ScreenScraper '
-          '(filename=$romName, system=$systemFolder)',
-        );
-      }
     }
 
     try {
@@ -866,14 +884,7 @@ class ScreenScraperService {
         // RomM already holds everything it carries for this game and there is
         // no second source to consult, so this is a success, not a missing
         // credential. (#233)
-        if (rommAlreadyComplete) {
-          return {
-            'success': true,
-            'message': AppLocale.scrapeSuccessful,
-            'source': scrapeSourceRomm,
-            'rommAttempted': true,
-          };
-        }
+        if (rommAlreadyComplete) return rommScrapedResult();
         return screenscraperResult(false, AppLocale.scrapeNoCredentials);
       }
 

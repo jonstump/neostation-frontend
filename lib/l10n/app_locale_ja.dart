@@ -1719,6 +1719,8 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.scrapeCompletedFromScreenscraper: 'ScreenScraper からスクレイピングしました',
   AppLocale.scrapeCompletedFallback:
       'RomM にはこのゲームのデータがなかったため、ScreenScraper からスクレイピングしました',
+  AppLocale.scrapeCompletedFromNeoAssets: 'NeoAssets からスクレイピングしました',
+  AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM にはこのゲームのデータがなかったため、NeoAssets からスクレイピングしました',
   AppLocale.scrapeFailedWithReason: 'スクレイピングに失敗しました: {reason}',
   AppLocale.scrapeSystemIdMissing: 'エラー: システム ID がありません。',
   AppLocale.scrapeSummaryFromRomm: 'RomM から: {count}',
