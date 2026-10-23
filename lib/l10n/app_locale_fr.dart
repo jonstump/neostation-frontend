@@ -1867,6 +1867,8 @@ const Map<String, dynamic> appLocaleFr = {
       "RomM injoignable ; récupéré depuis ScreenScraper",
   AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM injoignable ; récupéré depuis NeoAssets",
   AppLocale.scrapeSummaryRommUnavailable: "RomM injoignable pour : {count}",
+  AppLocale.scrapeStoppedRommUnreachable:
+      "Scraping arrêté : le serveur RomM est injoignable. Les jeux déjà traités ont été conservés.",
   AppLocale.scrapeSummaryFromRomm: 'Depuis RomM : {count}',
   AppLocale.scrapeSummaryFromScreenscraper: 'Depuis ScreenScraper : {count}',
   AppLocale.scrapeBulkRommOnlyStarted:
