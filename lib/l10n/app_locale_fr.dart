@@ -1859,7 +1859,14 @@ const Map<String, dynamic> appLocaleFr = {
   AppLocale.scrapeCompletedFromNeoAssets: 'Scraping effectué depuis NeoAssets',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM n’avait rien pour ce jeu ; scraping effectué depuis NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Échec du scraping : {reason}',
-  AppLocale.scrapeSystemIdMissing: 'Erreur : l’ID du système est manquant.',
+  AppLocale.scrapeNoSourceForGame:
+      "RomM n'a aucune donnée sur ce jeu et ScreenScraper n'est pas connecté. Associez le jeu à RomM ou connectez-vous à ScreenScraper.",
+  AppLocale.scrapeRommUnreachable:
+      "Impossible de joindre RomM et ScreenScraper n'est pas connecté. Vérifiez la connexion à RomM ou connectez-vous à ScreenScraper.",
+  AppLocale.scrapeCompletedRommUnreachable:
+      "RomM injoignable ; récupéré depuis ScreenScraper",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM injoignable ; récupéré depuis NeoAssets",
+  AppLocale.scrapeSummaryRommUnavailable: "RomM injoignable pour : {count}",
   AppLocale.scrapeSummaryFromRomm: 'Depuis RomM : {count}',
   AppLocale.scrapeSummaryFromScreenscraper: 'Depuis ScreenScraper : {count}',
   AppLocale.scrapeBulkRommOnlyStarted:

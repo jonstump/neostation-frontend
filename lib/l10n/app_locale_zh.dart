@@ -1667,7 +1667,13 @@ const Map<String, dynamic> appLocaleZh = {
   AppLocale.scrapeCompletedFromNeoAssets: '已从 NeoAssets 抓取',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM 中没有此游戏的数据；已从 NeoAssets 抓取',
   AppLocale.scrapeFailedWithReason: '抓取失败：{reason}',
-  AppLocale.scrapeSystemIdMissing: '错误：缺少系统 ID。',
+  AppLocale.scrapeNoSourceForGame:
+      "RomM 中没有这款游戏的数据，且尚未登录 ScreenScraper。请将游戏关联到 RomM，或登录 ScreenScraper。",
+  AppLocale.scrapeRommUnreachable:
+      "无法连接 RomM，且尚未登录 ScreenScraper。请检查 RomM 连接，或登录 ScreenScraper。",
+  AppLocale.scrapeCompletedRommUnreachable: "无法连接 RomM；已从 ScreenScraper 获取",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "无法连接 RomM；已从 NeoAssets 获取",
+  AppLocale.scrapeSummaryRommUnavailable: "无法连接 RomM 的游戏：{count}",
   AppLocale.scrapeSummaryFromRomm: '来自 RomM：{count}',
   AppLocale.scrapeSummaryFromScreenscraper: '来自 ScreenScraper：{count}',
   AppLocale.scrapeBulkRommOnlyStarted: '仅从 RomM 抓取；尚未设置 ScreenScraper',

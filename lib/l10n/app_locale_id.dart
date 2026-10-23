@@ -1834,7 +1834,15 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.scrapeCompletedFromNeoAssets: 'Data diambil dari NeoAssets',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM tidak memiliki data untuk game ini; data diambil dari NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Scraping gagal: {reason}',
-  AppLocale.scrapeSystemIdMissing: 'Kesalahan: ID sistem tidak ada.',
+  AppLocale.scrapeNoSourceForGame:
+      "RomM tidak memiliki data untuk game ini dan ScreenScraper belum masuk. Tautkan game ke RomM, atau masuk ke ScreenScraper.",
+  AppLocale.scrapeRommUnreachable:
+      "Tidak dapat menjangkau RomM dan ScreenScraper belum masuk. Periksa koneksi RomM, atau masuk ke ScreenScraper.",
+  AppLocale.scrapeCompletedRommUnreachable:
+      "RomM tidak dapat dijangkau; diambil dari ScreenScraper",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM tidak dapat dijangkau; diambil dari NeoAssets",
+  AppLocale.scrapeSummaryRommUnavailable:
+      "RomM tidak dapat dijangkau untuk: {count}",
   AppLocale.scrapeSummaryFromRomm: 'Dari RomM: {count}',
   AppLocale.scrapeSummaryFromScreenscraper: 'Dari ScreenScraper: {count}',
   AppLocale.scrapeBulkRommOnlyStarted:

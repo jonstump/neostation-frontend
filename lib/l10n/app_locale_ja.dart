@@ -1724,7 +1724,14 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.scrapeCompletedFromNeoAssets: 'NeoAssets からスクレイピングしました',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM にはこのゲームのデータがなかったため、NeoAssets からスクレイピングしました',
   AppLocale.scrapeFailedWithReason: 'スクレイピングに失敗しました: {reason}',
-  AppLocale.scrapeSystemIdMissing: 'エラー: システム ID がありません。',
+  AppLocale.scrapeNoSourceForGame:
+      "このゲームのデータはRomMになく、ScreenScraperにもログインしていません。ゲームをRomMにリンクするか、ScreenScraperにログインしてください。",
+  AppLocale.scrapeRommUnreachable:
+      "RomMに接続できず、ScreenScraperにもログインしていません。RomMの接続を確認するか、ScreenScraperにログインしてください。",
+  AppLocale.scrapeCompletedRommUnreachable:
+      "RomMに接続できないため、ScreenScraperから取得しました",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomMに接続できないため、NeoAssetsから取得しました",
+  AppLocale.scrapeSummaryRommUnavailable: "RomMに接続できなかったゲーム: {count}",
   AppLocale.scrapeSummaryFromRomm: 'RomM から: {count}',
   AppLocale.scrapeSummaryFromScreenscraper: 'ScreenScraper から: {count}',
   AppLocale.scrapeBulkRommOnlyStarted:

@@ -1824,7 +1824,14 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.scrapeCompletedFromNeoAssets: 'Скрапинг выполнен из NeoAssets',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'В RomM ничего нет для этой игры; скрапинг выполнен из NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Ошибка скрапинга: {reason}',
-  AppLocale.scrapeSystemIdMissing: 'Ошибка: отсутствует ID системы.',
+  AppLocale.scrapeNoSourceForGame:
+      "В RomM нет данных об этой игре, а вход в ScreenScraper не выполнен. Свяжите игру с RomM или войдите в ScreenScraper.",
+  AppLocale.scrapeRommUnreachable:
+      "Не удалось связаться с RomM, а вход в ScreenScraper не выполнен. Проверьте подключение к RomM или войдите в ScreenScraper.",
+  AppLocale.scrapeCompletedRommUnreachable:
+      "RomM недоступен; получено из ScreenScraper",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM недоступен; получено из NeoAssets",
+  AppLocale.scrapeSummaryRommUnavailable: "RomM недоступен для: {count}",
   AppLocale.scrapeSummaryFromRomm: 'Из RomM: {count}',
   AppLocale.scrapeSummaryFromScreenscraper: 'Из ScreenScraper: {count}',
   AppLocale.scrapeBulkRommOnlyStarted:

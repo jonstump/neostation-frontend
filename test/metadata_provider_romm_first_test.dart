@@ -85,6 +85,23 @@ void main() {
     expect(result['source'], MetadataProviderService.scrapeSourceNeoAssets);
   });
 
+  test('an unreachable RomM is reported as such, not as "had nothing"', () async {
+    final result = await scrape(
+      rommStep: stepAnswering(RommScrapeStepStatus.serverSkipped),
+    );
+
+    expect(neoAssetsCalls, ['ct.sfc']);
+    expect(result['rommUnavailable'], isTrue);
+  });
+
+  test('RomM with nothing is not reported as unreachable', () async {
+    final result = await scrape(
+      rommStep: stepAnswering(RommScrapeStepStatus.notFound),
+    );
+
+    expect(result['rommUnavailable'], isFalse);
+  });
+
   test('without RomM, NeoAssets runs and RomM is not claimed', () async {
     final result = await scrape();
 

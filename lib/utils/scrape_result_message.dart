@@ -59,6 +59,16 @@ ScrapeResultMessage scrapeResultMessageFor(Map<String, dynamic> result) {
     }
     final neoAssets =
         result['source'] == MetadataProviderService.scrapeSourceNeoAssets;
+    // RomM could not be reached, which is not the same claim as "RomM had
+    // nothing for this game".
+    if (result['rommUnavailable'] == true) {
+      return ScrapeResultMessage(
+        key: neoAssets
+            ? AppLocale.scrapeCompletedRommUnreachableNeoAssets
+            : AppLocale.scrapeCompletedRommUnreachable,
+        tone: ScrapeResultTone.success,
+      );
+    }
     if (result['rommAttempted'] == true) {
       return ScrapeResultMessage(
         key: neoAssets
@@ -86,7 +96,10 @@ ScrapeResultMessage scrapeResultMessageFor(Map<String, dynamic> result) {
   // Missing credentials is a setup condition, not a failed attempt, and the
   // grid and card sites showed it as an info toast before the RomM-first
   // chain moved the check behind the step; keep that tone.
-  final tone = reasonKey == AppLocale.scrapeNoCredentials
+  final tone =
+      reasonKey == AppLocale.scrapeNoCredentials ||
+          reasonKey == AppLocale.scrapeNoSourceForGame ||
+          reasonKey == AppLocale.scrapeRommUnreachable
       ? ScrapeResultTone.info
       : ScrapeResultTone.error;
   return ScrapeResultMessage(

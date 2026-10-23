@@ -1853,7 +1853,14 @@ const Map<String, dynamic> appLocaleDe = {
   AppLocale.scrapeCompletedFromNeoAssets: 'Von NeoAssets gescrapt',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM hatte nichts zu diesem Spiel; von NeoAssets gescrapt',
   AppLocale.scrapeFailedWithReason: 'Scraping fehlgeschlagen: {reason}',
-  AppLocale.scrapeSystemIdMissing: 'Fehler: System-ID fehlt.',
+  AppLocale.scrapeNoSourceForGame:
+      "RomM hat keine Daten zu diesem Spiel und ScreenScraper ist nicht angemeldet. Verknüpfe das Spiel mit RomM oder melde dich bei ScreenScraper an.",
+  AppLocale.scrapeRommUnreachable:
+      "RomM ist nicht erreichbar und ScreenScraper ist nicht angemeldet. Prüfe die RomM-Verbindung oder melde dich bei ScreenScraper an.",
+  AppLocale.scrapeCompletedRommUnreachable:
+      "RomM war nicht erreichbar; von ScreenScraper abgerufen",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM war nicht erreichbar; von NeoAssets abgerufen",
+  AppLocale.scrapeSummaryRommUnavailable: "RomM nicht erreichbar bei: {count}",
   AppLocale.scrapeSummaryFromRomm: 'Von RomM: {count}',
   AppLocale.scrapeSummaryFromScreenscraper: 'Von ScreenScraper: {count}',
   AppLocale.scrapeBulkRommOnlyStarted:

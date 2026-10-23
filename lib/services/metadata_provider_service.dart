@@ -73,6 +73,7 @@ class MetadataProviderService {
     RommScrapeStep? rommStep,
   }) async {
     if (await active() == MetadataProviderKind.neoAssets) {
+      var rommUnavailable = false;
       if (rommStep != null) {
         final step = await ScreenScraperService.runRommStep(
           rommStep,
@@ -85,6 +86,7 @@ class MetadataProviderService {
           onProgress: onProgress,
         );
         if (step.scraped) return ScreenScraperService.rommScrapedResult();
+        rommUnavailable = step.serverUnavailable;
       }
       final neoAssetsScrape = neoAssetsScrapeOverride;
       final result = neoAssetsScrape != null
@@ -102,6 +104,7 @@ class MetadataProviderService {
         ...result,
         'source': scrapeSourceNeoAssets,
         'rommAttempted': rommStep != null,
+        'rommUnavailable': rommUnavailable,
       };
     }
     return ScreenScraperService.scrapeSingleGame(
