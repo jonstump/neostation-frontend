@@ -351,6 +351,7 @@ void main() {
       'fs_extension': 'sfc',
       'platform_id': 1,
       'platform_slug': 'snes',
+      'is_identified': true,
       'summary': 'RomM says',
       'metadatum': {
         'genres': ['Platformer'],
@@ -380,9 +381,8 @@ void main() {
       expect(row['metadata_source'], 'esde');
       expect(row['is_fully_scraped'], 0);
       expect(
-        await File(
-          media.getMediaPath('snes', 'box2d', 'a.sfc', 'png'),
-        ).exists(),
+        await File(media.getMediaPath('snes', 'box2d', 'a.sfc', 'png'))
+            .exists(),
         isTrue,
         reason: 'missing art is written under the on-disk key',
       );

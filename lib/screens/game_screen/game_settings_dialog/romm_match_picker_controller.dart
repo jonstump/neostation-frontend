@@ -35,8 +35,9 @@ typedef RommMatchSyncInvalidator = void Function(String romname);
 
 /// Fills the game's metadata gaps from the ROM it was just linked to —
 /// `RommProvider.fetchMetadata` in fill-gaps mode in the app, a fake in tests.
-typedef RommMatchMetadataFetcher =
-    Future<RommMetadataOutcome> Function(RommRom rom);
+typedef RommMatchMetadataFetcher = Future<RommMetadataOutcome> Function(
+  RommRom rom,
+);
 
 /// A picker search that did not complete, with the query it was for and the
 /// underlying failure. A sentinel type so the dialog can tell a failed search

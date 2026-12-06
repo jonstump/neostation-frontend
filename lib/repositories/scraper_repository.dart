@@ -869,7 +869,9 @@ class ScraperRepository {
   /// Merges [incoming] metadata from [source] into
   /// `user_screenscraper_metadata`, writing only columns that are currently
   /// empty. See [buildFillGapsMetadataWrite] for the precedence rules and what
-  /// an inserted row records.
+  /// an inserted row records. [alwaysWrite] holds bookkeeping columns that go
+  /// into the write regardless of the row's current value and on their own
+  /// count as something to write.
   ///
   /// Returns true if a row was created or at least one column was filled.
   static Future<bool> mergeFillGapsMetadata(
@@ -878,6 +880,7 @@ class ScraperRepository {
     Map<String, dynamic> incoming, {
     required MetadataSource source,
     bool insertFullyScraped = false,
+    Map<String, dynamic>? alwaysWrite,
   }) {
     return _mergeFillGaps(
       appSystemId,
@@ -889,6 +892,7 @@ class ScraperRepository {
         incoming: incoming,
         source: source,
         insertFullyScraped: insertFullyScraped,
+        alwaysWrite: alwaysWrite,
       ),
       label: source.dbValue,
     );

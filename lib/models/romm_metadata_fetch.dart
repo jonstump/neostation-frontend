@@ -87,7 +87,7 @@ class RommMetadataOutcome {
 /// linked from a server or repository failure.
 // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Error Handling Standards"
 class RommMetadataFetchException implements Exception {
-  /// `link`, `detail`, `columns`, or `media`.
+  /// `link`, `identified`, `detail`, `columns`, or `media`.
   final String stage;
   final int? romId;
   final String filename;
@@ -105,6 +105,14 @@ class RommMetadataFetchException implements Exception {
     : this(stage: 'link', filename: filename);
 
   bool get isNotLinked => stage == 'link' && cause == null;
+
+  /// The entry exists but RomM never identified it: no metadata provider
+  /// matched it, so it carries a file-made name and default values only, and
+  /// there is nothing worth writing over the game's own.
+  const RommMetadataFetchException.notIdentified(int romId, String filename)
+    : this(stage: 'identified', romId: romId, filename: filename);
+
+  bool get isNotIdentified => stage == 'identified';
 
   @override
   String toString() =>

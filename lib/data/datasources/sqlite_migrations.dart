@@ -8125,5 +8125,4 @@ class SqliteMigrations {
       rethrow;
     }
   }
-
 }

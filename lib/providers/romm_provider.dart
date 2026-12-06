@@ -2100,13 +2100,12 @@ class RommProvider extends ChangeNotifier {
       ];
       for (final (folder, sources) in art) {
         if ((await _saveRommMedia(
-          sources,
-          folder,
-          system,
-          indexedName,
-          fileProvider,
-        ))
-            .kind ==
+              sources,
+              folder,
+              system,
+              indexedName,
+              fileProvider,
+            )).kind ==
             _RommMediaWriteKind.written) {
           wrote = true;
           // The grid lays a card out by the box art's stored proportions:
@@ -2122,19 +2121,18 @@ class RommProvider extends ChangeNotifier {
       }
       if (videoPath != null &&
           (await _saveRommMedia(
-            [videoPath],
-            'videos',
-            system,
-            indexedName,
-            fileProvider,
-            forcedExt: videoPath.toLowerCase().contains('.webm')
-                ? 'webm'
-                : 'mp4',
-            siblingExts: const ['mp4', 'webm'],
-            accept: _looksLikeVideo,
-          ))
-              .kind ==
-          _RommMediaWriteKind.written) {
+                [videoPath],
+                'videos',
+                system,
+                indexedName,
+                fileProvider,
+                forcedExt: videoPath.toLowerCase().contains('.webm')
+                    ? 'webm'
+                    : 'mp4',
+                siblingExts: const ['mp4', 'webm'],
+                accept: _looksLikeVideo,
+              )).kind ==
+              _RommMediaWriteKind.written) {
         wrote = true;
       }
 
@@ -3033,6 +3031,19 @@ class RommProvider extends ChangeNotifier {
       return const RommMetadataOutcome.notFound();
     }
 
+    // An entry RomM never matched to a metadata provider has a name made from
+    // its file and default values: nothing worth writing over the game's own,
+    // in either mode. The same gate a rescrape applies.
+    if (!_rommIdentified(detail)) {
+      _log.i(
+        'RomM metadata fetch: entry $romId is not identified; '
+        '${oneLine(indexedName)} left as it was',
+      );
+      return RommMetadataOutcome.failed(
+        RommMetadataFetchException.notIdentified(romId, indexedName),
+      );
+    }
+
     // app_system_id is a FK to app_systems(id); refuse rather than silently
     // fail the insert if the resolved system somehow has no id.
     final sysId = system.id ?? '';
@@ -3095,6 +3106,11 @@ class RommProvider extends ChangeNotifier {
               metadata,
               source: MetadataSource.romm,
               insertFullyScraped: true,
+              // A later ES-DE import reset deletes imported rows; the flag
+              // must not take the filled columns with it. Ridden along only
+              // with the write the planner above says happens, so a row with
+              // nothing left to fill is never touched.
+              alwaysWrite: const {'esde_imported': 0},
             );
             if (!ok) {
               return _metadataFailure(
@@ -3106,9 +3122,14 @@ class RommProvider extends ChangeNotifier {
             }
           }
         case RommMetadataMode.replace:
+          // A later ES-DE import reset deletes imported rows; the flag must
+          // not take RomM's info with it.
+          metadata['esde_imported'] = 0;
           // saveGameMetadata adds its bookkeeping to the map it is handed, so
           // count first.
-          columnsWritten = metadata.keys.where((k) => k != 'filename').length;
+          columnsWritten = metadata.keys
+              .where((k) => !_metadataBookkeepingColumns.contains(k))
+              .length;
           final ok = await ScraperRepository.saveGameMetadata(
             metadata,
             sysId,
@@ -3197,12 +3218,13 @@ class RommProvider extends ChangeNotifier {
   }
 
   /// Columns a write carries that are not metadata the user sees: the row
-  /// key, scrape state, provenance, and the timestamp.
+  /// key, scrape state, provenance, the ES-DE import flag, and the timestamp.
   static const Set<String> _metadataBookkeepingColumns = {
     'app_system_id',
     'filename',
     'is_fully_scraped',
     'metadata_source',
+    'esde_imported',
     'updated_at',
   };
 
@@ -3298,16 +3320,28 @@ class RommProvider extends ChangeNotifier {
       detail['path_cover_small']?.toString(),
       service.coverUrl(rom),
     ];
-    results.add(
-      await _saveRommMedia(
-        coverSources,
-        'box2d',
-        system,
-        indexedName,
-        fileProvider,
-        skipExisting: skipExisting,
-      ),
+    final coverWrite = await _saveRommMedia(
+      coverSources,
+      'box2d',
+      system,
+      indexedName,
+      fileProvider,
+      skipExisting: skipExisting,
     );
+    results.add(coverWrite);
+    // The grid lays a card out by the box art's stored proportions: a new
+    // cover clears them so the grid measures it afresh, the same clearing a
+    // rescrape performs after its own cover write. A kept cover keeps them.
+    if (coverWrite.kind == _RommMediaWriteKind.written) {
+      final coverSystemId = system.id ?? '';
+      if (coverSystemId.isNotEmpty) {
+        await GameRepository.updateBox2dAspectRatio(
+          coverSystemId,
+          indexedName,
+          '',
+        );
+      }
+    }
 
     // Fanart -> fanarts (card/detail background). When RomM has no cached
     // fanart, the cover doubles as the background so the card is never blank.
@@ -3379,6 +3413,10 @@ class RommProvider extends ChangeNotifier {
           forcedExt: vext,
           siblingExts: const ['mp4', 'webm'],
           skipExisting: skipExisting,
+          // RomM answers a missing file with its web page, a 200 that is not
+          // video; only bytes that actually look like a clip are saved. The
+          // same check a rescrape applies.
+          accept: _looksLikeVideo,
         ),
       );
     }

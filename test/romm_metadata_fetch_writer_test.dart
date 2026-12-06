@@ -28,6 +28,10 @@ import 'database_test_helper.dart';
 /// not-found and not-linked outcomes; a media failure after the columns
 /// landed is partial, logged with its URL; the detail is read once; and the
 /// row is keyed by the map row's stored filename, never the display name.
+/// Plus the four guards upstream #831 gave rescrapeFromRomm, adopted on the
+/// writer in both modes (#301): the unidentified-entry gate, the ES-DE
+/// import flag, the box art proportions clearing, and the video content
+/// check.
 
 // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "RomM Metadata Writer With Two Modes"
 
@@ -60,7 +64,22 @@ final Uint8List _png = Uint8List.fromList([
   2,
   3,
 ]);
-final Uint8List _mp4 = Uint8List.fromList([0, 0, 0, 0x18, 0x66, 0x74, 0x79]);
+// A real MP4 shape: a box of size 24 whose type is `ftyp`, enough for the
+// video content check to accept it.
+final Uint8List _mp4 = Uint8List.fromList([
+  0,
+  0,
+  0,
+  0x18,
+  0x66,
+  0x74,
+  0x79,
+  0x70,
+  0x69,
+  0x73,
+  0x6F,
+  0x6D,
+]);
 
 Map<String, dynamic> _detail({num? rating = 85}) => {
   'id': 42,
@@ -70,6 +89,7 @@ Map<String, dynamic> _detail({num? rating = 85}) => {
   'fs_extension': 'sfc',
   'platform_id': 1,
   'platform_slug': 'snes',
+  'is_identified': true,
   'summary': 'A time-travel RPG.',
   'metadatum': {
     'genres': ['RPG', 'Adventure'],
@@ -525,5 +545,210 @@ void main() {
       expect(r['is_fully_scraped'], 1);
       expect(r['description_fr'], isNull);
     });
+  });
+
+  /// An entry RomM never matched to a metadata provider: the flag says so
+  /// outright, and the values are a file-made name and defaults.
+  Map<String, dynamic> unidentifiedDetail() => {
+    'id': 42,
+    'name': 'ct',
+    'fs_name': 'ct.sfc',
+    'is_identified': false,
+    'summary': null,
+    'metadatum': {'player_count': '1'},
+    'path_cover_large': _coverUrl,
+  };
+
+  /// The four guards upstream #831 gave rescrapeFromRomm, adopted by #301 on
+  /// the writer in both modes.
+  group('guards', () {
+    test('an unidentified entry writes nothing, in either mode', () async {
+      await link();
+      await scrapedRow();
+      svc.detail = unidentifiedDetail();
+
+      final replace = await fetch(RommMetadataMode.replace);
+
+      expect(replace.kind, RommMetadataOutcomeKind.failed);
+      final error = replace.error as RommMetadataFetchException;
+      expect(error.isNotIdentified, isTrue);
+      expect(error.romId, 42);
+      expect(error.filename, 'ct.sfc');
+      // The curated row and its cover are untouched, nothing was fetched.
+      expect((await row())?['real_name'], 'Chrono Trigger (SS)');
+      expect(await mediaFile('box2d', 'png').readAsString(), 'OLD');
+      expect(svc.fetched, isEmpty);
+      expect(
+        LoggerService.instance
+            .takeCapture()
+            .where((l) => l.contains('is not identified'))
+            .toList(),
+        hasLength(1),
+      );
+
+      final fill = await fetch(RommMetadataMode.fillGaps);
+
+      expect(fill.kind, RommMetadataOutcomeKind.failed);
+      expect(
+        (fill.error as RommMetadataFetchException).isNotIdentified,
+        isTrue,
+      );
+      expect((await row())?['real_name'], 'Chrono Trigger (SS)');
+      expect(svc.fetched, isEmpty);
+    });
+
+    test('no flag and no provider ids reads as unidentified', () async {
+      await link();
+      // An older server sends no flag at all; without an id there is still
+      // nothing worth writing.
+      svc.detail = {...(_detail()..remove('is_identified'))};
+
+      final outcome = await fetch(RommMetadataMode.fillGaps);
+
+      expect(outcome.kind, RommMetadataOutcomeKind.failed);
+      expect(
+        (outcome.error as RommMetadataFetchException).isNotIdentified,
+        isTrue,
+      );
+      expect(await row(), isNull);
+    });
+
+    test(
+      'a provider id identifies an entry the flag alone would not',
+      () async {
+        await link();
+        svc.detail = {
+          ...(_detail()..remove('is_identified')),
+          'ss_id': '17151',
+        };
+
+        final outcome = await fetch(RommMetadataMode.fillGaps);
+
+        expect(outcome.kind, RommMetadataOutcomeKind.filled);
+        expect((await row())?['metadata_source'], 'romm');
+      },
+    );
+
+    test(
+      'a fill-gaps write takes an ES-DE row out of the reset\'s reach',
+      () async {
+        await link();
+        // A later ES-DE import reset deletes imported rows; a write landing on
+        // one must clear the flag so RomM's info survives the reset.
+        await ScraperRepository.saveGameMetadata(
+          {
+            'filename': 'ct.sfc',
+            'real_name': 'Imported',
+            'description_en': 'Imported description',
+            'esde_imported': 1,
+          },
+          'snes',
+          source: MetadataSource.esde,
+        );
+
+        final outcome = await fetch(RommMetadataMode.fillGaps);
+
+        expect(outcome.kind, RommMetadataOutcomeKind.filled);
+        final r = (await row())!;
+        expect(r['esde_imported'], 0);
+        expect(r['genre'], 'RPG, Adventure', reason: 'the gap is filled');
+        expect(r['metadata_source'], 'esde', reason: 'the source stays');
+      },
+    );
+
+    test('fill-gaps with nothing to fill never touches the flag', () async {
+      await link();
+      await ScraperRepository.saveGameMetadata(
+        {
+          'filename': 'ct.sfc',
+          'real_name': 'Mine',
+          'description_en': 'Mine',
+          'genre': 'Mine',
+          'developer': 'Mine',
+          'players': '2',
+          'release_date': '2000-01-01',
+          'rating': 3.0,
+          'esde_imported': 1,
+        },
+        'snes',
+        source: MetadataSource.manual,
+        isFullyScraped: true,
+      );
+
+      final outcome = await fetch(RommMetadataMode.fillGaps);
+
+      expect(outcome.columnsWritten, 0);
+      expect((await row())?['esde_imported'], 1);
+    });
+
+    test('a replace write also clears the ES-DE flag', () async {
+      await link();
+      await ScraperRepository.saveGameMetadata(
+        {'filename': 'ct.sfc', 'real_name': 'Imported', 'esde_imported': 1},
+        'snes',
+        source: MetadataSource.esde,
+      );
+
+      final outcome = await fetch(RommMetadataMode.replace);
+
+      expect(outcome.kind, RommMetadataOutcomeKind.replaced);
+      expect((await row())?['esde_imported'], 0);
+    });
+
+    test('a new cover clears the box art\'s stored proportions', () async {
+      await link();
+      await db.execute(
+        "INSERT INTO user_roms (app_system_id, filename, rom_path, "
+        "box2d_aspect_ratio) VALUES ('snes', 'ct.sfc', '/roms/snes/ct.sfc', "
+        "'4/3')",
+      );
+
+      final outcome = await fetch(RommMetadataMode.replace);
+
+      expect(outcome.kind, RommMetadataOutcomeKind.replaced);
+      final rows = await db.query('user_roms', columns: ['box2d_aspect_ratio']);
+      expect(rows.single['box2d_aspect_ratio'], anyOf(isNull, ''));
+    });
+
+    test('a kept cover leaves the stored proportions alone', () async {
+      await link();
+      await scrapedRow(); // a cover is already on disk
+      await db.execute(
+        "INSERT INTO user_roms (app_system_id, filename, rom_path, "
+        "box2d_aspect_ratio) VALUES ('snes', 'ct.sfc', '/roms/snes/ct.sfc', "
+        "'4/3')",
+      );
+
+      final outcome = await fetch(RommMetadataMode.fillGaps);
+
+      expect(outcome.kind, RommMetadataOutcomeKind.filled);
+      final rows = await db.query('user_roms', columns: ['box2d_aspect_ratio']);
+      expect(rows.single['box2d_aspect_ratio'], '4/3');
+    });
+
+    test(
+      'a video that is really the server\'s web page is not saved',
+      () async {
+        await link();
+        // RomM answers a missing file with its web page: a 200 of HTML where
+        // the clip should be. Only bytes that look like a clip are saved.
+        svc.assets[_videoUrl] = Uint8List.fromList(
+          '<!DOCTYPE html><html><head><title>RomM</title></head></html>'
+              .codeUnits,
+        );
+
+        final outcome = await fetch(RommMetadataMode.replace);
+
+        expect(outcome.kind, RommMetadataOutcomeKind.replaced);
+        expect(
+          outcome.mediaWritten,
+          4,
+          reason: 'cover, fanart, wheel and screenshot are independent',
+        );
+        expect(outcome.mediaFailed, 0);
+        expect(await mediaFile('videos', 'mp4').exists(), isFalse);
+        expect(await mediaFile('videos', 'webm').exists(), isFalse);
+      },
+    );
   });
 }
