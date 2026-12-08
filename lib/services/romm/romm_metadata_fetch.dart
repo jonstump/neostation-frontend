@@ -5,8 +5,132 @@ import '../../models/romm_metadata_fetch.dart';
 import '../../models/system_model.dart';
 import '../../repositories/romm_save_map_repository.dart';
 import '../../utils/bounded_concurrency.dart';
+import '../../utils/semaphore.dart';
 import '../logger_service.dart';
+import '../romm_service.dart';
 import 'romm_paging.dart';
+
+/// The server-facing side of every RomM metadata fetch: the one gate every
+/// call shares, and the one measurement of what those calls put on the
+/// server.
+///
+/// The per-system pass bounds its *games* with [runBounded], but the writer
+/// is also called directly — a link-picker confirm, a browser confirm, the
+/// replace a completed download performs — and those paths had no bound at
+/// all: a finished bulk sync firing its completion fetches could put as many
+/// requests on the server as it had just finished transfers. One gate, sized
+/// [RommPaging.concurrency] like the pass's own pool, covers both: the pass
+/// and every ad-hoc caller share the same three slots, so the writer's
+/// worst-case footprint is the same whether or not a pass is running.
+///
+/// The gate lives in the writer — one acquisition per `fetchMetadataForRomId`
+/// call, never nested, and the pass's `runBounded` workers never acquire it
+/// themselves — so equal sizes cannot deadlock: a worker or an ad-hoc call
+/// holds at most one slot, waits for nothing else while holding it, and
+/// releases in a `finally`.
+///
+/// It is a FIFO [Semaphore], not a [LifoSemaphore]: that one is for work
+/// whose value decays while it waits (grid tiles the user has scrolled
+/// past), and its own documentation says not to use it for work that must
+/// complete — every metadata fetch must.
+///
+/// The counters (requests by kind, peak in-flight) are what the pass's
+/// single measurement line reads after a run: they describe the load the
+/// app actually put on the server, including any ad-hoc calls that shared
+/// the gate while the pass ran.
+// Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Concurrency Safety"
+class RommMetadataNetwork {
+  static final RommMetadataNetwork instance = RommMetadataNetwork._();
+
+  final Semaphore _gate = Semaphore(RommPaging.concurrency);
+
+  int _inFlight = 0;
+
+  /// Calls inside the gated section right now. Test seam.
+  int get inFlight => _inFlight;
+
+  /// The highest [_inFlight] reached since the last [resetForTesting].
+  int peakInFlight = 0;
+
+  /// Detail GETs issued through the gate.
+  int detailRequests = 0;
+
+  /// Media downloads issued through the gate.
+  int mediaRequests = 0;
+
+  RommMetadataNetwork._();
+
+  /// Enters the bounded section. Every caller must call [leave] exactly
+  /// once, in a `finally`.
+  Future<void> enter() async {
+    await _gate.acquire();
+    _inFlight++;
+    if (_inFlight > peakInFlight) peakInFlight = _inFlight;
+    if (_sessionActive && _inFlight > _sessionPeak) _sessionPeak = _inFlight;
+  }
+
+  /// Leaves the bounded section, handing the slot to the oldest waiter.
+  void leave() {
+    _inFlight--;
+    _gate.release();
+  }
+
+  /// Counts one detail GET. Recorded by the writer, read by the pass's
+  /// measurement line.
+  void recordDetail() => detailRequests++;
+
+  /// Counts one media download.
+  void recordMedia() => mediaRequests++;
+
+  // ── Measurement session ─────────────────────────────────────────────────
+  // The counters above are cumulative for the process; a pass must report
+  // only what was issued while it ran (including any ad-hoc calls that
+  // shared the gate, which are part of the load the server saw).
+
+  int _sessionStartDetail = 0;
+  int _sessionStartMedia = 0;
+  bool _sessionActive = false;
+
+  /// Requests in flight inside the current measurement session at once.
+  int _sessionPeak = 0;
+
+  /// The requests issued and the peak in-flight since [startSession].
+  ({int detail, int media, int peak}) get sessionLoad => (
+    detail: detailRequests - _sessionStartDetail,
+    media: mediaRequests - _sessionStartMedia,
+    peak: _sessionPeak,
+  );
+
+  /// Begins a measurement session. Called by a pass at the start of its run.
+  void startSession() {
+    _sessionActive = true;
+    _sessionStartDetail = detailRequests;
+    _sessionStartMedia = mediaRequests;
+    _sessionPeak = 0;
+  }
+
+  /// Ends the session, returning what it measured. Idempotent: a second
+  /// call (a pass whose run threw) reads zeros rather than double-counting.
+  ({int detail, int media, int peak}) endSession() {
+    final load = _sessionActive ? sessionLoad : (detail: 0, media: 0, peak: 0);
+    _sessionActive = false;
+    return load;
+  }
+
+  /// Clears the counters. Only for tests: with nothing inside the gate.
+  @visibleForTesting
+  static void resetForTesting() {
+    final n = instance;
+    assert(n._inFlight == 0, 'resetting the network gate while it is held');
+    n.peakInFlight = 0;
+    n.detailRequests = 0;
+    n.mediaRequests = 0;
+    n._sessionActive = false;
+    n._sessionPeak = 0;
+    n._sessionStartDetail = 0;
+    n._sessionStartMedia = 0;
+  }
+}
 
 /// The scanned games of one system — the library index, never the disk.
 typedef RommSystemGameLister = Future<List<DatabaseGameModel>> Function(
@@ -78,6 +202,27 @@ class RommMetadataFetchSummary {
   /// metadata.
   final bool cancelled;
 
+  /// True when the server-protection breaker ended the pass: N consecutive
+  /// transport-class failures said the server was not answering, so the
+  /// games still queued were skipped rather than each waiting out a
+  /// timeout. Games already written keep their metadata, and
+  /// [transportFailures] says how many failures the pass saw. Distinct from
+  /// [cancelled]: nothing the user asked for, and the notification must say
+  /// so.
+  final bool serverProtectionStop;
+
+  /// Transport-class failures the pass counted, once per game (see
+  /// `RommMetadataFetch.maxConsecutiveTransportFailures`).
+  final int transportFailures;
+
+  /// 429 pauses the pass took (see `RommMetadataFetch`'s Retry-After
+  /// handling). A pause that covered several games still counts once per
+  /// 429 that armed it.
+  final int pauses;
+
+  /// Total time the pass spent paused for Retry-After.
+  final Duration paused;
+
   /// Wall-clock time of the run.
   final Duration elapsed;
 
@@ -89,10 +234,15 @@ class RommMetadataFetchSummary {
     this.notFound = 0,
     this.failed = 0,
     this.cancelled = false,
+    this.serverProtectionStop = false,
+    this.transportFailures = 0,
+    this.pauses = 0,
+    this.paused = Duration.zero,
     this.elapsed = Duration.zero,
   });
 
-  /// Linked games the pass never started because it was cancelled.
+  /// Linked games the pass never started because it was cancelled or the
+  /// breaker stopped it.
   int get skipped => linked - filled - replaced - notFound - failed;
 
   /// True when at least one row was written, so the artwork caches and the
@@ -164,6 +314,24 @@ class RommMetadataFetch extends ChangeNotifier {
   /// definition bulk sync (`RommBulkSync.defaultConcurrency`) reads too.
   static const int concurrency = RommPaging.concurrency;
 
+  /// Consecutive transport-class failures that stop the pass.
+  ///
+  /// Five: above one burst of the 3-wide pool (a dead server fails up to
+  /// three games near-simultaneously, and a single unlucky burst must not
+  /// stop a pass that would recover), and small enough that a genuinely dead
+  /// server is walked away from within about two pool rounds instead of one
+  /// 30-second timeout per remaining game. Only transport-class failures
+  /// count — an unreachable or rate-limited detail GET, or a media download
+  /// that failed for a transport reason, each counted once per game — and any
+  /// fully successful game resets the streak.
+  // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Concurrency Safety"
+  static const int maxConsecutiveTransportFailures = 5;
+
+  /// How often a paused pass re-checks cancel: a pause must be interruptible
+  /// promptly, not after its full duration. Small enough to feel immediate,
+  /// large enough to cost nothing.
+  static const Duration _pausePollInterval = Duration(milliseconds: 50);
+
   /// The pass currently running, or null. A [ValueNotifier] so a settings
   /// dialog opened while a pass is running can show its Cancel affordance and
   /// drop it when the pass ends, whichever dialog started it.
@@ -185,6 +353,7 @@ class RommMetadataFetch extends ChangeNotifier {
   final RommMetadataStopCheck _shouldStop;
   final RommMetadataProgress? _onProgress;
   final DateTime Function() _clock;
+  final Future<void> Function(Duration) _sleep;
   final LoggerService _log;
 
   bool _running = false;
@@ -194,6 +363,25 @@ class RommMetadataFetch extends ChangeNotifier {
   SystemModel? _system;
   RommMetadataMode? _mode;
 
+  /// Consecutive transport-class failures so far this run.
+  int _consecutiveTransportFailures = 0;
+
+  /// Total transport-class failures so far this run (streak-independent).
+  int _transportFailures = 0;
+
+  /// True once the breaker tripped: no new games are dispatched.
+  bool _breakerTripped = false;
+
+  /// Clock time the pool's current 429 pause runs to, or null when not
+  /// paused. Re-arming takes the later instant, never the shorter.
+  DateTime? _pauseUntil;
+
+  /// 429 pauses taken this run.
+  int _pauses = 0;
+
+  /// Total time spent paused this run (the slices actually waited).
+  Duration _pausedTotal = Duration.zero;
+
   RommMetadataFetch({
     required this._listGames,
     required this._linkIndex,
@@ -201,9 +389,11 @@ class RommMetadataFetch extends ChangeNotifier {
     RommMetadataStopCheck? shouldStop,
     this._onProgress,
     DateTime Function()? clock,
+    Future<void> Function(Duration duration)? sleep,
     LoggerService? logger,
   }) : _shouldStop = shouldStop ?? _neverStop,
        _clock = clock ?? DateTime.now,
+       _sleep = sleep ?? Future<void>.delayed,
        _log = logger ?? _defaultLog;
 
   static bool _neverStop() => false;
@@ -277,11 +467,17 @@ class RommMetadataFetch extends ChangeNotifier {
     notifyListeners();
 
     final started = _clock();
+    // Measured from here so the single summary line can report what this
+    // run put on the server — including ad-hoc calls that shared the gate.
+    RommMetadataNetwork.instance.startSession();
     try {
       final summary = await _run(system, mode, started);
-      _logSummary(system, mode, summary);
+      final load = RommMetadataNetwork.instance.endSession();
+      _logSummary(system, mode, summary, load: load);
       return summary;
     } finally {
+      // A run that threw never read its session; drop it without counting.
+      RommMetadataNetwork.instance.endSession();
       _running = false;
       if (identical(activeNotifier.value, this)) activeNotifier.value = null;
       notifyListeners();
@@ -329,13 +525,31 @@ class RommMetadataFetch extends ChangeNotifier {
     _onProgress?.call(0, _total);
 
     var filled = 0, replaced = 0, notFound = 0, failed = 0, skipped = 0;
+    _consecutiveTransportFailures = 0;
+    _transportFailures = 0;
+    _breakerTripped = false;
+    _pauseUntil = null;
+    _pauses = 0;
+    _pausedTotal = Duration.zero;
     await runBounded<RommMetadataFetchTarget>(targets, concurrency, (
       target,
     ) async {
       // Checked before each game, never mid-fetch: a game that has started
       // runs to completion and keeps its writes; the rest are skipped.
+      // The breaker is the same shape: once N consecutive transport-class
+      // failures say the server is not answering, the games still queued
+      // are not worth one 30-second timeout each.
       // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Concurrency Safety"
-      if (_stopRequested) {
+      if (_stopRequested || _breakerTripped) {
+        skipped++;
+        return;
+      }
+      // A 429's pause: the whole pool waits out the server's Retry-After
+      // before any further game is dispatched. Cancel (or the injected stop
+      // check) interrupts it within one poll slice.
+      // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Concurrency Safety"
+      await _waitOutPause();
+      if (_stopRequested || _breakerTripped) {
         skipped++;
         return;
       }
@@ -361,7 +575,8 @@ class RommMetadataFetch extends ChangeNotifier {
           notFound++;
         case RommMetadataOutcomeKind.failed:
           // Counted, named, and stepped over — never fatal to the games
-          // still to come.
+          // still to come on its own; only a *streak* of transport-class
+          // failures stops the pass.
           // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Error Handling Standards"
           failed++;
           _log.w(
@@ -369,6 +584,10 @@ class RommMetadataFetch extends ChangeNotifier {
             '(system=${system.folderName}, rom=${target.romId}, '
             'filename="${target.indexedName}"): ${outcome.error}',
           );
+      }
+      _countTransportFailure(outcome);
+      if (outcome.transportClass && outcome.retryAfter != null) {
+        _armPause(outcome.retryAfter!);
       }
       _done++;
       notifyListeners();
@@ -382,9 +601,83 @@ class RommMetadataFetch extends ChangeNotifier {
       unlinkedSkipped: unlinked,
       notFound: notFound,
       failed: failed,
-      cancelled: skipped > 0 || _stopRequested,
+      cancelled: skipped > 0 && !_breakerTripped || _stopRequested,
+      transportFailures: _transportFailures,
+      serverProtectionStop: _breakerTripped,
+      pauses: _pauses,
+      paused: _pausedTotal,
       elapsed: _clock().difference(started),
     );
+  }
+
+  /// Arms the pool-wide pause a `429` asked for, clamped to the service's
+  /// cap — the service already clamps what it reports, so this is defence
+  /// against a value that arrived by another path. Re-arming while already
+  /// paused takes the *later* instant: a second 429 during a pause extends
+  /// it, never shortens it. The game that produced the 429 still counts
+  /// toward the breaker, so a server that keeps saying 429 stops the pass
+  /// even while the pauses hold it back.
+  // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Concurrency Safety"
+  void _armPause(Duration retryAfter) {
+    final capped = retryAfter > RommService.retryAfterCap
+        ? RommService.retryAfterCap
+        : retryAfter;
+    if (capped <= Duration.zero) return;
+    final until = _clock().add(capped);
+    if (_pauseUntil == null || until.isAfter(_pauseUntil!)) {
+      _pauseUntil = until;
+    }
+    _pauses++;
+  }
+
+  /// Waits out the armed pause, in slices small enough that [cancel] — or
+  /// the injected stop check — ends it within one slice rather than one
+  /// pause.
+  Future<void> _waitOutPause() async {
+    while (true) {
+      final remaining = _pauseUntil?.difference(_clock()) ?? Duration.zero;
+      if (remaining <= Duration.zero) return;
+      if (_stopRequested) return;
+      final slice = remaining > _pausePollInterval
+          ? _pausePollInterval
+          : remaining;
+      await _sleep(slice);
+      _pausedTotal += slice;
+    }
+  }
+
+  /// Feeds the breaker from one game's outcome.
+  ///
+  /// The rule, stated once: a game contributes **at most one** increment —
+  /// any transport-class outcome counts once, however many media types
+  /// failed — and only a *fully* successful game (completed, no media
+  /// failure, no transport flag) resets the streak. A `notFound`, a 404 on a
+  /// media URL, a parse error and a plain partial from 404s neither count
+  /// nor reset: they say nothing about the server's health.
+  // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Concurrency Safety"
+  void _countTransportFailure(RommMetadataOutcome outcome) {
+    final fullySuccessful =
+        (outcome.kind == RommMetadataOutcomeKind.filled ||
+            outcome.kind == RommMetadataOutcomeKind.replaced) &&
+        outcome.mediaFailed == 0 &&
+        !outcome.transportClass;
+    if (fullySuccessful) {
+      _consecutiveTransportFailures = 0;
+      return;
+    }
+    if (!outcome.transportClass) return;
+    _consecutiveTransportFailures++;
+    _transportFailures++;
+    if (!_breakerTripped &&
+        _consecutiveTransportFailures >= maxConsecutiveTransportFailures) {
+      _breakerTripped = true;
+      _log.w(
+        'RomM metadata fetch pass stopping early: '
+        '$maxConsecutiveTransportFailures consecutive transport failures '
+        '(system=${_system?.folderName}, done=$_done, total=$_total); '
+        'games already fetched keep their metadata',
+      );
+    }
   }
 
   /// The rom id of [game]'s map row, or null when it has none.
@@ -415,17 +708,41 @@ class RommMetadataFetch extends ChangeNotifier {
   /// the log redactor treats `pass:` as a credential key and blanks whatever
   /// follows it.
   // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Per-System Fetch Pass"
+  /// The one line a run leaves in the log: what the pass did, and what it
+  /// put on the server while doing it — requests by kind, the peak in-flight
+  /// through the writer's shared gate, the 429 pauses, and why it ended.
+  ///
+  /// Deliberately free of hostnames, library counts and any `pass:` token
+  /// (the log redactor treats that word as a credential name; see
+  /// `log_redaction.dart`). "Retries" are the pauses: the pass itself never
+  /// re-issues a request — an auth retry happens inside the service, below
+  /// this line's reach.
   void _logSummary(
     SystemModel system,
     RommMetadataMode mode,
-    RommMetadataFetchSummary s,
-  ) {
+    RommMetadataFetchSummary s, {
+    ({int detail, int media, int peak}) load = const (
+      detail: 0,
+      media: 0,
+      peak: 0,
+    ),
+  }) {
     _log.i(
-      'RomM metadata fetch pass ${s.cancelled ? 'cancelled' : 'complete'}: '
+      'RomM metadata fetch pass '
+      '${s.cancelled
+          ? 'cancelled'
+          : s.serverProtectionStop
+          ? 'stopped'
+          : 'complete'}: '
       'system=${system.folderName} mode=${mode.name} '
       'linked=${s.linked} filled=${s.filled} replaced=${s.replaced} '
       'unlinked_skipped=${s.unlinkedSkipped} not_found=${s.notFound} '
       'failed=${s.failed} skipped=${s.skipped} cancelled=${s.cancelled} '
+      'transport_failures=${s.transportFailures} '
+      'stopped=${s.serverProtectionStop} '
+      'detail_requests=${load.detail} media_requests=${load.media} '
+      'peak_in_flight=${load.peak} '
+      'pauses=${s.pauses} paused_ms=${s.paused.inMilliseconds} '
       'elapsed_ms=${s.elapsed.inMilliseconds}',
     );
   }
