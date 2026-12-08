@@ -4,7 +4,9 @@ import 'package:neostation/services/logger_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../providers/sqlite_config_provider.dart';
+
 import 'package:neostation/services/setup_state.dart';
+
 import 'setup_wizard.dart';
 import 'splash_status_layout.dart';
 

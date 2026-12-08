@@ -209,12 +209,10 @@ void main() {
       final dir = Directory(p.join(root.path, 'user-data'))..createSync();
       await File(p.join(dir.path, 'credentials.enc')).writeAsString('x');
       await File(p.join(dir.path, 'credentials.key')).writeAsString('x');
-      await File(
-        p.join(dir.path, 'systems', 'nes.json'),
-      ).create(recursive: true);
-      await File(
-        p.join(dir.path, 'themes', 't', 'a.json'),
-      ).create(recursive: true);
+      await File(p.join(dir.path, 'systems', 'nes.json'))
+          .create(recursive: true);
+      await File(p.join(dir.path, 'themes', 't', 'a.json'))
+          .create(recursive: true);
       await File(p.join(dir.path, 'stray.txt')).writeAsString('x');
 
       await ResetService.clearAppFiles(
@@ -269,12 +267,10 @@ void main() {
     test('ra_cache and temp go, roms stays, in a custom folder', () async {
       final dir = await Directory.systemTemp.createTemp('reset_owned_');
       addTearDown(() => dir.deleteSync(recursive: true));
-      await File(
-        p.join(dir.path, 'ra_cache', 'achievement.json'),
-      ).create(recursive: true);
-      await File(
-        p.join(dir.path, 'temp', 'nes', 'game.zip', 'game.nes'),
-      ).create(recursive: true);
+      await File(p.join(dir.path, 'ra_cache', 'achievement.json'))
+          .create(recursive: true);
+      await File(p.join(dir.path, 'temp', 'nes', 'game.zip', 'game.nes'))
+          .create(recursive: true);
       final rom = File(p.join(dir.path, 'roms', 'nes', 'game.nes'));
       await rom.create(recursive: true);
       await rom.writeAsBytes([1]);
@@ -300,9 +296,8 @@ void main() {
       addTearDown(() => outside.deleteSync(recursive: true));
       final targetFile = File(p.join(outside.path, 'pack', 't.json'));
       await targetFile.create(recursive: true);
-      await Link(
-        p.join(dir.path, 'themes'),
-      ).create(p.join(outside.path, 'pack'));
+      await Link(p.join(dir.path, 'themes'))
+          .create(p.join(outside.path, 'pack'));
 
       await ResetService.clearAppFiles(
         location: locationFor(
@@ -317,27 +312,22 @@ void main() {
       expect(Directory(p.join(outside.path, 'pack')).existsSync(), isTrue);
     });
 
-    test(
-      'the default folder ends empty and the folder itself is kept (ra_cache and temp included)',
-      () async {
-        final root = await Directory.systemTemp.createTemp('reset_default2_');
-        addTearDown(() => root.deleteSync(recursive: true));
-        final dir = Directory(p.join(root.path, 'user-data'))..createSync();
-        await File(
-          p.join(dir.path, 'ra_cache', 'achievement.json'),
-        ).create(recursive: true);
-        await File(
-          p.join(dir.path, 'temp', 'nes', 'game.zip', 'game.nes'),
-        ).create(recursive: true);
+    test('the default folder ends empty and the folder itself is kept (ra_cache and temp included)', () async {
+      final root = await Directory.systemTemp.createTemp('reset_default2_');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final dir = Directory(p.join(root.path, 'user-data'))..createSync();
+      await File(p.join(dir.path, 'ra_cache', 'achievement.json'))
+          .create(recursive: true);
+      await File(p.join(dir.path, 'temp', 'nes', 'game.zip', 'game.nes'))
+          .create(recursive: true);
 
-        await ResetService.clearAppFiles(
-          location: locationFor(dir.path, isCustom: false),
-        );
+      await ResetService.clearAppFiles(
+        location: locationFor(dir.path, isCustom: false),
+      );
 
-        expect(dir.existsSync(), isTrue);
-        expect(dir.listSync(), isEmpty);
-      },
-    );
+      expect(dir.existsSync(), isTrue);
+      expect(dir.listSync(), isEmpty);
+    });
 
     test('refuses to empty a folder that is not clearly the default', () async {
       final dir = await Directory.systemTemp.createTemp('reset_refuse_');
