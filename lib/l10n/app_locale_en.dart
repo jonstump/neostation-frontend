@@ -1758,4 +1758,21 @@ const Map<String, dynamic> appLocaleEn = {
   AppLocale.resetFailuresHeading: 'Some data could not be removed:',
   AppLocale.resetRestartNotice:
       'NeoStation has been reset. Start it again to run the setup wizard.',
+  AppLocale.rommFetchMetadataAction: 'Fetch',
+  AppLocale.rommFetchMetadataChooserTitle: 'Fetch metadata from RomM',
+  AppLocale.rommFetchMetadataFailed: 'Fetching metadata from RomM failed',
+  AppLocale.rommFetchMetadataFillGapsDescription: 'Writes only empty fields and missing artwork. Everything you already have is kept.',
+  AppLocale.rommFetchMetadataFillGapsOption: 'Fill gaps (recommended)',
+  AppLocale.rommFetchMetadataFilled:
+      'Filled {count} fields and {media} artwork from RomM',
+  AppLocale.rommFetchMetadataNotFound:
+      'Not found on RomM: the linked ROM no longer exists there',
+  AppLocale.rommFetchMetadataNothingToFill:
+      'Nothing to fill: this game already has everything RomM provides',
+  AppLocale.rommFetchMetadataPartial:
+      'Wrote {count} fields, but {media} artwork failed to download',
+  AppLocale.rommFetchMetadataReplaceDescription: 'Overwrites every field and artwork with RomM\'s data. Non-English descriptions are cleared and the publisher is left empty, since RomM does not provide them.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Replace all',
+  AppLocale.rommFetchMetadataReplaced:
+      'Replaced {count} fields and {media} artwork from RomM',
 };

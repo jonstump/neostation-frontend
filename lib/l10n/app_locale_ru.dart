@@ -1771,4 +1771,22 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.resetDialogButton: 'Сбросить NeoStation',
   AppLocale.resetFailuresHeading: 'Не удалось удалить часть данных:',
   AppLocale.resetRestartNotice: 'NeoStation сброшен. Запустите его снова, чтобы открылся мастер настройки.',
+  AppLocale.rommFetchMetadataAction: 'Получить',
+  AppLocale.rommFetchMetadataChooserTitle: 'Получить метаданные из RomM',
+  AppLocale.rommFetchMetadataFailed: 'Не удалось получить метаданные из RomM',
+  AppLocale.rommFetchMetadataFillGapsDescription: 'Записывает только пустые поля и недостающие обложки. Всё, что уже есть, сохраняется.',
+  AppLocale.rommFetchMetadataFillGapsOption:
+      'Заполнить пробелы (рекомендуется)',
+  AppLocale.rommFetchMetadataFilled:
+      'Из RomM заполнено полей: {count}, обложек: {media}',
+  AppLocale.rommFetchMetadataNotFound:
+      'Не найдено в RomM: связанный ROM там больше не существует',
+  AppLocale.rommFetchMetadataNothingToFill:
+      'Нечего заполнять: у этой игры уже есть всё, что предоставляет RomM',
+  AppLocale.rommFetchMetadataPartial:
+      'Записано полей: {count}, но не удалось загрузить обложек: {media}',
+  AppLocale.rommFetchMetadataReplaceDescription: 'Перезаписывает все поля и обложки данными из RomM. Описания не на английском языке удаляются, а издатель остаётся пустым, поскольку RomM их не предоставляет.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Заменить всё',
+  AppLocale.rommFetchMetadataReplaced:
+      'Из RomM заменено полей: {count}, обложек: {media}',
 };

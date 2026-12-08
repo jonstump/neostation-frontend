@@ -503,6 +503,26 @@ mixin AppLocale {
   static const String resetDialogButton = 'reset_dialog_button';
   static const String resetRestartNotice = 'reset_restart_notice';
   static const String resetFailuresHeading = 'reset_failures_heading';
+  static const String rommFetchMetadataAction = 'romm_fetch_metadata_action';
+  static const String rommFetchMetadataChooserTitle =
+      'romm_fetch_metadata_chooser_title';
+  static const String rommFetchMetadataFailed = 'romm_fetch_metadata_failed';
+  static const String rommFetchMetadataFillGapsDescription =
+      'romm_fetch_metadata_fill_gaps_description';
+  static const String rommFetchMetadataFillGapsOption =
+      'romm_fetch_metadata_fill_gaps_option';
+  static const String rommFetchMetadataFilled = 'romm_fetch_metadata_filled';
+  static const String rommFetchMetadataNotFound =
+      'romm_fetch_metadata_not_found';
+  static const String rommFetchMetadataNothingToFill =
+      'romm_fetch_metadata_nothing_to_fill';
+  static const String rommFetchMetadataPartial = 'romm_fetch_metadata_partial';
+  static const String rommFetchMetadataReplaceDescription =
+      'romm_fetch_metadata_replace_description';
+  static const String rommFetchMetadataReplaceOption =
+      'romm_fetch_metadata_replace_option';
+  static const String rommFetchMetadataReplaced =
+      'romm_fetch_metadata_replaced';
 
   // ---------------------------------------------------------------------------
   // Game settings panel

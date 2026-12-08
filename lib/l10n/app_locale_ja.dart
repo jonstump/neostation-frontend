@@ -1673,4 +1673,21 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.resetDialogButton: 'NeoStationをリセット',
   AppLocale.resetFailuresHeading: '一部のデータを削除できませんでした:',
   AppLocale.resetRestartNotice: 'NeoStationをリセットしました。再度起動するとセットアップウィザードが始まります。',
+  AppLocale.rommFetchMetadataAction: '取得',
+  AppLocale.rommFetchMetadataChooserTitle: 'RomM からメタデータを取得',
+  AppLocale.rommFetchMetadataFailed: 'RomM からのメタデータ取得に失敗しました',
+  AppLocale.rommFetchMetadataFillGapsDescription:
+      '空の項目と不足しているアートワークのみ書き込みます。既存のものはそのまま残ります。',
+  AppLocale.rommFetchMetadataFillGapsOption: '不足分を補完（推奨）',
+  AppLocale.rommFetchMetadataFilled:
+      'RomM から {count} 項目と {media} 点のアートワークを補完しました',
+  AppLocale.rommFetchMetadataNotFound: 'RomM に見つかりません: リンクされた ROM はもう存在しません',
+  AppLocale.rommFetchMetadataNothingToFill:
+      '補完するものはありません: このゲームには RomM が提供する情報がすべて揃っています',
+  AppLocale.rommFetchMetadataPartial:
+      '{count} 項目を書き込みましたが、{media} 点のアートワークのダウンロードに失敗しました',
+  AppLocale.rommFetchMetadataReplaceDescription: 'すべての項目とアートワークを RomM のデータで上書きします。英語以外の説明は消去され、パブリッシャーは空になります（RomM が提供していないため）。',
+  AppLocale.rommFetchMetadataReplaceOption: 'すべて置き換え',
+  AppLocale.rommFetchMetadataReplaced:
+      'RomM から {count} 項目と {media} 点のアートワークを置き換えました',
 };

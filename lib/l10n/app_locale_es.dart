@@ -1785,4 +1785,20 @@ const Map<String, dynamic> appLocaleEs = {
   AppLocale.resetDialogButton: 'Restablecer NeoStation',
   AppLocale.resetFailuresHeading: 'No se pudieron eliminar algunos datos:',
   AppLocale.resetRestartNotice: 'NeoStation se ha restablecido. Ábrelo de nuevo para ejecutar el asistente de configuración.',
+  AppLocale.rommFetchMetadataAction: 'Obtener',
+  AppLocale.rommFetchMetadataChooserTitle: 'Obtener metadatos de RomM',
+  AppLocale.rommFetchMetadataFailed: 'Error al obtener los metadatos de RomM',
+  AppLocale.rommFetchMetadataFillGapsDescription: 'Escribe solo los campos vacíos y las imágenes que faltan. Todo lo que ya tienes se conserva.',
+  AppLocale.rommFetchMetadataFillGapsOption: 'Rellenar huecos (recomendado)',
+  AppLocale.rommFetchMetadataFilled:
+      'Se completaron {count} campos y {media} imágenes desde RomM',
+  AppLocale.rommFetchMetadataNotFound:
+      'No encontrado en RomM: la ROM vinculada ya no existe allí',
+  AppLocale.rommFetchMetadataNothingToFill:
+      'Nada que rellenar: este juego ya tiene todo lo que RomM proporciona',
+  AppLocale.rommFetchMetadataPartial: 'Se escribieron {count} campos, pero no se pudieron descargar {media} imágenes',
+  AppLocale.rommFetchMetadataReplaceDescription: 'Sobrescribe todos los campos e imágenes con los datos de RomM. Las descripciones que no estén en inglés se borran y el editor queda vacío, ya que RomM no los proporciona.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Reemplazar todo',
+  AppLocale.rommFetchMetadataReplaced:
+      'Se reemplazaron {count} campos y {media} imágenes desde RomM',
 };

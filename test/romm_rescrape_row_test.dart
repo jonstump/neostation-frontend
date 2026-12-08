@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:neostation/data/datasources/sqlite_migrations.dart';
 import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/models/game_model.dart';
+import 'package:neostation/models/romm_metadata_fetch.dart';
 import 'package:neostation/models/system_model.dart';
 import 'package:neostation/providers/file_provider.dart';
 import 'package:neostation/providers/romm_provider.dart';
@@ -53,22 +54,29 @@ const _game = GameModel(
 
 class _FakeRomm extends RommProvider {
   bool connected = false;
-  RommRescrapeOutcome outcome = RommRescrapeOutcome.done;
+  RommMetadataOutcome outcome = const RommMetadataOutcome(
+    kind: RommMetadataOutcomeKind.filled,
+    columnsWritten: 1,
+  );
 
-  /// When set, a rescrape waits for it before answering [outcome].
+  /// When set, a fetch waits for it before answering [outcome].
   Completer<void>? hold;
-  final calls = <(String, String)>[];
+  final calls = <(String, String, RommMetadataMode)>[];
 
   @override
   bool get isConnected => connected;
 
   @override
-  Future<RommRescrapeOutcome> rescrapeFromRomm(
-    GameModel game,
-    SystemModel system,
-    FileProvider fileProvider,
-  ) async {
-    calls.add((game.romname, system.folderName));
+  Future<bool> ensureAccountChecked() async => true;
+
+  @override
+  Future<RommMetadataOutcome> fetchMetadata({
+    required GameModel game,
+    required SystemModel system,
+    required RommMetadataMode mode,
+    required FileProvider fileProvider,
+  }) async {
+    calls.add((game.romname, system.folderName, mode));
     await hold?.future;
     return outcome;
   }
@@ -152,6 +160,25 @@ void main() {
     }
   }
 
+  /// Presses the row, then picks [mode] in the chooser it opens.
+  Future<void> rescrape(
+    WidgetTester tester, {
+    RommMetadataMode mode = RommMetadataMode.fillGaps,
+  }) async {
+    await press(
+      tester,
+      () => tester.tap(find.text(en(AppLocale.rescrapeFromRomm))),
+    );
+    expect(
+      find.text(en(AppLocale.rommFetchMetadataChooserTitle)),
+      findsOneWidget,
+    );
+    final option = mode == RommMetadataMode.fillGaps
+        ? AppLocale.rommFetchMetadataFillGapsOption
+        : AppLocale.rommFetchMetadataReplaceOption;
+    await press(tester, () => tester.tap(find.text(en(option))));
+  }
+
   Future<void> link() => RommSaveMapRepository.putMapping(
     source: RommLinkSource.auto,
     romname: 'Game (USA).sfc',
@@ -200,23 +227,46 @@ void main() {
 
     expect(find.text(en(AppLocale.rommNotConnected)), findsNothing);
     expect(find.text(en(AppLocale.rommLinkStateNotLinked)), findsNothing);
+    await rescrape(tester);
+
+    expect(romm.calls, [('Game (USA).sfc', 'snes', RommMetadataMode.fillGaps)]);
+    expect(updates, 1, reason: 'the game list refreshes the game');
+  });
+
+  testWidgets('Replace all in the chooser runs the writer in replace mode', (
+    tester,
+  ) async {
+    romm.connected = true;
+    await link();
+    await mount(tester);
+
+    await rescrape(tester, mode: RommMetadataMode.replace);
+
+    expect(romm.calls, [('Game (USA).sfc', 'snes', RommMetadataMode.replace)]);
+  });
+
+  testWidgets('cancelling the chooser starts nothing', (tester) async {
+    romm.connected = true;
+    await link();
+    await mount(tester);
+
     await press(
       tester,
       () => tester.tap(find.text(en(AppLocale.rescrapeFromRomm))),
     );
+    await press(tester, () => tester.tap(find.text(en(AppLocale.cancel))));
 
-    expect(romm.calls, [('Game (USA).sfc', 'snes')]);
-    expect(updates, 1, reason: 'the game list refreshes the game');
+    expect(romm.calls, isEmpty);
+    expect(updates, 0);
   });
 
   testWidgets('a failure leaves the game as it was', (tester) async {
     romm.connected = true;
-    romm.outcome = RommRescrapeOutcome.failed;
+    romm.outcome = const RommMetadataOutcome.failed('boom');
     await link();
     await mount(tester);
 
-    await tester.tap(find.text(en(AppLocale.rescrapeFromRomm)));
-    await tester.pumpAndSettle();
+    await rescrape(tester);
 
     expect(romm.calls, hasLength(1));
     expect(updates, 0);
@@ -234,6 +284,11 @@ void main() {
     tab.moveDown();
     await tester.pump();
     await press(tester, () async => tab.trigger());
+    await press(
+      tester,
+      () =>
+          tester.tap(find.text(en(AppLocale.rommFetchMetadataFillGapsOption))),
+    );
 
     expect(romm.calls, hasLength(1));
   });
@@ -245,10 +300,7 @@ void main() {
     expect(find.text(en(AppLocale.rommLinkStateNotLinked)), findsOneWidget);
 
     await link();
-    await press(
-      tester,
-      () => tester.tap(find.text(en(AppLocale.rescrapeFromRomm))),
-    );
+    await rescrape(tester);
 
     expect(romm.calls, hasLength(1));
   });
@@ -284,8 +336,7 @@ void main() {
     await link();
     await mount(tester);
 
-    await tester.tap(find.text(en(AppLocale.rescrapeFromRomm)));
-    await tester.pump();
+    await rescrape(tester);
     final before = GlobalNotificationService().notifier.value.length;
     // Without a ScreenScraper account a Force Rescrape that starts posts a
     // notice at once; one that doesn't start posts nothing.
@@ -299,7 +350,7 @@ void main() {
       before,
       reason: 'Force Rescrape started alongside',
     );
-    romm.outcome = RommRescrapeOutcome.failed;
+    romm.outcome = const RommMetadataOutcome.failed('boom');
     romm.hold!.complete();
     await tester.pumpAndSettle();
   });
@@ -311,8 +362,7 @@ void main() {
     await link();
     await mount(tester);
 
-    await tester.tap(find.text(en(AppLocale.rescrapeFromRomm)));
-    await tester.pump();
+    await rescrape(tester);
     await tester.pumpWidget(const SizedBox());
     await press(tester, () async => romm.hold!.complete());
 

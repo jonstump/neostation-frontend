@@ -1784,4 +1784,20 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.resetFailuresHeading: 'Sebagian data tidak dapat dihapus:',
   AppLocale.resetRestartNotice:
       'NeoStation telah direset. Jalankan lagi untuk memulai wizard penyiapan.',
+  AppLocale.rommFetchMetadataAction: 'Ambil',
+  AppLocale.rommFetchMetadataChooserTitle: 'Ambil metadata dari RomM',
+  AppLocale.rommFetchMetadataFailed: 'Gagal mengambil metadata dari RomM',
+  AppLocale.rommFetchMetadataFillGapsDescription: 'Hanya menulis kolom kosong dan gambar yang hilang. Semua yang sudah ada tetap dipertahankan.',
+  AppLocale.rommFetchMetadataFillGapsOption: 'Isi yang kosong (disarankan)',
+  AppLocale.rommFetchMetadataFilled:
+      '{count} kolom dan {media} gambar diisi dari RomM',
+  AppLocale.rommFetchMetadataNotFound:
+      'Tidak ditemukan di RomM: ROM yang tertaut sudah tidak ada di sana',
+  AppLocale.rommFetchMetadataNothingToFill: 'Tidak ada yang perlu diisi: game ini sudah memiliki semua yang disediakan RomM',
+  AppLocale.rommFetchMetadataPartial:
+      '{count} kolom ditulis, tetapi {media} gambar gagal diunduh',
+  AppLocale.rommFetchMetadataReplaceDescription: 'Menimpa semua kolom dan gambar dengan data dari RomM. Deskripsi non-Inggris dihapus dan penerbit dibiarkan kosong, karena RomM tidak menyediakannya.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Ganti semua',
+  AppLocale.rommFetchMetadataReplaced:
+      '{count} kolom dan {media} gambar diganti dari RomM',
 };
