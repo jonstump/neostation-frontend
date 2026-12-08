@@ -3218,6 +3218,19 @@ class RommProvider extends ChangeNotifier {
     final ss =
         (detail['ss_metadata'] as Map?)?.cast<String, dynamic>() ?? const {};
     final results = <_RommMediaWrite>[];
+    // Once two types have failed because the server did not answer, the rest
+    // are not asked for: each would wait out its own timeout against the same
+    // dead server, which is how one game came to cost minutes before the
+    // pass's breaker could see it. One failure alone does not stop the set —
+    // a single file RomM cannot serve (a 5xx for one resource) must not cost
+    // the game its other art. The failures already mark the outcome as a
+    // transport failure; the types not asked for are simply not written.
+    // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Error Handling Standards"
+    bool serverDown() =>
+        results
+            .where((r) => r.kind == _RommMediaWriteKind.failed && r.transport)
+            .length >=
+        mediaTransportFailuresBeforeStop;
 
     // Cover -> box2d (the box art proper), taken from the first source that
     // actually yields an image. `path_cover_*` is RomM's own cached copy;
@@ -3257,6 +3270,7 @@ class RommProvider extends ChangeNotifier {
     // Fanart -> fanarts (card/detail background). When RomM has no cached
     // fanart, the cover doubles as the background so the card is never blank.
     final fanartPath = _rommResourcePath(ss['fanart_path']);
+    if (serverDown()) return _mediaSetResult(results);
     results.add(
       await _saveRommMedia(
         [fanartPath, ...coverSources],
@@ -3277,6 +3291,7 @@ class RommProvider extends ChangeNotifier {
     final wheelPath =
         _rommResourcePath(ss['logo_path']) ??
         _rommResourcePath(ss['marquee_path']);
+    if (serverDown()) return _mediaSetResult(results);
     results.add(
       await _saveRommMedia(
         [wheelPath],
@@ -3292,6 +3307,7 @@ class RommProvider extends ChangeNotifier {
     final screenshots =
         (detail['merged_screenshots'] as List?)?.whereType<String>().toList() ??
         const <String>[];
+    if (serverDown()) return _mediaSetResult(results);
     results.add(
       await _saveRommMedia(
         [
@@ -3312,7 +3328,7 @@ class RommProvider extends ChangeNotifier {
     final videoPath =
         _rommResourcePath(ss['video_path']) ??
         _rommResourcePath(detail['path_video']);
-    if (videoPath != null) {
+    if (videoPath != null && !serverDown()) {
       final vext = videoPath.toLowerCase().contains('.webm') ? 'webm' : 'mp4';
       results.add(
         await _saveRommMedia(
@@ -3332,23 +3348,31 @@ class RommProvider extends ChangeNotifier {
       );
     }
 
-    return (
-      written: results
-          .where((r) => r.kind == _RommMediaWriteKind.written)
-          .length,
-      skipped: results
-          .where((r) => r.kind == _RommMediaWriteKind.skipped)
-          .length,
-      failed: results.where((r) => r.kind == _RommMediaWriteKind.failed).length,
-      firstError: results
-          .where((r) => r.kind == _RommMediaWriteKind.failed)
-          .map((r) => r.error)
-          .firstOrNull,
-      transportFailed: results.any(
-        (r) => r.kind == _RommMediaWriteKind.failed && r.transport,
-      ),
-    );
+    return _mediaSetResult(results);
   }
+
+  /// Transport failures within one game's media set after which its remaining
+  /// types are not asked for. See [_saveRommMediaSet].
+  @visibleForTesting
+  static const int mediaTransportFailuresBeforeStop = 2;
+
+  /// Totals one game's media writes for [_saveRommMediaSet].
+  static _RommMediaSetResult _mediaSetResult(List<_RommMediaWrite> results) => (
+    written: results
+        .where((r) => r.kind == _RommMediaWriteKind.written)
+        .length,
+    skipped: results
+        .where((r) => r.kind == _RommMediaWriteKind.skipped)
+        .length,
+    failed: results.where((r) => r.kind == _RommMediaWriteKind.failed).length,
+    firstError: results
+        .where((r) => r.kind == _RommMediaWriteKind.failed)
+        .map((r) => r.error)
+        .firstOrNull,
+    transportFailed: results.any(
+      (r) => r.kind == _RommMediaWriteKind.failed && r.transport,
+    ),
+  );
 
   /// The metadata providers a RomM entry can be matched to; any id set means
   /// RomM identified the game.
