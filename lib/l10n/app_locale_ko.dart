@@ -1724,5 +1724,5 @@ const Map<String, dynamic> appLocaleKo = {
   AppLocale.rommSystemFetchFailedToStart:
       '{system}의 RomM 메타데이터를 가져올 수 없습니다: {error}',
   AppLocale.rommSystemFetchServerStop:
-      '조기 중단됨: RomM 서버가 응답하지 않습니다. 이미 가져온 게임은 메타데이터를 유지합니다.',
+      '조기 중단됨: RomM 서버가 응답하지 않거나 요청을 줄이도록 요청했습니다. 이미 가져온 게임은 메타데이터를 유지합니다.',
 };

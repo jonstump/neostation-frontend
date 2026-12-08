@@ -466,7 +466,7 @@ void main() {
     });
 
     // A dead or rate-limited server used to read here as "not found" —
-    // getRomDetail collapsed every miss to null. The breaker can only exist
+    // the old detail fetch collapsed every miss to null. The breaker can only exist
     // if these are failures.
     // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Error Handling Standards"
     test('an unreachable detail is a failure, never "not found"', () async {
@@ -591,6 +591,32 @@ void main() {
       expect(logged.single, contains('url=$_coverUrl'));
       expect(logged.single, contains('type=box2d'));
     });
+    // A dead server used to cost every remaining media type its own timeout
+    // within one game; two transport failures now stop the set.
+    // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Error Handling Standards"
+    test(
+      'two media transport failures stop the rest of the game\'s media',
+      () async {
+        await link();
+        svc.failing
+          ..add(_coverUrl)
+          ..add(_fanartUrl);
+
+        final outcome = await fetch(RommMetadataMode.replace);
+
+        expect(outcome.kind, RommMetadataOutcomeKind.partial);
+        expect(outcome.transportClass, isTrue);
+        expect(outcome.mediaFailed, 2);
+        expect(outcome.mediaWritten, 0);
+        expect(
+          svc.fetched,
+          isNot(anyOf(contains(_logoUrl), contains(_screenshotUrl))),
+          reason: 'nothing more is asked of a server that stopped answering',
+        );
+        expect(svc.fetched, isNot(contains(_videoUrl)));
+        expect((await row())?['description_en'], 'A time-travel RPG.');
+      },
+    );
   });
 
   group('row key', () {

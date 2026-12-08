@@ -1823,5 +1823,5 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.rommSystemFetchBusy: 'Pengambilan metadata RomM untuk {system} masih berjalan. Tunggu hingga selesai, lalu coba lagi.',
   AppLocale.rommSystemFetchFailedToStart:
       'Tidak dapat mengambil metadata RomM untuk {system}: {error}',
-  AppLocale.rommSystemFetchServerStop: 'Dihentikan lebih awal: server RomM berhenti merespons. Game yang sudah diambil tetap menyimpan metadatanya.',
+  AppLocale.rommSystemFetchServerStop: 'Dihentikan lebih awal: server RomM berhenti merespons atau meminta permintaan diperlambat. Game yang sudah diambil tetap menyimpan metadatanya.',
 };
