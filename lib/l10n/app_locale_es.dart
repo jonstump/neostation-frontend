@@ -1785,4 +1785,43 @@ const Map<String, dynamic> appLocaleEs = {
   AppLocale.resetDialogButton: 'Restablecer NeoStation',
   AppLocale.resetFailuresHeading: 'No se pudieron eliminar algunos datos:',
   AppLocale.resetRestartNotice: 'NeoStation se ha restablecido. Ábrelo de nuevo para ejecutar el asistente de configuración.',
+  AppLocale.rommFetchMetadataAction: 'Obtener',
+  AppLocale.rommFetchMetadataChooserTitle: 'Obtener metadatos de RomM',
+  AppLocale.rommFetchMetadataFailed: 'Error al obtener los metadatos de RomM',
+  AppLocale.rommFetchMetadataFillGapsDescription: 'Escribe solo los campos vacíos y las imágenes que faltan. Todo lo que ya tienes se conserva.',
+  AppLocale.rommFetchMetadataFillGapsOption: 'Rellenar huecos (recomendado)',
+  AppLocale.rommFetchMetadataFilled:
+      'Se completaron {count} campos y {media} imágenes desde RomM',
+  AppLocale.rommFetchMetadataNotFound:
+      'No encontrado en RomM: la ROM vinculada ya no existe allí',
+  AppLocale.rommFetchMetadataNothingToFill:
+      'Nada que rellenar: este juego ya tiene todo lo que RomM proporciona',
+  AppLocale.rommFetchMetadataPartial: 'Se escribieron {count} campos, pero no se pudieron descargar {media} imágenes',
+  AppLocale.rommFetchMetadataReplaceDescription: 'Sobrescribe todos los campos e imágenes con los datos de RomM. Las descripciones que no estén en inglés se borran y el editor queda vacío, ya que RomM no los proporciona.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Reemplazar todo',
+  AppLocale.rommFetchMetadataReplaced:
+      'Se reemplazaron {count} campos y {media} imágenes desde RomM',
+  AppLocale.rommSystemFetchAction: 'Obtener metadatos de RomM',
+  AppLocale.rommSystemFetchActionSubtitle: 'Rellenar huecos o reemplazar metadatos y arte de todos los juegos vinculados de este sistema',
+  AppLocale.rommSystemFetchRequiresConnection:
+      'Conéctate a RomM para activar esta acción',
+  AppLocale.rommSystemFetchRowRunning:
+      'Obteniendo {done}/{total} — pulsa para cancelar',
+  AppLocale.rommSystemFetchChooserTitle:
+      'Obtener metadatos de RomM para {system}',
+  AppLocale.rommSystemFetchModeFillGaps: 'Rellenar huecos (recomendado)',
+  AppLocale.rommSystemFetchModeFillGapsHint: 'Solo se escriben los campos vacíos y el arte que falta. Los datos existentes se conservan.',
+  AppLocale.rommSystemFetchModeReplace: 'Reemplazar todo',
+  AppLocale.rommSystemFetchModeReplaceWarning: 'Sobrescribe todos los campos y archivos de arte. Las descripciones que no estén en inglés se borran y RomM no proporciona editor.',
+  AppLocale.rommSystemFetchStarted:
+      'Obteniendo metadatos de RomM para {system} en segundo plano',
+  AppLocale.rommSystemFetchPreparing:
+      'Preparando la obtención de metadatos de RomM para {system}…',
+  AppLocale.rommSystemFetchProgress:
+      'Obteniendo metadatos de RomM para {system}: {done}/{total}',
+  AppLocale.rommSystemFetchSummary: 'Metadatos de RomM para {system}: {linked} vinculados, {filled} rellenados, {replaced} reemplazados, {unlinked} sin vincular omitidos, {notFound} no encontrados, {failed} fallidos',
+  AppLocale.rommSystemFetchCancelled: 'Cancelado — {summary}',
+  AppLocale.rommSystemFetchBusy: 'Ya hay una obtención de metadatos de RomM en curso para {system}. Espera a que termine y vuelve a intentarlo.',
+  AppLocale.rommSystemFetchFailedToStart:
+      'No se pudieron obtener los metadatos de RomM para {system}: {error}',
 };

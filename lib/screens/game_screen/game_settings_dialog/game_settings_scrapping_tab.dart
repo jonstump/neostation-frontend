@@ -10,6 +10,7 @@ import 'package:neostation/l10n/app_locale.dart';
 import 'package:neostation/models/game_model.dart';
 import 'package:neostation/models/system_model.dart';
 import 'package:neostation/providers/file_provider.dart';
+import 'package:neostation/models/romm_metadata_fetch.dart';
 import 'package:neostation/providers/romm_provider.dart';
 import 'package:neostation/repositories/game_repository.dart';
 import 'package:neostation/repositories/romm_save_map_repository.dart';
@@ -20,6 +21,8 @@ import 'package:neostation/screens/game_screen/my_games_grid.dart';
 import 'package:neostation/services/logger_service.dart';
 import 'package:neostation/services/screenscraper_service.dart';
 import 'package:neostation/services/sfx_service.dart';
+import 'package:neostation/utils/romm_fetch_metadata_message.dart';
+import 'package:neostation/screens/game_screen/game_settings_dialog/romm_fetch_mode_dialog.dart';
 import 'package:neostation/utils/artwork_cache.dart';
 import 'package:neostation/utils/atomic_file_writer.dart';
 import 'package:neostation/widgets/custom_notification.dart';
@@ -413,27 +416,48 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
     return null;
   }
 
-  /// Rescrape from RomM: replaces this game's info and art with its linked
-  /// RomM entry's, as Force Rescrape does with ScreenScraper's.
+  /// Rescrape from RomM: fills this game's gaps from its linked RomM entry, or
+  /// replaces its info and art with that entry's, as the user chooses.
+  ///
+  /// The one per-game entry for RomM metadata: the chooser (fill gaps, the
+  /// default, or replace all) runs the shared two-mode writer, so there is no
+  /// second button doing the same job.
+  // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Per-Game Fetch Action"
   Future<void> _rescrapeFromRomm() async {
     if (_busy || _isSaving) return;
     // Refused during a user-data move, as Force Rescrape is: new art would
     // stay in the old folder.
     if (refuseWhileUserDataMoves()) return;
     final romm = context.read<RommProvider>();
+    // The link can change in the Manage tab of this same dialog, and is
+    // read asynchronously on open: ask again before saying it isn't there.
+    if (_rommLinked != true) await _loadRommLink();
+    if (!mounted) return;
+    final blocker = _rommRescrapeBlocker(romm.isConnected);
+    if (blocker != null) {
+      AppNotification.showNotification(
+        context,
+        blocker.getString(context),
+        type: NotificationType.info,
+      );
+      return;
+    }
+
+    SfxService().playNavSound();
+    final mode = await RommFetchModeDialog.show(context);
+    if (mode == null || !mounted) return;
+
     setState(() => _isRommScraping = true);
     try {
-      // The link can change in the Manage tab of this same dialog, and is
-      // read asynchronously on open: ask again before saying it isn't there.
-      if (_rommLinked != true) await _loadRommLink();
-      if (!mounted) return;
-      final blocker = _rommRescrapeBlocker(romm.isConnected);
-      if (blocker != null) {
-        AppNotification.showNotification(
-          context,
-          blocker.getString(context),
-          type: NotificationType.info,
-        );
+      // The link may be another account's, naming another game (NEO-311).
+      if (!await romm.ensureAccountChecked()) {
+        if (mounted) {
+          AppNotification.showNotification(
+            context,
+            AppLocale.rommNotConnected.getString(context),
+            type: NotificationType.info,
+          );
+        }
         return;
       }
 
@@ -446,57 +470,53 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
         if (original != null) targetSystem = original;
       }
 
-      final outcome = await romm.rescrapeFromRomm(
-        widget.game,
-        targetSystem,
-        widget.fileProvider,
+      final outcome = await romm.fetchMetadata(
+        game: widget.game,
+        system: targetSystem,
+        mode: mode,
+        fileProvider: widget.fileProvider,
       );
-      final done = outcome == RommRescrapeOutcome.done;
+      _log.i(
+        'RomM metadata fetch ($mode) for ${targetSystem.folderName}/'
+        '${widget.game.romname}: $outcome',
+      );
       // Unlinked in the Manage tab meanwhile.
-      if (outcome == RommRescrapeOutcome.notLinked) _rommLinked = false;
+      if (outcome.error is RommMetadataFetchException &&
+          (outcome.error as RommMetadataFetchException).isNotLinked) {
+        _rommLinked = false;
+      }
 
-      if (done) {
+      if (outcome.wroteSomething) {
         // Bust cached artwork so the fresh media shows up everywhere.
         await evictScrapedArtwork(_artworkPaths());
         GamesGrid.evictArtworkCaches(_artworkPaths());
         GamesCarousel.evictArtworkCaches(_artworkPaths());
       }
       if (mounted) {
-        final (message, type) = switch (outcome) {
-          RommRescrapeOutcome.done => (
-            AppLocale.scrapeSuccessful,
-            NotificationType.success,
-          ),
-          RommRescrapeOutcome.notConnected => (
-            AppLocale.rommNotConnected,
-            NotificationType.info,
-          ),
-          RommRescrapeOutcome.notLinked => (
-            AppLocale.rommLinkStateNotLinked,
-            NotificationType.info,
-          ),
-          RommRescrapeOutcome.failed => (
-            AppLocale.scrapeErrorGame,
-            NotificationType.error,
-          ),
-        };
+        final message = rommFetchMetadataMessageFor(outcome);
         AppNotification.showNotification(
           context,
-          message.getString(context),
-          type: type,
+          message.format((key) => key.getString(context)),
+          type: switch (message.tone) {
+            RommFetchMetadataTone.success => NotificationType.success,
+            RommFetchMetadataTone.info => NotificationType.info,
+            RommFetchMetadataTone.error => NotificationType.error,
+          },
         );
         // Shows what the row holds now, whatever the outcome.
         await _loadMetadata();
-        if (done && mounted) setState(() => _thumbsVersion++);
+        if (outcome.wroteSomething && mounted) {
+          setState(() => _thumbsVersion++);
+        }
       }
       // The game list refreshes even if this dialog was closed meanwhile.
-      if (done) widget.onGameUpdated?.call();
+      if (outcome.wroteSomething) widget.onGameUpdated?.call();
     } catch (e) {
       _log.e('Rescrape from RomM failed: $e');
       if (mounted) {
         AppNotification.showNotification(
           context,
-          AppLocale.scrapeErrorGame.getString(context),
+          AppLocale.rommFetchMetadataFailed.getString(context),
           type: NotificationType.error,
         );
       }

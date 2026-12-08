@@ -1673,4 +1673,43 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.resetDialogButton: 'NeoStationをリセット',
   AppLocale.resetFailuresHeading: '一部のデータを削除できませんでした:',
   AppLocale.resetRestartNotice: 'NeoStationをリセットしました。再度起動するとセットアップウィザードが始まります。',
+  AppLocale.rommFetchMetadataAction: '取得',
+  AppLocale.rommFetchMetadataChooserTitle: 'RomM からメタデータを取得',
+  AppLocale.rommFetchMetadataFailed: 'RomM からのメタデータ取得に失敗しました',
+  AppLocale.rommFetchMetadataFillGapsDescription:
+      '空の項目と不足しているアートワークのみ書き込みます。既存のものはそのまま残ります。',
+  AppLocale.rommFetchMetadataFillGapsOption: '不足分を補完（推奨）',
+  AppLocale.rommFetchMetadataFilled:
+      'RomM から {count} 項目と {media} 点のアートワークを補完しました',
+  AppLocale.rommFetchMetadataNotFound: 'RomM に見つかりません: リンクされた ROM はもう存在しません',
+  AppLocale.rommFetchMetadataNothingToFill:
+      '補完するものはありません: このゲームには RomM が提供する情報がすべて揃っています',
+  AppLocale.rommFetchMetadataPartial:
+      '{count} 項目を書き込みましたが、{media} 点のアートワークのダウンロードに失敗しました',
+  AppLocale.rommFetchMetadataReplaceDescription: 'すべての項目とアートワークを RomM のデータで上書きします。英語以外の説明は消去され、パブリッシャーは空になります（RomM が提供していないため）。',
+  AppLocale.rommFetchMetadataReplaceOption: 'すべて置き換え',
+  AppLocale.rommFetchMetadataReplaced:
+      'RomM から {count} 項目と {media} 点のアートワークを置き換えました',
+  AppLocale.rommSystemFetchAction: 'RomM からメタデータを取得',
+  AppLocale.rommSystemFetchActionSubtitle:
+      'このシステムのリンク済みゲームすべてについて、メタデータとアートワークの不足分を補うか、すべて置き換えます',
+  AppLocale.rommSystemFetchRequiresConnection: 'この操作を有効にするには RomM に接続してください',
+  AppLocale.rommSystemFetchRowRunning: '取得中 {done}/{total} — 押すとキャンセル',
+  AppLocale.rommSystemFetchChooserTitle: '{system} のメタデータを RomM から取得',
+  AppLocale.rommSystemFetchModeFillGaps: '不足分を補う（推奨）',
+  AppLocale.rommSystemFetchModeFillGapsHint:
+      '空の項目と不足しているアートワークのみを書き込みます。既存のデータは保持されます。',
+  AppLocale.rommSystemFetchModeReplace: 'すべて置き換える',
+  AppLocale.rommSystemFetchModeReplaceWarning:
+      'すべての項目とアートワークファイルを上書きします。英語以外の説明文は消去され、RomM はパブリッシャー情報を提供しません。',
+  AppLocale.rommSystemFetchStarted: '{system} の RomM メタデータをバックグラウンドで取得しています',
+  AppLocale.rommSystemFetchPreparing: '{system} の RomM メタデータ取得を準備しています…',
+  AppLocale.rommSystemFetchProgress:
+      '{system} の RomM メタデータを取得中: {done}/{total}',
+  AppLocale.rommSystemFetchSummary: '{system} の RomM メタデータ: リンク済み {linked}、補完 {filled}、置き換え {replaced}、未リンクのためスキップ {unlinked}、見つからず {notFound}、失敗 {failed}',
+  AppLocale.rommSystemFetchCancelled: 'キャンセルしました — {summary}',
+  AppLocale.rommSystemFetchBusy:
+      '{system} の RomM メタデータ取得がすでに実行中です。完了を待ってからもう一度お試しください。',
+  AppLocale.rommSystemFetchFailedToStart:
+      '{system} の RomM メタデータを取得できませんでした: {error}',
 };

@@ -1803,4 +1803,43 @@ const Map<String, dynamic> appLocaleDe = {
   AppLocale.resetDialogButton: 'NeoStation zurücksetzen',
   AppLocale.resetFailuresHeading: 'Einige Daten konnten nicht entfernt werden:',
   AppLocale.resetRestartNotice: 'NeoStation wurde zurückgesetzt. Starte es erneut, um den Einrichtungsassistenten zu durchlaufen.',
+  AppLocale.rommFetchMetadataAction: 'Abrufen',
+  AppLocale.rommFetchMetadataChooserTitle: 'Metadaten von RomM abrufen',
+  AppLocale.rommFetchMetadataFailed:
+      'Abrufen der Metadaten von RomM fehlgeschlagen',
+  AppLocale.rommFetchMetadataFillGapsDescription: 'Schreibt nur leere Felder und fehlendes Artwork. Alles, was bereits vorhanden ist, bleibt erhalten.',
+  AppLocale.rommFetchMetadataFillGapsOption: 'Lücken füllen (empfohlen)',
+  AppLocale.rommFetchMetadataFilled:
+      '{count} Felder und {media} Artworks von RomM ergänzt',
+  AppLocale.rommFetchMetadataNotFound:
+      'Nicht auf RomM gefunden: die verknüpfte ROM existiert dort nicht mehr',
+  AppLocale.rommFetchMetadataNothingToFill: 'Nichts zu ergänzen: dieses Spiel hat bereits alles, was RomM bereitstellt',
+  AppLocale.rommFetchMetadataPartial: '{count} Felder geschrieben, aber {media} Artworks konnten nicht heruntergeladen werden',
+  AppLocale.rommFetchMetadataReplaceDescription: 'Überschreibt alle Felder und Artworks mit den Daten von RomM. Nicht-englische Beschreibungen werden gelöscht und der Publisher bleibt leer, da RomM diese nicht bereitstellt.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Alles ersetzen',
+  AppLocale.rommFetchMetadataReplaced:
+      '{count} Felder und {media} Artworks von RomM ersetzt',
+  AppLocale.rommSystemFetchAction: 'Metadaten von RomM abrufen',
+  AppLocale.rommSystemFetchActionSubtitle: 'Lücken füllen oder Metadaten und Artwork aller verknüpften Spiele dieses Systems ersetzen',
+  AppLocale.rommSystemFetchRequiresConnection:
+      'Mit RomM verbinden, um diese Aktion zu aktivieren',
+  AppLocale.rommSystemFetchRowRunning:
+      'Abruf {done}/{total} — drücken zum Abbrechen',
+  AppLocale.rommSystemFetchChooserTitle:
+      'Metadaten von RomM für {system} abrufen',
+  AppLocale.rommSystemFetchModeFillGaps: 'Lücken füllen (empfohlen)',
+  AppLocale.rommSystemFetchModeFillGapsHint: 'Nur leere Felder und fehlendes Artwork werden geschrieben. Vorhandene Daten bleiben erhalten.',
+  AppLocale.rommSystemFetchModeReplace: 'Alles ersetzen',
+  AppLocale.rommSystemFetchModeReplaceWarning: 'Überschreibt jedes Feld und jede Artwork-Datei. Nicht-englische Beschreibungen werden gelöscht und RomM liefert keinen Publisher.',
+  AppLocale.rommSystemFetchStarted:
+      'RomM-Metadaten für {system} werden im Hintergrund abgerufen',
+  AppLocale.rommSystemFetchPreparing:
+      'RomM-Metadatenabruf für {system} wird vorbereitet…',
+  AppLocale.rommSystemFetchProgress:
+      'RomM-Metadaten für {system} werden abgerufen: {done}/{total}',
+  AppLocale.rommSystemFetchSummary: 'RomM-Metadaten für {system}: {linked} verknüpft, {filled} gefüllt, {replaced} ersetzt, {unlinked} nicht verknüpft übersprungen, {notFound} nicht gefunden, {failed} fehlgeschlagen',
+  AppLocale.rommSystemFetchCancelled: 'Abgebrochen — {summary}',
+  AppLocale.rommSystemFetchBusy: 'Für {system} läuft bereits ein RomM-Metadatenabruf. Warte, bis er abgeschlossen ist, und versuche es erneut.',
+  AppLocale.rommSystemFetchFailedToStart:
+      'RomM-Metadaten für {system} konnten nicht abgerufen werden: {error}',
 };

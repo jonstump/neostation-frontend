@@ -211,6 +211,9 @@ extension _GamepadNav on _SystemEmulatorSettingsDialogState {
               _SystemEmulatorSettingsDialogState._launchDisplayIndex &&
           _offersLaunchDisplay) {
         _toggleOpenOnSecondary(!_openOnSecondary);
+      } else if (_offersRommFetch && _generalIndex == _rommFetchIndex) {
+        // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Per-System Fetch Pass"
+        _activateRommFetch();
       }
     } else if (_currentTab == 2) {
       if (_appearanceIndex == 0) {

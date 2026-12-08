@@ -1784,4 +1784,43 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.resetFailuresHeading: 'Sebagian data tidak dapat dihapus:',
   AppLocale.resetRestartNotice:
       'NeoStation telah direset. Jalankan lagi untuk memulai wizard penyiapan.',
+  AppLocale.rommFetchMetadataAction: 'Ambil',
+  AppLocale.rommFetchMetadataChooserTitle: 'Ambil metadata dari RomM',
+  AppLocale.rommFetchMetadataFailed: 'Gagal mengambil metadata dari RomM',
+  AppLocale.rommFetchMetadataFillGapsDescription: 'Hanya menulis kolom kosong dan gambar yang hilang. Semua yang sudah ada tetap dipertahankan.',
+  AppLocale.rommFetchMetadataFillGapsOption: 'Isi yang kosong (disarankan)',
+  AppLocale.rommFetchMetadataFilled:
+      '{count} kolom dan {media} gambar diisi dari RomM',
+  AppLocale.rommFetchMetadataNotFound:
+      'Tidak ditemukan di RomM: ROM yang tertaut sudah tidak ada di sana',
+  AppLocale.rommFetchMetadataNothingToFill: 'Tidak ada yang perlu diisi: game ini sudah memiliki semua yang disediakan RomM',
+  AppLocale.rommFetchMetadataPartial:
+      '{count} kolom ditulis, tetapi {media} gambar gagal diunduh',
+  AppLocale.rommFetchMetadataReplaceDescription: 'Menimpa semua kolom dan gambar dengan data dari RomM. Deskripsi non-Inggris dihapus dan penerbit dibiarkan kosong, karena RomM tidak menyediakannya.',
+  AppLocale.rommFetchMetadataReplaceOption: 'Ganti semua',
+  AppLocale.rommFetchMetadataReplaced:
+      '{count} kolom dan {media} gambar diganti dari RomM',
+  AppLocale.rommSystemFetchAction: 'Ambil metadata dari RomM',
+  AppLocale.rommSystemFetchActionSubtitle: 'Isi yang kosong atau ganti metadata dan gambar untuk semua game tertaut di sistem ini',
+  AppLocale.rommSystemFetchRequiresConnection:
+      'Hubungkan ke RomM untuk mengaktifkan tindakan ini',
+  AppLocale.rommSystemFetchRowRunning:
+      'Mengambil {done}/{total} — tekan untuk membatalkan',
+  AppLocale.rommSystemFetchChooserTitle:
+      'Ambil metadata dari RomM untuk {system}',
+  AppLocale.rommSystemFetchModeFillGaps: 'Isi yang kosong (disarankan)',
+  AppLocale.rommSystemFetchModeFillGapsHint: 'Hanya kolom kosong dan gambar yang hilang yang ditulis. Data yang ada tetap dipertahankan.',
+  AppLocale.rommSystemFetchModeReplace: 'Ganti semua',
+  AppLocale.rommSystemFetchModeReplaceWarning: 'Menimpa semua kolom dan berkas gambar. Deskripsi selain bahasa Inggris dihapus dan RomM tidak menyediakan penerbit.',
+  AppLocale.rommSystemFetchStarted:
+      'Mengambil metadata RomM untuk {system} di latar belakang',
+  AppLocale.rommSystemFetchPreparing:
+      'Menyiapkan pengambilan metadata RomM untuk {system}…',
+  AppLocale.rommSystemFetchProgress:
+      'Mengambil metadata RomM untuk {system}: {done}/{total}',
+  AppLocale.rommSystemFetchSummary: 'Metadata RomM untuk {system}: {linked} tertaut, {filled} diisi, {replaced} diganti, {unlinked} tidak tertaut dilewati, {notFound} tidak ditemukan, {failed} gagal',
+  AppLocale.rommSystemFetchCancelled: 'Dibatalkan — {summary}',
+  AppLocale.rommSystemFetchBusy: 'Pengambilan metadata RomM untuk {system} masih berjalan. Tunggu hingga selesai, lalu coba lagi.',
+  AppLocale.rommSystemFetchFailedToStart:
+      'Tidak dapat mengambil metadata RomM untuk {system}: {error}',
 };
