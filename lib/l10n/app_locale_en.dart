@@ -1798,6 +1798,5 @@ const Map<String, dynamic> appLocaleEn = {
   AppLocale.rommSystemFetchBusy: 'A RomM metadata fetch is already running for {system}. Wait for it to finish, then try again.',
   AppLocale.rommSystemFetchFailedToStart:
       'Could not fetch RomM metadata for {system}: {error}',
-  AppLocale.rommSystemFetchServerStop:
-      'Stopped early: the RomM server stopped responding. Games already fetched keep their metadata.',
+  AppLocale.rommSystemFetchServerStop: 'Stopped early: the RomM server stopped responding. Games already fetched keep their metadata.',
 };

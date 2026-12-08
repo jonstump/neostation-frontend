@@ -1847,6 +1847,5 @@ const Map<String, dynamic> appLocaleFr = {
   AppLocale.rommSystemFetchBusy: 'Une récupération de métadonnées RomM est déjà en cours pour {system}. Attendez qu\'elle se termine, puis réessayez.',
   AppLocale.rommSystemFetchFailedToStart:
       'Impossible de récupérer les métadonnées RomM pour {system} : {error}',
-  AppLocale.rommSystemFetchServerStop:
-      'Arrêt anticipé : le serveur RomM ne répond plus. Les jeux déjà récupérés conservent leurs métadonnées.',
+  AppLocale.rommSystemFetchServerStop: 'Arrêt anticipé : le serveur RomM ne répond plus. Les jeux déjà récupérés conservent leurs métadonnées.',
 };

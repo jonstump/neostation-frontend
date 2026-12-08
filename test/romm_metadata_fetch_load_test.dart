@@ -70,6 +70,7 @@ final Uint8List _png = Uint8List.fromList([
   2,
   3,
 ]);
+
 /// An `ftyp` box header: the writer only keeps bytes that look like a clip.
 final Uint8List _mp4 = Uint8List.fromList([
   0,
