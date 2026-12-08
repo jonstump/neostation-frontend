@@ -1713,5 +1713,5 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.rommSystemFetchFailedToStart:
       '{system} の RomM メタデータを取得できませんでした: {error}',
   AppLocale.rommSystemFetchServerStop:
-      '途中で停止しました：RomMサーバーが応答しなくなりました。取得済みのゲームのメタデータは保持されます。',
+      '途中で停止しました：RomMサーバーが応答しなくなったか、リクエストの抑制を求めています。取得済みのゲームのメタデータは保持されます。',
 };

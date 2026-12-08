@@ -217,7 +217,7 @@ extension _RommFetch on _SystemEmulatorSettingsDialogState {
 
     // Everything the detached run needs is resolved here, while the context
     // is alive; nothing below reads the widget again.
-    final strings = _RommFetchStrings.of(context, _system);
+    final strings = RommFetchStrings.of(context, _system);
     final files = context.read<FileProvider>();
     final scraping = context.read<ScrapingProvider>();
     final system = _system;
@@ -241,8 +241,10 @@ extension _RommFetch on _SystemEmulatorSettingsDialogState {
 }
 
 /// The localized text the detached run reports with, resolved up front so
-/// the run never needs a [BuildContext].
-class _RommFetchStrings {
+/// the run never needs a [BuildContext]. Public only so tests can build one
+/// from plain strings.
+@visibleForTesting
+class RommFetchStrings {
   final String started;
   final String preparing;
   final String progressTemplate;
@@ -255,7 +257,7 @@ class _RommFetchStrings {
   /// pass stopped because the server stopped answering.
   final String serverStop;
 
-  const _RommFetchStrings({
+  const RommFetchStrings({
     required this.started,
     required this.preparing,
     required this.progressTemplate,
@@ -266,9 +268,9 @@ class _RommFetchStrings {
     required this.serverStop,
   });
 
-  factory _RommFetchStrings.of(BuildContext context, SystemModel system) {
+  factory RommFetchStrings.of(BuildContext context, SystemModel system) {
     final name = system.realName;
-    return _RommFetchStrings(
+    return RommFetchStrings(
       started: AppLocale.rommSystemFetchStarted
           .getString(context)
           .replaceFirst('{system}', name),
@@ -317,6 +319,22 @@ class _RommFetchStrings {
       failedToStartTemplate.replaceFirst('{error}', '$error');
 }
 
+/// The terminal row's tone for a finished pass.
+///
+/// A pass the breaker stopped is an error whatever the failed count says: its
+/// transport failures may all have been media, which leave the game counted
+/// as filled, and a green row under "the server stopped responding" would
+/// contradict its own text.
+// Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Per-System Fetch Pass"
+@visibleForTesting
+GlobalNotificationType rommFetchSummaryType(RommMetadataFetchSummary summary) {
+  if (summary.serverProtectionStop) return GlobalNotificationType.error;
+  if (summary.cancelled) return GlobalNotificationType.info;
+  return summary.failed > 0
+      ? GlobalNotificationType.error
+      : GlobalNotificationType.success;
+}
+
 /// Runs one pass to completion with progress and the summary in the global
 /// notification. Holds providers and pre-resolved strings only — no widget,
 /// no context — so it outlives the dialog that started it.
@@ -328,7 +346,7 @@ Future<void> _runRommFetchDetached({
   required RommProvider romm,
   required FileProvider files,
   required ScrapingProvider scraping,
-  required _RommFetchStrings strings,
+  required RommFetchStrings strings,
 }) async {
   final notifications = GlobalNotificationService();
   final notificationId = 'romm_metadata_fetch_${system.folderName}';
@@ -382,11 +400,7 @@ Future<void> _runRommFetchDetached({
     notifications.show(
       id: notificationId,
       message: strings.summary(summary),
-      type: summary.cancelled
-          ? GlobalNotificationType.info
-          : (summary.failed > 0
-                ? GlobalNotificationType.error
-                : GlobalNotificationType.success),
+      type: rommFetchSummaryType(summary),
     );
   } on RommMetadataFetchBusyException catch (e) {
     log.w('$e');
