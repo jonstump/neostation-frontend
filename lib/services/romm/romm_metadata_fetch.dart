@@ -9,8 +9,9 @@ import '../logger_service.dart';
 import 'romm_paging.dart';
 
 /// The scanned games of one system — the library index, never the disk.
-typedef RommSystemGameLister =
-    Future<List<DatabaseGameModel>> Function(String systemFolder);
+typedef RommSystemGameLister = Future<List<DatabaseGameModel>> Function(
+  String systemFolder,
+);
 
 /// The whole link map, read once up front so the pass can tell linked games
 /// from unlinked ones without a query per game.
@@ -19,12 +20,11 @@ typedef RommLinkIndexLoader = Future<RommRomIdIndex> Function();
 /// The RomM metadata writer for one linked game. The provider's
 /// `fetchMetadataForRomId` never throws, but a fake or a wrapper might, and a
 /// throw is treated exactly like a failed outcome.
-typedef RommMetadataFetchOne =
-    Future<RommMetadataOutcome> Function(
-      RommMetadataFetchTarget target,
-      SystemModel system,
-      RommMetadataMode mode,
-    );
+typedef RommMetadataFetchOne = Future<RommMetadataOutcome> Function(
+  RommMetadataFetchTarget target,
+  SystemModel system,
+  RommMetadataMode mode,
+);
 
 /// Polled before each game starts; true ends the pass after the in-flight
 /// fetches complete.

@@ -35,6 +35,7 @@ import '../services/config_service.dart';
 import '../services/global_notification_service.dart';
 import '../services/launch_display_service.dart';
 import '../services/romm/romm_metadata_fetch.dart';
+
 import 'package:neostation/services/logger_service.dart';
 
 import '../utils/gamepad_nav.dart';
@@ -449,8 +450,7 @@ class _SystemEmulatorSettingsDialogState
 
   /// General-tab index of the RomM fetch row — always the last row, so the
   /// existing indices are untouched whichever optional rows are offered.
-  int get _rommFetchIndex =>
-      _baseGeneralItems + (_offersLaunchDisplay ? 1 : 0);
+  int get _rommFetchIndex => _baseGeneralItems + (_offersLaunchDisplay ? 1 : 0);
 
   // ── Hidden games ──────────────────────────────────────────────────────────
 

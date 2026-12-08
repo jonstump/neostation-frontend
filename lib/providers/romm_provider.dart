@@ -2284,9 +2284,8 @@ class RommProvider extends ChangeNotifier {
         !scummVm &&
             recordedName != null &&
             isSafeFileName(recordedName) &&
-            !_normalizeExtensions(
-              extensions,
-            ).contains(_extensionOf(recordedName))
+            !_normalizeExtensions(extensions)
+                .contains(_extensionOf(recordedName))
         ? p.join(destDir, recordedName)
         : null;
     final staleRaw =
