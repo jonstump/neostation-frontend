@@ -162,8 +162,8 @@ class RommImageFetch {
 /// Why [RommService.fetchRomDetail] produced no detail. Mirrors
 /// [RommImageMiss] so the metadata fetch can tell a server that answered
 /// "no such ROM" apart from one that never answered — a distinction the old
-/// null-returning [RommService.getRomDetail] could not carry, which is how
-/// a dead server came to be reported to the user as "not found".
+/// null-returning detail fetch could not carry, which is how a dead server
+/// came to be reported to the user as "not found".
 enum RommDetailMiss {
   /// The server answered, and there is no ROM behind this id: a `404`/`410`,
   /// or a `200` whose body is not a detail object (RomM falls through to its
@@ -1251,27 +1251,14 @@ class RommService {
     return RommRom.fromJson(jsonDecode(resp.body) as Map<String, dynamic>);
   }
 
-  /// Returns the raw ROM-detail JSON (metadata + media paths), or null on
-  /// error — every miss, whatever its class, collapses to null here.
-  ///
-  /// A thin wrapper over [fetchRomDetail] kept for the callers that only
-  /// want "the detail or nothing" (the download completion path); the
-  /// metadata fetch uses [fetchRomDetail] so it can tell a real "no such
-  /// ROM" apart from an unreachable or rate-limited server.
-  Future<Map<String, dynamic>?> getRomDetail(int id) async {
-    final fetch = await fetchRomDetail(id);
-    return fetch.detail;
-  }
-
-  /// [getRomDetail], but saying why there is no detail — the same answer
-  /// shape [fetchImage] gives for media. Only this method sees the `429`'s
+  /// The raw ROM-detail JSON (metadata + media paths), or why there is none —
+  /// the same answer shape [fetchImage] gives for media. Only this method sees the `429`'s
   /// `Retry-After` header: it parses and clamps it here (see
   /// [parseRetryAfter]) so no caller ever parses a header.
   ///
   /// No exceptions escape: every transport failure and non-200 answer is a
   /// miss of the class the response determines (see [RommDetailMiss]).
-  /// Misses are logged here, as [getRomDetail] logged its catches, so the
-  /// support log keeps the same record whichever entry point a caller uses.
+  /// Misses are logged here, so the support log records every one.
   Future<RommDetailFetch> fetchRomDetail(int id) async {
     http.Response resp;
     try {

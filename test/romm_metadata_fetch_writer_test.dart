@@ -466,7 +466,7 @@ void main() {
     });
 
     // A dead or rate-limited server used to read here as "not found" —
-    // getRomDetail collapsed every miss to null. The breaker can only exist
+    // the old detail fetch collapsed every miss to null. The breaker can only exist
     // if these are failures.
     // Governing: ADR-0005 (RomM metadata source), SPEC-0005 REQ "Error Handling Standards"
     test('an unreachable detail is a failure, never "not found"', () async {

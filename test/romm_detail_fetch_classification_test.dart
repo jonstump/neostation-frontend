@@ -79,19 +79,16 @@ void main() {
       expect(fetch.miss, RommDetailMiss.unreachable);
     });
 
-    test(
-      'getRomDetail still collapses every miss to null (its other callers)',
-      () async {
-        for (final response in [
-          http.Response('nope', 404),
-          http.Response('boom', 500),
-          http.Response('slow down', 429, headers: {'retry-after': '5'}),
-        ]) {
-          final fetch = await detailOf(response);
-          expect(fetch.detail, isNull, reason: '$response');
-        }
-      },
-    );
+    test('no miss, whatever its class, carries a detail', () async {
+      for (final response in [
+        http.Response('nope', 404),
+        http.Response('boom', 500),
+        http.Response('slow down', 429, headers: {'retry-after': '5'}),
+      ]) {
+        final fetch = await detailOf(response);
+        expect(fetch.detail, isNull, reason: '$response');
+      }
+    });
   });
 
   group('parseRetryAfter', () {
