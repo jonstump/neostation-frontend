@@ -1772,4 +1772,16 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.genreEducational: 'Edukasi',
   AppLocale.genreQuiz: 'Kuis',
   AppLocale.genreCompilation: 'Kompilasi',
+  AppLocale.resetNeoStation: 'Reset NeoStation',
+  AppLocale.resetNeoStationDesc:
+      'Menghapus semua yang NeoStation simpan dan kembali ke penyiapan awal',
+  AppLocale.resetDialogTitle: 'Reset NeoStation?',
+  AppLocale.resetDialogDeletes: 'Ini menghapus basis data pustaka, metadata dan karya seni yang diambil, sampul RomM yang di-cache, login tersimpan, pengaturan, dan log.',
+  AppLocale.resetDialogKeeps:
+      'Berkas ROM, save, state, dan BIOS Anda tetap ada.',
+  AppLocale.resetDialogHint: 'Ketik RESET untuk mengonfirmasi',
+  AppLocale.resetDialogButton: 'Reset NeoStation',
+  AppLocale.resetFailuresHeading: 'Sebagian data tidak dapat dihapus:',
+  AppLocale.resetRestartNotice:
+      'NeoStation telah direset. Jalankan lagi untuk memulai wizard penyiapan.',
 };

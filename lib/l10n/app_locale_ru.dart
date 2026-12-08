@@ -1761,4 +1761,14 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.genreEducational: 'Обучающая',
   AppLocale.genreQuiz: 'Викторина',
   AppLocale.genreCompilation: 'Сборник',
+  AppLocale.resetNeoStation: 'Сбросить NeoStation',
+  AppLocale.resetNeoStationDesc: 'Удаляет всё, что сохранил NeoStation, и возвращает к первичной настройке',
+  AppLocale.resetDialogTitle: 'Сбросить NeoStation?',
+  AppLocale.resetDialogDeletes: 'Это удалит базу данных библиотеки, полученные метаданные и изображения, кэшированные обложки RomM, сохранённые учётные данные, настройки и журнал.',
+  AppLocale.resetDialogKeeps:
+      'Ваши файлы ROM, сохранений, состояний и BIOS останутся на месте.',
+  AppLocale.resetDialogHint: 'Введите RESET для подтверждения',
+  AppLocale.resetDialogButton: 'Сбросить NeoStation',
+  AppLocale.resetFailuresHeading: 'Не удалось удалить часть данных:',
+  AppLocale.resetRestartNotice: 'NeoStation сброшен. Запустите его снова, чтобы открылся мастер настройки.',
 };

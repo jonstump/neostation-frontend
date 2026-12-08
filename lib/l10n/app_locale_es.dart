@@ -1775,4 +1775,14 @@ const Map<String, dynamic> appLocaleEs = {
   AppLocale.genreEducational: 'Educativo',
   AppLocale.genreQuiz: 'Preguntas',
   AppLocale.genreCompilation: 'Recopilatorio',
+  AppLocale.resetNeoStation: 'Restablecer NeoStation',
+  AppLocale.resetNeoStationDesc: 'Borra todo lo que NeoStation haya guardado y vuelve a la configuración inicial',
+  AppLocale.resetDialogTitle: '¿Restablecer NeoStation?',
+  AppLocale.resetDialogDeletes: 'Esto borra la base de datos de la biblioteca, los metadatos y las imágenes obtenidos, las portadas de RomM en caché, los inicios de sesión guardados, los ajustes y el registro.',
+  AppLocale.resetDialogKeeps:
+      'Tus archivos de ROM, partidas guardadas, estados y BIOS se conservan.',
+  AppLocale.resetDialogHint: 'Escribe RESET para confirmar',
+  AppLocale.resetDialogButton: 'Restablecer NeoStation',
+  AppLocale.resetFailuresHeading: 'No se pudieron eliminar algunos datos:',
+  AppLocale.resetRestartNotice: 'NeoStation se ha restablecido. Ábrelo de nuevo para ejecutar el asistente de configuración.',
 };

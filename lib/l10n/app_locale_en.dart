@@ -1747,4 +1747,15 @@ const Map<String, dynamic> appLocaleEn = {
   AppLocale.genreEducational: 'Educational',
   AppLocale.genreQuiz: 'Quiz',
   AppLocale.genreCompilation: 'Compilation',
+  AppLocale.resetNeoStation: 'Reset NeoStation',
+  AppLocale.resetNeoStationDesc:
+      'Erases everything NeoStation stored and returns to first-run setup',
+  AppLocale.resetDialogTitle: 'Reset NeoStation?',
+  AppLocale.resetDialogDeletes: 'This deletes the library database, scraped metadata and artwork, cached RomM covers, saved logins, settings and the log.',
+  AppLocale.resetDialogKeeps: 'Your ROM, save, state and BIOS files are kept.',
+  AppLocale.resetDialogHint: 'Type RESET to confirm',
+  AppLocale.resetDialogButton: 'Reset NeoStation',
+  AppLocale.resetFailuresHeading: 'Some data could not be removed:',
+  AppLocale.resetRestartNotice:
+      'NeoStation has been reset. Start it again to run the setup wizard.',
 };

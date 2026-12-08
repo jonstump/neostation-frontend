@@ -1664,4 +1664,13 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.genreEducational: '教育',
   AppLocale.genreQuiz: 'クイズ',
   AppLocale.genreCompilation: 'コンピレーション',
+  AppLocale.resetNeoStation: 'NeoStationをリセット',
+  AppLocale.resetNeoStationDesc: 'NeoStationが保存したすべてを消去し、初期セットアップに戻ります',
+  AppLocale.resetDialogTitle: 'NeoStationをリセットしますか？',
+  AppLocale.resetDialogDeletes: 'ライブラリのデータベース、取得したメタデータとアートワーク、キャッシュされたRomMのカバーアート、保存されたログイン情報、設定、ログが削除されます。',
+  AppLocale.resetDialogKeeps: 'ROM、セーブ、ステート、BIOSのファイルは残ります。',
+  AppLocale.resetDialogHint: '確認するには RESET と入力してください',
+  AppLocale.resetDialogButton: 'NeoStationをリセット',
+  AppLocale.resetFailuresHeading: '一部のデータを削除できませんでした:',
+  AppLocale.resetRestartNotice: 'NeoStationをリセットしました。再度起動するとセットアップウィザードが始まります。',
 };

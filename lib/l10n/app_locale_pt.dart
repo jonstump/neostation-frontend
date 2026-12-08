@@ -1784,4 +1784,15 @@ const Map<String, dynamic> appLocalePt = {
   AppLocale.genreEducational: 'Educativo',
   AppLocale.genreQuiz: 'Quiz',
   AppLocale.genreCompilation: 'Compilação',
+  AppLocale.resetNeoStation: 'Redefinir NeoStation',
+  AppLocale.resetNeoStationDesc:
+      'Apaga tudo o que o NeoStation guardou e volta à configuração inicial',
+  AppLocale.resetDialogTitle: 'Redefinir o NeoStation?',
+  AppLocale.resetDialogDeletes: 'Isto apaga o banco de dados da biblioteca, metadados e artes obtidos, capas do RomM em cache, logins salvos, configurações e o registro.',
+  AppLocale.resetDialogKeeps:
+      'Seus arquivos de ROM, saves, estados e BIOS são mantidos.',
+  AppLocale.resetDialogHint: 'Digite RESET para confirmar',
+  AppLocale.resetDialogButton: 'Redefinir NeoStation',
+  AppLocale.resetFailuresHeading: 'Alguns dados não puderam ser removidos:',
+  AppLocale.resetRestartNotice: 'O NeoStation foi redefinido. Abra-o novamente para executar o assistente de configuração.',
 };
