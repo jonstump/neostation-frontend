@@ -49,6 +49,7 @@ void main() {
         'screenscraper_password',
         'ra_api_key',
         'auth_token',
+        'neoassets_scrape_api_key',
       ]) {
         await writeCredential(key);
       }
@@ -61,6 +62,7 @@ void main() {
         'screenscraper_password',
         'ra_api_key',
         'auth_token',
+        'neoassets_scrape_api_key',
       ]) {
         expect(await CredentialStore.read(key), isNull, reason: key);
         expect(secure.values, isNot(contains(key)));
@@ -86,6 +88,8 @@ void main() {
       await prefs.setInt('game_session_played_seconds', 5678);
       await prefs.setBool('game_session_skip_startup_scan', true);
       await prefs.setBool('setup_completed_prefs', true);
+      await prefs.setString('neoassets_scrape_account', 'someone');
+      await prefs.setBool('neoassets_scrape_guest', true);
 
       await ResetService.clearPreferences();
 
@@ -101,6 +105,8 @@ void main() {
       expect(keys, isNot(contains('game_session_played_seconds')));
       expect(keys, isNot(contains('game_session_skip_startup_scan')));
       expect(keys, isNot(contains('setup_completed_prefs')));
+      expect(keys, isNot(contains('neoassets_scrape_account')));
+      expect(keys, isNot(contains('neoassets_scrape_guest')));
     });
   });
 

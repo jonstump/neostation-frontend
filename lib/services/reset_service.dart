@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../repositories/config_repository.dart';
+import '../repositories/neoassets_account_repository.dart';
 import 'config_service.dart';
 import 'credential_store.dart';
 import 'game_session_persistence.dart';
@@ -97,6 +98,7 @@ class ResetService {
     'screenscraper_password', // ScraperRepository
     'ra_api_key', // RetroAchievementsRepository
     'auth_token', // NeoSync auth/billing/notification services
+    'neoassets_scrape_api_key', // NeoAssetsAccountRepository
   ];
 
   /// The user-data location the file clearers use inside [resetAll].
@@ -189,6 +191,7 @@ class ResetService {
     await UserDataLocationService.clearCustomPath();
     await StartupThemeCache.clear();
     await GameSessionPersistence.clearGameSession();
+    await NeoAssetsAccountRepository.clear();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(kSetupCompletedKey);
   }
