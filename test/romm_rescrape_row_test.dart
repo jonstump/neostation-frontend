@@ -321,10 +321,11 @@ void main() {
 
   testWidgets('with a row, the editor shows its values, not the game as it '
       'was when the dialog opened', (tester) async {
-    await ScraperRepository.saveGameMetadata({
-      'filename': 'Game (USA).sfc',
-      'real_name': 'From the row',
-    }, 'snes');
+    await ScraperRepository.saveGameMetadata(
+      {'filename': 'Game (USA).sfc', 'real_name': 'From the row'},
+      'snes',
+      source: MetadataSource.manual,
+    );
     await mount(tester);
 
     expect(find.text('Publisher when the dialog opened'), findsNothing);
@@ -348,11 +349,15 @@ void main() {
   testWidgets('saving edits takes the row out of ES-DE\'s hands', (
     tester,
   ) async {
-    await ScraperRepository.saveGameMetadata({
-      'filename': 'Game (USA).sfc',
-      'real_name': 'Imported',
-      'esde_imported': 1,
-    }, 'snes');
+    await ScraperRepository.saveGameMetadata(
+      {
+        'filename': 'Game (USA).sfc',
+        'real_name': 'Imported',
+        'esde_imported': 1,
+      },
+      'snes',
+      source: MetadataSource.esde,
+    );
     await mount(tester);
 
     // Save is the host dialog's footer action, which calls the tab's save.

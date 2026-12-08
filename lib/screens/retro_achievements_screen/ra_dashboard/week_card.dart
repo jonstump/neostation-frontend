@@ -114,7 +114,9 @@ extension _WeekCard on RADashboardHubState {
             : NotificationType.info,
       );
       if (linked == RommMappingWriteResult.written) {
-        await rommProvider.importMetadataIfMissing(rom, copy, fileProvider);
+        // Fill gaps only, as the browse screen's link confirm does: a link
+        // never replaces what the game already has.
+        await rommProvider.fillMetadataGaps(rom, copy, fileProvider);
       }
       return;
     }
