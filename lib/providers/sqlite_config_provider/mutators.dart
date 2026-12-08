@@ -156,8 +156,9 @@ extension SqliteConfigMutators on SqliteConfigProvider {
   Future<void> updateGamepadGlyphStyle(String value) async {
     final style = glyphStyleFromConfig(value);
     final stored = glyphStyleToConfig(style);
+    final previous = _config;
     _config = _config.copyWith(gamepadGlyphStyle: stored);
-    await SqliteConfigService.saveConfig(_config);
+    await _saveOrRevert(previous);
     _syncGlyphStyle();
     _notify();
   }
