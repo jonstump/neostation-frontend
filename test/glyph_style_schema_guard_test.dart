@@ -15,12 +15,10 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// Governing: ADR-0023 (controller glyphs), SPEC-0022 REQ "Database Operation Standards"
 void main() {
-  final service = File(
-    'lib/data/datasources/sqlite_service.dart',
-  ).readAsStringSync();
-  final migrations = File(
-    'lib/data/datasources/sqlite_migrations.dart',
-  ).readAsStringSync();
+  final service = File('lib/data/datasources/sqlite_service.dart')
+      .readAsStringSync();
+  final migrations = File('lib/data/datasources/sqlite_migrations.dart')
+      .readAsStringSync();
 
   /// The `CREATE TABLE ... user_config` block, extracted between the
   /// `CREATE TABLE` opening and its closing `)`, so a match of the column
@@ -39,13 +37,13 @@ void main() {
   }
 
   /// The `ALTER TABLE user_config ADD COLUMN gamepad_glyph_style ...`
-  /// statement from `_migrateToVersion173`, extracted so a match elsewhere
+  /// statement from `_migrateToVersion206`, extracted so a match elsewhere
   /// in the migration file cannot satisfy the consistency check.
   String migrationAlterStatement() {
     // Find the migration function's body.
-    final fnMarker = '_migrateToVersion173(Database db)';
+    final fnMarker = '_migrateToVersion206(Database db)';
     final fnStart = migrations.indexOf(fnMarker);
-    expect(fnStart, greaterThan(-1), reason: '_migrateToVersion173 not found');
+    expect(fnStart, greaterThan(-1), reason: '_migrateToVersion206 not found');
     final bodyStart = migrations.indexOf('{', fnStart);
     final bodyEnd = migrations.indexOf('\n  }', bodyStart);
     expect(bodyEnd, greaterThan(bodyStart), reason: 'function end not found');

@@ -342,17 +342,15 @@ void main() {
   group('source guards', () {
     test('no asset path literal in the widget files', () {
       final widget = File('lib/widgets/gamepad_glyph.dart').readAsStringSync();
-      final painter = File(
-        'lib/widgets/positional_diamond_painter.dart',
-      ).readAsStringSync();
+      final painter = File('lib/widgets/positional_diamond_painter.dart')
+          .readAsStringSync();
       expect(widget, isNot(contains('assets/images/gamepad/')));
       expect(painter, isNot(contains('assets/images/gamepad/')));
     });
 
     test('the painter draws no text of any kind', () {
-      final painter = File(
-        'lib/widgets/positional_diamond_painter.dart',
-      ).readAsStringSync();
+      final painter = File('lib/widgets/positional_diamond_painter.dart')
+          .readAsStringSync();
       expect(painter, isNot(contains('TextPainter')));
       expect(painter, isNot(contains('Paragraph')));
       expect(painter, isNot(contains('drawParagraph')));

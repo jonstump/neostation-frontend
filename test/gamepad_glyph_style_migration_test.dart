@@ -29,7 +29,7 @@ void main() {
     db.close();
   });
 
-  Future<void> runV173() => SqliteMigrations.migrateToVersion(db, 206);
+  Future<void> runV206() => SqliteMigrations.migrateToVersion(db, 206);
 
   List<String> configColumns() => db
       .select('PRAGMA table_info(user_config)')
@@ -40,7 +40,7 @@ void main() {
     test('adds gamepad_glyph_style when it is missing', () async {
       expect(configColumns(), isNot(contains('gamepad_glyph_style')));
 
-      await runV173();
+      await runV206();
 
       expect(configColumns(), contains('gamepad_glyph_style'));
     });
@@ -48,7 +48,7 @@ void main() {
     test("an existing row reads 'auto' after the migration", () async {
       db.execute('INSERT INTO user_config (id) VALUES (1)');
 
-      await runV173();
+      await runV206();
 
       final rows = db.select(
         'SELECT gamepad_glyph_style FROM user_config WHERE id = 1',
@@ -57,7 +57,7 @@ void main() {
     });
 
     test('a row inserted afterwards with an explicit value keeps it', () async {
-      await runV173();
+      await runV206();
 
       db.execute(
         "INSERT INTO user_config (id, gamepad_glyph_style) VALUES (1, 'nintendo')",
@@ -69,26 +69,23 @@ void main() {
       expect(rows.first['gamepad_glyph_style'], 'nintendo');
     });
 
-    test(
-      're-running the migration is a no-op and keeps a stored value',
-      () async {
-        await runV173();
-        db.execute(
-          "INSERT INTO user_config (id, gamepad_glyph_style) VALUES (1, 'xbox')",
-        );
-        await runV173();
+    test('re-running the migration is a no-op and keeps a stored value', () async {
+      await runV206();
+      db.execute(
+        "INSERT INTO user_config (id, gamepad_glyph_style) VALUES (1, 'xbox')",
+      );
+      await runV206();
 
-        final rows = db.select(
-          'SELECT gamepad_glyph_style FROM user_config WHERE id = 1',
-        );
-        expect(rows.first['gamepad_glyph_style'], 'xbox');
-        expect(
-          configColumns().where((c) => c == 'gamepad_glyph_style').length,
-          1,
-          reason: 'the column must not be added twice',
-        );
-      },
-    );
+      final rows = db.select(
+        'SELECT gamepad_glyph_style FROM user_config WHERE id = 1',
+      );
+      expect(rows.first['gamepad_glyph_style'], 'xbox');
+      expect(
+        configColumns().where((c) => c == 'gamepad_glyph_style').length,
+        1,
+        reason: 'the column must not be added twice',
+      );
+    });
 
     test('running when the column already exists is a no-op', () async {
       db.execute(
@@ -99,7 +96,7 @@ void main() {
         "INSERT INTO user_config (id, gamepad_glyph_style) VALUES (1, 'positional')",
       );
 
-      await runV173();
+      await runV206();
 
       // The user's choice survives.
       final rows = db.select(

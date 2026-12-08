@@ -73,12 +73,10 @@ class GlyphResolution {
 class GlyphService extends ChangeNotifier {
   GlyphService({
     this.binding = GamepadBinding.defaults,
-    GlyphStyle detected = GlyphStyle.xbox,
-    GlyphStyle? pinned,
+    this._detected = GlyphStyle.xbox,
+    this._pinned,
     void Function(String message)? onWarning,
-  }) : _detected = detected,
-       _pinned = pinned,
-       _onWarning =
+  }) : _onWarning =
            onWarning ?? ((message) => LoggerService.instance.w(message));
 
   /// The app-wide instance.
