@@ -368,6 +368,8 @@ class SqliteConfigService {
                 ) ??
                 0) ==
             1,
+        gamepadGlyphStyle:
+            userConfig?['gamepad_glyph_style']?.toString() ?? 'auto',
         activeSyncProvider:
             userConfig?['active_sync_provider']?.toString() ?? 'neosync',
         autoUpdateApp:
@@ -561,6 +563,7 @@ class SqliteConfigService {
           hideTabRomm: config.hideTabRomm ? 1 : 0,
           hideSearchCard: config.hideSearchCard ? 1 : 0,
           hideTabDiscovery: config.hideTabDiscovery ? 1 : 0,
+          gamepadGlyphStyle: config.gamepadGlyphStyle,
           activeSyncProvider: config.activeSyncProvider,
           autoUpdateApp: config.autoUpdateApp ? 1 : 0,
           autoUpdateSystems: config.autoUpdateSystems ? 1 : 0,

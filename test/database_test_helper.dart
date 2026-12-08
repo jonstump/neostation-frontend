@@ -65,6 +65,15 @@ class DatabaseTestHelper {
       )
     ''');
 
+    // Tables clearUserData() deletes from; created here so a test that
+    // calls clearConfig() does not fail on a missing table.
+    await db.execute(
+      'CREATE TABLE IF NOT EXISTS user_retroarch_cores (id INTEGER PRIMARY KEY)',
+    );
+    await db.execute(
+      'CREATE TABLE IF NOT EXISTS user_retroarch_paths (id INTEGER PRIMARY KEY)',
+    );
+
     await db.execute('''
       CREATE TABLE user_roms (
         filename TEXT,
@@ -162,6 +171,7 @@ class DatabaseTestHelper {
         hide_search_card INTEGER DEFAULT 1,
         android_apps_as_tab INTEGER DEFAULT 0,
         hide_tab_discovery INTEGER DEFAULT 0,
+        gamepad_glyph_style TEXT DEFAULT 'auto',
         game_grid_columns TEXT DEFAULT 'M',
         game_list_size TEXT DEFAULT 'S',
         game_carousel_card_style TEXT DEFAULT 'fanart',

@@ -799,6 +799,9 @@ class SqliteMigrations {
       case 205:
         await _migrateToVersion205(db);
         break;
+      case 206:
+        await _migrateToVersion206(db);
+        break;
       default:
         _log.w('No migration defined for version $version');
     }
@@ -8121,6 +8124,45 @@ class SqliteMigrations {
       _log.i('Migration v205 completed');
     } catch (e, stackTrace) {
       _log.e('Error in migration v205: $e');
+      _log.e('   StackTrace: $stackTrace');
+      rethrow;
+    }
+  }
+
+  /// Migration v206: adds `user_config.gamepad_glyph_style`, defaulting to
+  /// 'auto'.
+  ///
+  /// The controller-glyph style setting (ADR-0023, SPEC-0022). 'auto' means
+  /// "not pinned": the hint style follows the connected pad via the style
+  /// detector. Any other value pins a `GlyphStyle` ('xbox', 'nintendo',
+  /// 'playstation', 'positional'); an unknown stored value degrades to auto
+  /// at read time (`glyphStyleFromConfig`) rather than throwing.
+  static Future<void> _migrateToVersion206(Database db) async {
+    _log.i('Migration v206: Adding gamepad_glyph_style to user_config');
+    try {
+      if (db
+          .select(
+            "SELECT name FROM sqlite_master WHERE type='table' "
+            "AND name='user_config'",
+          )
+          .isEmpty) {
+        _log.i('Table user_config does not exist; skipping v206');
+        return;
+      }
+      final tableInfo = db.select('PRAGMA table_info(user_config)');
+      final columns = tableInfo.map((c) => c['name'].toString()).toList();
+      if (!columns.contains('gamepad_glyph_style')) {
+        db.execute(
+          "ALTER TABLE user_config ADD COLUMN gamepad_glyph_style "
+          "TEXT DEFAULT 'auto'",
+        );
+        _log.i('Column gamepad_glyph_style added via v206');
+      } else {
+        _log.i('Column gamepad_glyph_style already exists');
+      }
+      _log.i('Migration v206 completed');
+    } catch (e, stackTrace) {
+      _log.e('Error in migration v206: $e');
       _log.e('   StackTrace: $stackTrace');
       rethrow;
     }

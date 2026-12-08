@@ -471,7 +471,7 @@ class SqliteService {
   SqliteService._internal();
 
   // Database configuration
-  static const int _databaseVersion = 205;
+  static const int _databaseVersion = 206;
 
   /// SQL predicate (over `user_roms` aliased `ur`) for an installed app the
   /// user marked as a game. See migration v191.
@@ -2010,6 +2010,7 @@ class SqliteService {
         hide_search_card INTEGER DEFAULT 1,
         android_apps_as_tab INTEGER DEFAULT 0,
         hide_tab_discovery INTEGER DEFAULT 0,
+        gamepad_glyph_style TEXT DEFAULT 'auto',
         active_sync_provider TEXT DEFAULT 'neosync',
         systems_version TEXT DEFAULT '',
         -- Generation stamp of the bundled RA seed asset that is currently
@@ -3026,6 +3027,7 @@ class SqliteService {
     int? hideTabRomm,
     int? hideSearchCard,
     int? hideTabDiscovery,
+    String? gamepadGlyphStyle,
     String? activeSyncProvider,
     String? systemsVersion,
     String? raSeedStamp,
@@ -3159,6 +3161,9 @@ class SqliteService {
     }
     if (hideTabDiscovery != null) {
       updates['hide_tab_discovery'] = hideTabDiscovery;
+    }
+    if (gamepadGlyphStyle != null) {
+      updates['gamepad_glyph_style'] = gamepadGlyphStyle;
     }
     if (activeSyncProvider != null) {
       updates['active_sync_provider'] = activeSyncProvider;

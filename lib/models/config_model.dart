@@ -190,6 +190,15 @@ class ConfigModel {
   /// Whether the Discovery navigation tab is hidden. See [hideTabSync].
   final bool hideTabDiscovery;
 
+  /// The controller-glyph style setting (`user_config.gamepad_glyph_style`,
+  /// migration v206). `'auto'` means "not pinned": the hint style follows the
+  /// connected pad via the style detector. Any other value pins a `GlyphStyle`
+  /// ('xbox', 'nintendo', 'playstation', 'positional'); an unknown stored
+  /// value degrades to auto at read time (`glyphStyleFromConfig`) rather than
+  /// throwing.
+  // Governing: ADR-0023 (controller glyphs), SPEC-0022 REQ "Database Operation Standards"
+  final String gamepadGlyphStyle;
+
   /// Seconds of inactivity before the secondary "Now Playing" panel dims, or `0`
   /// to never dim. Only meaningful when a secondary display is active.
   final int nowPlayingDimDelay;
@@ -359,6 +368,7 @@ class ConfigModel {
     this.hideTabRomm = false,
     this.hideSearchCard = true,
     this.hideTabDiscovery = false,
+    this.gamepadGlyphStyle = 'auto',
     this.activeSyncProvider = 'neosync',
     this.autoUpdateApp = true,
     this.autoUpdateSystems = true,
@@ -509,6 +519,10 @@ class ConfigModel {
               .toString(),
       // Absent key => false => tab visible. Keeps a config written by an older
       // build (or restored from cloud sync) from hiding tabs it never knew about.
+      gamepadGlyphStyle:
+          json['gamepadGlyphStyle']?.toString() ??
+          json['gamepad_glyph_style']?.toString() ??
+          'auto',
       hideTabSync:
           (json['hideTabSync'] ?? json['hide_tab_sync'] ?? 0).toString() ==
               '1' ||
@@ -759,6 +773,7 @@ class ConfigModel {
       'hideTabRomm': hideTabRomm,
       'hideSearchCard': hideSearchCard,
       'hideTabDiscovery': hideTabDiscovery,
+      'gamepadGlyphStyle': gamepadGlyphStyle,
       'activeSyncProvider': activeSyncProvider,
       'autoUpdateApp': autoUpdateApp,
       'autoUpdateSystems': autoUpdateSystems,
@@ -827,6 +842,7 @@ class ConfigModel {
     bool? hideTabRomm,
     bool? hideSearchCard,
     bool? hideTabDiscovery,
+    String? gamepadGlyphStyle,
     String? activeSyncProvider,
     bool? autoUpdateApp,
     bool? autoUpdateSystems,
@@ -893,6 +909,7 @@ class ConfigModel {
       hideTabRomm: hideTabRomm ?? this.hideTabRomm,
       hideSearchCard: hideSearchCard ?? this.hideSearchCard,
       hideTabDiscovery: hideTabDiscovery ?? this.hideTabDiscovery,
+      gamepadGlyphStyle: gamepadGlyphStyle ?? this.gamepadGlyphStyle,
       activeSyncProvider: activeSyncProvider ?? this.activeSyncProvider,
       autoUpdateApp: autoUpdateApp ?? this.autoUpdateApp,
       autoUpdateSystems: autoUpdateSystems ?? this.autoUpdateSystems,
