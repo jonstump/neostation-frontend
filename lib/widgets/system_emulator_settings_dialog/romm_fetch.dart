@@ -251,6 +251,10 @@ class _RommFetchStrings {
   final String busyTemplate;
   final String failedToStartTemplate;
 
+  /// The server-protection stop reason, shown instead of the counts when the
+  /// pass stopped because the server stopped answering.
+  final String serverStop;
+
   const _RommFetchStrings({
     required this.started,
     required this.preparing,
@@ -259,6 +263,7 @@ class _RommFetchStrings {
     required this.cancelledTemplate,
     required this.busyTemplate,
     required this.failedToStartTemplate,
+    required this.serverStop,
   });
 
   factory _RommFetchStrings.of(BuildContext context, SystemModel system) {
@@ -281,6 +286,7 @@ class _RommFetchStrings {
       failedToStartTemplate: AppLocale.rommSystemFetchFailedToStart
           .getString(context)
           .replaceFirst('{system}', name),
+      serverStop: AppLocale.rommSystemFetchServerStop.getString(context),
     );
   }
 
@@ -293,6 +299,9 @@ class _RommFetchStrings {
       .replaceFirst('{total}', '$total');
 
   String summary(RommMetadataFetchSummary s) {
+    // Why the pass stopped, without the counts: "these games are not on RomM"
+    // would be the wrong reading. Per-game failures are already in the log.
+    if (s.serverProtectionStop) return serverStop;
     final text = summaryTemplate
         .replaceFirst('{linked}', '${s.linked}')
         .replaceFirst('{filled}', '${s.filled}')
