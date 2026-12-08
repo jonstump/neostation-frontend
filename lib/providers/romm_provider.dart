@@ -3358,12 +3358,8 @@ class RommProvider extends ChangeNotifier {
 
   /// Totals one game's media writes for [_saveRommMediaSet].
   static _RommMediaSetResult _mediaSetResult(List<_RommMediaWrite> results) => (
-    written: results
-        .where((r) => r.kind == _RommMediaWriteKind.written)
-        .length,
-    skipped: results
-        .where((r) => r.kind == _RommMediaWriteKind.skipped)
-        .length,
+    written: results.where((r) => r.kind == _RommMediaWriteKind.written).length,
+    skipped: results.where((r) => r.kind == _RommMediaWriteKind.skipped).length,
     failed: results.where((r) => r.kind == _RommMediaWriteKind.failed).length,
     firstError: results
         .where((r) => r.kind == _RommMediaWriteKind.failed)
