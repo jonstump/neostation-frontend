@@ -184,6 +184,7 @@ void main() {
       ScraperRepository.saveGameMetadata(
         {'filename': 'Game.nes', 'real_name': 'Game'},
         'nes',
+        source: MetadataSource.screenscraper,
         isFullyScraped: isFullyScraped,
       );
 
@@ -215,6 +216,7 @@ void main() {
       await ScraperRepository.saveGameMetadata(
         {'filename': 'Game.nes', 'real_name': 'Game'},
         'nes',
+        source: MetadataSource.screenscraper,
         isFullyScraped: true,
       );
       expect(await newContentOnly(), isEmpty);
@@ -328,9 +330,14 @@ void main() {
     await ScraperRepository.saveGameMetadata(
       {'filename': 'Game.nes'},
       'nes',
+      source: MetadataSource.screenscraper,
       isFullyScraped: true,
     );
-    await ScraperRepository.saveGameMetadata({'filename': 'Other.nes'}, 'nes');
+    await ScraperRepository.saveGameMetadata(
+      {'filename': 'Other.nes'},
+      'nes',
+      source: MetadataSource.screenscraper,
+    );
     await ScraperRepository.markGameFullyScraped(
       'nes',
       'Other.nes',
