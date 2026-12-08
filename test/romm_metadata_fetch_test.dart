@@ -57,7 +57,8 @@ DatabaseGameModel _game(int i, {String folder = 'snes'}) => DatabaseGameModel(
 }) {
   final games = [for (var i = 0; i < count; i++) _game(i, folder: folder)];
   final rows = <String, int>{
-    for (var i = 0; i < linked; i++) '$folder\t${games[i].filename}': i,
+    for (var i = 0; i < linked; i++)
+      RommRomIdIndex.keyFor(folder, games[i].filename): i,
   };
   return (games: games, index: RommRomIdIndex(rows));
 }
@@ -261,7 +262,9 @@ void main() {
       'a game linked under the extension-stripped spelling is linked',
       () async {
         final games = [_game(0), _game(1)];
-        final index = RommRomIdIndex({'snes\tGame 0': 7});
+        final index = RommRomIdIndex({
+          RommRomIdIndex.keyFor('snes', 'Game 0'): 7,
+        });
         final writer = _FakeWriter();
         final pass = _pass(games: games, index: index, fetchOne: writer.call);
 
