@@ -195,18 +195,14 @@ class RommMetadataFetch extends ChangeNotifier {
   RommMetadataMode? _mode;
 
   RommMetadataFetch({
-    required RommSystemGameLister listGames,
-    required RommLinkIndexLoader linkIndex,
-    required RommMetadataFetchOne fetchOne,
+    required this._listGames,
+    required this._linkIndex,
+    required this._fetchOne,
     RommMetadataStopCheck? shouldStop,
-    RommMetadataProgress? onProgress,
+    this._onProgress,
     DateTime Function()? clock,
     LoggerService? logger,
-  }) : _listGames = listGames,
-       _linkIndex = linkIndex,
-       _fetchOne = fetchOne,
-       _shouldStop = shouldStop ?? _neverStop,
-       _onProgress = onProgress,
+  }) : _shouldStop = shouldStop ?? _neverStop,
        _clock = clock ?? DateTime.now,
        _log = logger ?? _defaultLog;
 
