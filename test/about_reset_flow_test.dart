@@ -159,9 +159,9 @@ void main() {
   testWidgets('the last navigable index opens the reset confirmation', (
     tester,
   ) async {
-    await pumpAbout(tester, focused: true, index: 6);
+    await pumpAbout(tester, focused: true, index: 5);
     final last = key.currentState!.getItemCount() - 1;
-    expect(last, 6);
+    expect(last, 5);
 
     key.currentState!.selectItem(last);
     await settle(tester);
@@ -173,14 +173,14 @@ void main() {
     tester,
   ) async {
     await pumpAbout(tester);
-    key.currentState!.selectItem(6);
+    key.currentState!.selectItem(5);
     await settle(tester);
 
     await confirmReset(tester);
     // Reset is running: busy overlay up, a second trigger is ignored.
     expect(calls, ['reset']);
     expect(find.byKey(const ValueKey('reset_in_progress')), findsOneWidget);
-    key.currentState!.selectItem(6);
+    key.currentState!.selectItem(5);
     await settle(tester);
     expect(find.byType(ResetConfirmDialog), findsNothing);
     expect(calls, ['reset']);
@@ -200,7 +200,7 @@ void main() {
     tester,
   ) async {
     await pumpAbout(tester);
-    key.currentState!.selectItem(6);
+    key.currentState!.selectItem(5);
     await settle(tester);
     await confirmReset(tester);
 
@@ -230,7 +230,7 @@ void main() {
       return false;
     };
     await pumpAbout(tester);
-    key.currentState!.selectItem(6);
+    key.currentState!.selectItem(5);
     await settle(tester);
     await confirmReset(tester);
 
@@ -253,7 +253,7 @@ void main() {
       tester,
     ) async {
       await pumpAbout(tester);
-      key.currentState!.selectItem(6);
+      key.currentState!.selectItem(5);
       await settle(tester);
       await confirmReset(tester);
       expect(calls, ['reset']);
@@ -264,7 +264,7 @@ void main() {
       // is exactly the path the _isResetting guard exists for.
       final rowTitle = AppLocale.resetNeoStation.getString(key.currentContext!);
       await tester.tap(find.text(rowTitle), warnIfMissed: false);
-      key.currentState!.selectItem(6);
+      key.currentState!.selectItem(5);
       await settle(tester);
 
       // With the guard broken, a second confirm dialog opens on top; confirm
@@ -292,7 +292,7 @@ void main() {
           return false;
         };
         await pumpAbout(tester);
-        key.currentState!.selectItem(6);
+        key.currentState!.selectItem(5);
         await settle(tester);
         await confirmReset(tester);
         final popsAfterConfirm = observer.pops;
@@ -316,7 +316,7 @@ void main() {
           reason: 'back on the busy layer is a no-op',
         );
         expect(find.byType(AboutSettingsContent), findsOneWidget);
-        key.currentState!.selectItem(6);
+        key.currentState!.selectItem(5);
         await settle(tester);
         expect(calls, ['reset']);
         expect(find.byType(ResetRestartNoticeDialog), findsNothing);
@@ -339,7 +339,7 @@ void main() {
     testWidgets('re-triggering the row while the reset runs opens no second '
         'dialog', (tester) async {
       await pumpAbout(tester);
-      key.currentState!.selectItem(6);
+      key.currentState!.selectItem(5);
       await settle(tester);
       await confirmReset(tester);
       expect(calls, ['reset']);
@@ -351,7 +351,7 @@ void main() {
       // the line after a second dialog is confirmed.
       final rowTitle = AppLocale.resetNeoStation.getString(key.currentContext!);
       await tester.tap(find.text(rowTitle), warnIfMissed: false);
-      key.currentState!.selectItem(6);
+      key.currentState!.selectItem(5);
       await settle(tester);
 
       expect(find.byType(ResetConfirmDialog), findsNothing);
@@ -369,9 +369,9 @@ void main() {
 
       // Open the first dialog; while it is open the flag is still false, so
       // the entry checks let a second dialog stack on top.
-      key.currentState!.selectItem(6);
+      key.currentState!.selectItem(5);
       await settle(tester);
-      key.currentState!.selectItem(6);
+      key.currentState!.selectItem(5);
       await settle(tester);
       expect(find.byType(ResetConfirmDialog), findsNWidgets(2));
 
@@ -404,7 +404,7 @@ void main() {
         tester,
       ) async {
         await pumpAbout(tester);
-        key.currentState!.selectItem(6);
+        key.currentState!.selectItem(5);
         await settle(tester);
         await confirmReset(tester);
 
@@ -436,7 +436,7 @@ void main() {
         'exits (today\'s behavior)',
         (tester) async {
           await pumpAbout(tester);
-          key.currentState!.selectItem(6);
+          key.currentState!.selectItem(5);
           await settle(tester);
           await confirmReset(tester);
 
@@ -470,7 +470,7 @@ void main() {
             return false;
           };
           await pumpAbout(tester);
-          key.currentState!.selectItem(6);
+          key.currentState!.selectItem(5);
           await settle(tester);
           await confirmReset(tester);
 
@@ -496,11 +496,11 @@ void main() {
         'invocation',
         (tester) async {
           await pumpAbout(tester);
-          key.currentState!.selectItem(6);
+          key.currentState!.selectItem(5);
           await settle(tester);
           // A second trigger stacks a second dialog on top; its show future is
           // the one the first completion resumes.
-          key.currentState!.selectItem(6);
+          key.currentState!.selectItem(5);
           await settle(tester);
           expect(find.byType(ResetConfirmDialog), findsNWidgets(2));
 
@@ -527,7 +527,7 @@ void main() {
         tester,
       ) async {
         await pumpAbout(tester);
-        key.currentState!.selectItem(6);
+        key.currentState!.selectItem(5);
         await settle(tester);
 
         // The screen goes away while its confirm dialog is still open (the

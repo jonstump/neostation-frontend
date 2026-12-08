@@ -80,7 +80,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // The navigation count covers every drawn row, including the reset row.
-    expect(key.currentState?.getItemCount(), 7);
+    expect(key.currentState?.getItemCount(), 6);
 
     final resetTitle = AppLocale.resetNeoStation.getString(
       tester.element(find.byType(AboutSettingsContent)),
