@@ -1822,22 +1822,20 @@ const Map<String, dynamic> appLocaleRu = {
   AppLocale.metadataRommOnly: 'Скрапинг только из RomM',
   AppLocale.metadataRommOnlyDesc: 'RomM подключён, поэтому можно выполнять скрапинг только из него. Позже подключите провайдера, чтобы дополнить то, чего нет в RomM.',
   AppLocale.scrapeCompletedFromNeoAssets: 'Скрапинг выполнен из NeoAssets',
-  AppLocale.scrapeCompletedFallbackNeoAssets: 'В RomM ничего нет для этой игры; скрапинг выполнен из NeoAssets',
+  AppLocale.scrapeCompletedFallbackNeoAssets:
+      'В RomM ничего нет для этой игры; скрапинг выполнен из NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Ошибка скрапинга: {reason}',
-  AppLocale.scrapeNoSourceForGame:
-      "В RomM нет данных об этой игре, а вход в ScreenScraper не выполнен. Свяжите игру с RomM или войдите в ScreenScraper.",
-  AppLocale.scrapeRommUnreachable:
-      "Не удалось связаться с RomM, а вход в ScreenScraper не выполнен. Проверьте подключение к RomM или войдите в ScreenScraper.",
+  AppLocale.scrapeNoSourceForGame: "В RomM нет данных об этой игре, а вход в ScreenScraper не выполнен. Свяжите игру с RomM или войдите в ScreenScraper.",
+  AppLocale.scrapeRommUnreachable: "Не удалось связаться с RomM, а вход в ScreenScraper не выполнен. Проверьте подключение к RomM или войдите в ScreenScraper.",
   AppLocale.scrapeCompletedRommUnreachable:
       "RomM недоступен; получено из ScreenScraper",
-  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM недоступен; получено из NeoAssets",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets:
+      "RomM недоступен; получено из NeoAssets",
   AppLocale.scrapeSummaryRommUnavailable: "RomM недоступен для: {count}",
-  AppLocale.scrapeStoppedRommUnreachable:
-      "Скрейпинг остановлен: сервер RomM недоступен. Уже обработанные игры сохранены.",
+  AppLocale.scrapeStoppedRommUnreachable: "Скрейпинг остановлен: сервер RomM недоступен. Уже обработанные игры сохранены.",
   AppLocale.scrapingProgressSources:
       "RomM {romm} · ScreenScraper {screenscraper}",
-  AppLocale.scrapeBulkRommFirstStarted:
-      "Скрейпинг: сначала RomM, затем ScreenScraper для игр, которых нет в RomM",
+  AppLocale.scrapeBulkRommFirstStarted: "Скрейпинг: сначала RomM, затем ScreenScraper для игр, которых нет в RomM",
   AppLocale.metadataSourceLabel: "Источник метаданных: {source}",
   AppLocale.metadataSourceRomm: "RomM",
   AppLocale.metadataSourceScreenscraper: "ScreenScraper",
@@ -1850,8 +1848,7 @@ const Map<String, dynamic> appLocaleRu = {
       'Скрапинг только из RomM; ScreenScraper не настроен',
   AppLocale.scrapeBulkNoSourceAvailable:
       'Войдите в ScreenScraper или подключите RomM перед запуском скрапинга',
-  AppLocale.scraperScreenscraperOptional:
-      'RomM подключён и используется для скрапинга в первую очередь. Войдите в ScreenScraper, чтобы добавить его как резервный источник.',
+  AppLocale.scraperScreenscraperOptional: 'RomM подключён и используется для скрапинга в первую очередь. Войдите в ScreenScraper, чтобы добавить его как резервный источник.',
   AppLocale.scraperLoginToScreenscraper: 'Войти в ScreenScraper',
   AppLocale.scraperSubtitleBoth:
       'Загрузить метаданные игр из RomM, а недостающее — из ScreenScraper',

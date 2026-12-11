@@ -12,8 +12,10 @@ import '../romm_service.dart';
 typedef RommCatalogLoader = Future<List<RommRom>> Function(SystemModel system);
 
 /// RomM's own search of [system]'s platforms for [term] (one request).
-typedef RommCandidateSearch =
-    Future<List<RommRom>> Function(SystemModel system, String term);
+typedef RommCandidateSearch = Future<List<RommRom>> Function(
+  SystemModel system,
+  String term,
+);
 
 /// Whether [error] says something about the RomM *server* (it did not answer,
 /// or answered with a server-side failure or a rate limit) rather than about

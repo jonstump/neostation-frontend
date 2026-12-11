@@ -1663,7 +1663,8 @@ const Map<String, dynamic> appLocaleZhHant = {
   AppLocale.scrapeCompletedFromScreenscraper: '已從 ScreenScraper 抓取',
   AppLocale.scrapeCompletedFallback: 'RomM 中沒有此遊戲的資料；已從 ScreenScraper 抓取',
   AppLocale.metadataRommOnly: '僅從 RomM 抓取',
-  AppLocale.metadataRommOnlyDesc: '已連線 RomM，可以僅從 RomM 抓取。之後可連線一個提供者來補齊 RomM 中沒有的資料。',
+  AppLocale.metadataRommOnlyDesc:
+      '已連線 RomM，可以僅從 RomM 抓取。之後可連線一個提供者來補齊 RomM 中沒有的資料。',
   AppLocale.scrapeCompletedFromNeoAssets: '已從 NeoAssets 抓取',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM 中沒有此遊戲的資料；已從 NeoAssets 抓取',
   AppLocale.scrapeFailedWithReason: '抓取失敗：{reason}',
@@ -1672,7 +1673,8 @@ const Map<String, dynamic> appLocaleZhHant = {
   AppLocale.scrapeRommUnreachable:
       "無法連線至 RomM，且尚未登入 ScreenScraper。請檢查 RomM 連線，或登入 ScreenScraper。",
   AppLocale.scrapeCompletedRommUnreachable: "無法連線至 RomM；已從 ScreenScraper 取得",
-  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "無法連線至 RomM；已從 NeoAssets 取得",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets:
+      "無法連線至 RomM；已從 NeoAssets 取得",
   AppLocale.scrapeSummaryRommUnavailable: "無法連線至 RomM 的遊戲：{count}",
   AppLocale.scrapeStoppedRommUnreachable: "已停止擷取：無法連線至 RomM 伺服器。已擷取的遊戲已保留。",
   AppLocale.scrapingProgressSources:

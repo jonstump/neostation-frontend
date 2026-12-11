@@ -304,9 +304,8 @@ void main() {
         );
 
     Future<int> mappingRows() async =>
-        (await db.rawQuery(
-              'SELECT COUNT(*) AS n FROM app_romm_rom_map',
-            )).first['n']
+        (await db.rawQuery('SELECT COUNT(*) AS n FROM app_romm_rom_map'))
+                .first['n']
             as int;
 
     Future<Map<String, dynamic>?> row(String filename) =>

@@ -67,10 +67,7 @@ void main() {
                 ),
               ],
               child: Scaffold(
-                body: MetadataSettingsContent(
-                  key: key,
-                  isContentFocused: true,
-                ),
+                body: MetadataSettingsContent(key: key, isContentFocused: true),
               ),
             ),
           ),
@@ -102,29 +99,30 @@ void main() {
     expect(key.currentState!.getItemCount(), 3);
   });
 
-  testWidgets('choosing RomM alone opens the scraping page without an account', (
-    tester,
-  ) async {
-    final key = await pumpPage(tester, rommConnected: true);
+  testWidgets(
+    'choosing RomM alone opens the scraping page without an account',
+    (tester) async {
+      final key = await pumpPage(tester, rommConnected: true);
 
-    key.currentState!.navigateDown();
-    expect(key.currentState!.navigateDown(), isTrue);
-    key.currentState!.selectItem();
-    for (var i = 0; i < 20; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      key.currentState!.navigateDown();
+      expect(key.currentState!.navigateDown(), isTrue);
+      key.currentState!.selectItem();
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+
+      // The scraping page, with the ScreenScraper sign-in offered as a
+      // fallback rather than required.
+      expect(find.text(en(AppLocale.metadataRommOnly)), findsNothing);
+      expect(
+        find.text(en(AppLocale.scraperLoginToScreenscraper)),
+        findsOneWidget,
       );
-      await tester.pump();
-    }
-
-    // The scraping page, with the ScreenScraper sign-in offered as a
-    // fallback rather than required.
-    expect(find.text(en(AppLocale.metadataRommOnly)), findsNothing);
-    expect(
-      find.text(en(AppLocale.scraperLoginToScreenscraper)),
-      findsOneWidget,
-    );
-  });
+    },
+  );
 }
 
 class _FakeRomm extends RommProvider {

@@ -170,5 +170,6 @@ class RommScrapeStepResult {
 /// connected; a null step means "RomM is not available, run ScreenScraper as
 /// before". A step never throws — every failure is a
 /// [RommScrapeStepStatus.failed] result.
-typedef RommScrapeStep =
-    Future<RommScrapeStepResult> Function(RommScrapeTarget target);
+typedef RommScrapeStep = Future<RommScrapeStepResult> Function(
+  RommScrapeTarget target,
+);

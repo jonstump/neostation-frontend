@@ -173,10 +173,8 @@ void main() {
 
     test('size counts the ROMs indexed', () {
       expect(
-        RommScrapeIndex.build([
-          rom(1, 'A', 'a.sfc'),
-          rom(2, 'B', 'b.sfc'),
-        ]).size,
+        RommScrapeIndex.build([rom(1, 'A', 'a.sfc'), rom(2, 'B', 'b.sfc')])
+            .size,
         2,
       );
     });

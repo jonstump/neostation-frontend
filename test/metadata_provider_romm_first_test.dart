@@ -70,29 +70,38 @@ void main() {
     expect(targets.single.forceOverwrite, isTrue);
   });
 
-  test('an already-complete RomM row still offers NeoAssets the rest', () async {
-    await scrape(
-      rommStep: stepAnswering(RommScrapeStepStatus.alreadyComplete),
-    );
+  test(
+    'an already-complete RomM row still offers NeoAssets the rest',
+    () async {
+      await scrape(
+        rommStep: stepAnswering(RommScrapeStepStatus.alreadyComplete),
+      );
 
-    expect(neoAssetsCalls, ['ct.sfc']);
-  });
+      expect(neoAssetsCalls, ['ct.sfc']);
+    },
+  );
 
-  test('a step that throws is a failed step, and NeoAssets still runs', () async {
-    final result = await scrape(rommStep: (_) async => throw StateError('x'));
+  test(
+    'a step that throws is a failed step, and NeoAssets still runs',
+    () async {
+      final result = await scrape(rommStep: (_) async => throw StateError('x'));
 
-    expect(neoAssetsCalls, ['ct.sfc']);
-    expect(result['source'], MetadataProviderService.scrapeSourceNeoAssets);
-  });
+      expect(neoAssetsCalls, ['ct.sfc']);
+      expect(result['source'], MetadataProviderService.scrapeSourceNeoAssets);
+    },
+  );
 
-  test('an unreachable RomM is reported as such, not as "had nothing"', () async {
-    final result = await scrape(
-      rommStep: stepAnswering(RommScrapeStepStatus.serverSkipped),
-    );
+  test(
+    'an unreachable RomM is reported as such, not as "had nothing"',
+    () async {
+      final result = await scrape(
+        rommStep: stepAnswering(RommScrapeStepStatus.serverSkipped),
+      );
 
-    expect(neoAssetsCalls, ['ct.sfc']);
-    expect(result['rommUnavailable'], isTrue);
-  });
+      expect(neoAssetsCalls, ['ct.sfc']);
+      expect(result['rommUnavailable'], isTrue);
+    },
+  );
 
   test('RomM with nothing is not reported as unreachable', () async {
     final result = await scrape(

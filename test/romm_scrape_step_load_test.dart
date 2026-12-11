@@ -60,7 +60,16 @@ final Uint8List _png = Uint8List.fromList([
   2,
   3,
 ]);
-final Uint8List _mp4 = Uint8List.fromList([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70]);
+final Uint8List _mp4 = Uint8List.fromList([
+  0,
+  0,
+  0,
+  0x18,
+  0x66,
+  0x74,
+  0x79,
+  0x70,
+]);
 
 /// The asset URL for a fresh detail's media, and the detail itself, keyed on
 /// the rom id so games never share asset keys and the counts stay per game.

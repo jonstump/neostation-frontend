@@ -1720,17 +1720,18 @@ const Map<String, dynamic> appLocaleJa = {
   AppLocale.scrapeCompletedFallback:
       'RomM にはこのゲームのデータがなかったため、ScreenScraper からスクレイピングしました',
   AppLocale.metadataRommOnly: 'RomM のみからスクレイピング',
-  AppLocale.metadataRommOnlyDesc: 'RomM に接続済みのため、RomM だけからスクレイピングできます。RomM にないデータは、後でプロバイダーに接続して補えます。',
+  AppLocale.metadataRommOnlyDesc:
+      'RomM に接続済みのため、RomM だけからスクレイピングできます。RomM にないデータは、後でプロバイダーに接続して補えます。',
   AppLocale.scrapeCompletedFromNeoAssets: 'NeoAssets からスクレイピングしました',
-  AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM にはこのゲームのデータがなかったため、NeoAssets からスクレイピングしました',
+  AppLocale.scrapeCompletedFallbackNeoAssets:
+      'RomM にはこのゲームのデータがなかったため、NeoAssets からスクレイピングしました',
   AppLocale.scrapeFailedWithReason: 'スクレイピングに失敗しました: {reason}',
-  AppLocale.scrapeNoSourceForGame:
-      "このゲームのデータはRomMになく、ScreenScraperにもログインしていません。ゲームをRomMにリンクするか、ScreenScraperにログインしてください。",
-  AppLocale.scrapeRommUnreachable:
-      "RomMに接続できず、ScreenScraperにもログインしていません。RomMの接続を確認するか、ScreenScraperにログインしてください。",
+  AppLocale.scrapeNoSourceForGame: "このゲームのデータはRomMになく、ScreenScraperにもログインしていません。ゲームをRomMにリンクするか、ScreenScraperにログインしてください。",
+  AppLocale.scrapeRommUnreachable: "RomMに接続できず、ScreenScraperにもログインしていません。RomMの接続を確認するか、ScreenScraperにログインしてください。",
   AppLocale.scrapeCompletedRommUnreachable:
       "RomMに接続できないため、ScreenScraperから取得しました",
-  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomMに接続できないため、NeoAssetsから取得しました",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets:
+      "RomMに接続できないため、NeoAssetsから取得しました",
   AppLocale.scrapeSummaryRommUnavailable: "RomMに接続できなかったゲーム: {count}",
   AppLocale.scrapeStoppedRommUnreachable:
       "スクレイピングを停止しました：RomMサーバーに接続できません。取得済みのゲームはそのまま保持されています。",

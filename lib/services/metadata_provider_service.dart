@@ -92,14 +92,14 @@ class MetadataProviderService {
       final result = neoAssetsScrape != null
           ? await neoAssetsScrape(romName)
           : await NeoAssetsScrapeService.scrapeSingleGame(
-            appSystemId: appSystemId,
-            romName: romName,
-            systemFolder: systemFolder,
-            romPath: romPath,
-            gameName: gameName,
-            onProgress: onProgress,
-            forceOverwrite: forceOverwrite,
-          );
+              appSystemId: appSystemId,
+              romName: romName,
+              systemFolder: systemFolder,
+              romPath: romPath,
+              gameName: gameName,
+              onProgress: onProgress,
+              forceOverwrite: forceOverwrite,
+            );
       return {
         ...result,
         'source': scrapeSourceNeoAssets,

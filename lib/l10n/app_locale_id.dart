@@ -1827,28 +1827,25 @@ const Map<String, dynamic> appLocaleId = {
   AppLocale.scrapeFetchingFromRomm: 'Mengambil metadata dari RomM…',
   AppLocale.scrapeCompletedFromRomm: 'Data diambil dari RomM',
   AppLocale.scrapeCompletedFromScreenscraper: 'Data diambil dari ScreenScraper',
-  AppLocale.scrapeCompletedFallback:
-      'RomM tidak memiliki data untuk game ini; data diambil dari ScreenScraper',
+  AppLocale.scrapeCompletedFallback: 'RomM tidak memiliki data untuk game ini; data diambil dari ScreenScraper',
   AppLocale.metadataRommOnly: 'Ambil data dari RomM saja',
   AppLocale.metadataRommOnlyDesc: 'RomM sudah terhubung, jadi kamu bisa mengambil data dari RomM saja. Hubungkan penyedia nanti untuk melengkapi yang tidak ada di RomM.',
   AppLocale.scrapeCompletedFromNeoAssets: 'Data diambil dari NeoAssets',
-  AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM tidak memiliki data untuk game ini; data diambil dari NeoAssets',
+  AppLocale.scrapeCompletedFallbackNeoAssets:
+      'RomM tidak memiliki data untuk game ini; data diambil dari NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Scraping gagal: {reason}',
-  AppLocale.scrapeNoSourceForGame:
-      "RomM tidak memiliki data untuk game ini dan ScreenScraper belum masuk. Tautkan game ke RomM, atau masuk ke ScreenScraper.",
-  AppLocale.scrapeRommUnreachable:
-      "Tidak dapat menjangkau RomM dan ScreenScraper belum masuk. Periksa koneksi RomM, atau masuk ke ScreenScraper.",
+  AppLocale.scrapeNoSourceForGame: "RomM tidak memiliki data untuk game ini dan ScreenScraper belum masuk. Tautkan game ke RomM, atau masuk ke ScreenScraper.",
+  AppLocale.scrapeRommUnreachable: "Tidak dapat menjangkau RomM dan ScreenScraper belum masuk. Periksa koneksi RomM, atau masuk ke ScreenScraper.",
   AppLocale.scrapeCompletedRommUnreachable:
       "RomM tidak dapat dijangkau; diambil dari ScreenScraper",
-  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM tidak dapat dijangkau; diambil dari NeoAssets",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets:
+      "RomM tidak dapat dijangkau; diambil dari NeoAssets",
   AppLocale.scrapeSummaryRommUnavailable:
       "RomM tidak dapat dijangkau untuk: {count}",
-  AppLocale.scrapeStoppedRommUnreachable:
-      "Scraping dihentikan: server RomM tidak dapat dijangkau. Game yang sudah di-scrape tetap tersimpan.",
+  AppLocale.scrapeStoppedRommUnreachable: "Scraping dihentikan: server RomM tidak dapat dijangkau. Game yang sudah di-scrape tetap tersimpan.",
   AppLocale.scrapingProgressSources:
       "RomM {romm} · ScreenScraper {screenscraper}",
-  AppLocale.scrapeBulkRommFirstStarted:
-      "Scraping: RomM dulu, lalu ScreenScraper untuk game yang tidak ada di RomM",
+  AppLocale.scrapeBulkRommFirstStarted: "Scraping: RomM dulu, lalu ScreenScraper untuk game yang tidak ada di RomM",
   AppLocale.metadataSourceLabel: "Sumber metadata: {source}",
   AppLocale.metadataSourceRomm: "RomM",
   AppLocale.metadataSourceScreenscraper: "ScreenScraper",
@@ -1861,10 +1858,8 @@ const Map<String, dynamic> appLocaleId = {
       'Scraping hanya dari RomM; ScreenScraper belum disiapkan',
   AppLocale.scrapeBulkNoSourceAvailable:
       'Masuk ke ScreenScraper atau hubungkan RomM sebelum memulai scraping',
-  AppLocale.scraperScreenscraperOptional:
-      'RomM terhubung dan digunakan lebih dulu untuk scraping. Masuk ke ScreenScraper untuk menambahkannya sebagai sumber cadangan.',
+  AppLocale.scraperScreenscraperOptional: 'RomM terhubung dan digunakan lebih dulu untuk scraping. Masuk ke ScreenScraper untuk menambahkannya sebagai sumber cadangan.',
   AppLocale.scraperLoginToScreenscraper: 'Masuk ke ScreenScraper',
-  AppLocale.scraperSubtitleBoth:
-      'Unduh metadata game dari RomM, dengan ScreenScraper untuk yang tidak ada di RomM',
+  AppLocale.scraperSubtitleBoth: 'Unduh metadata game dari RomM, dengan ScreenScraper untuk yang tidak ada di RomM',
   AppLocale.scraperSubtitleRomm: 'Unduh metadata game dari RomM',
 };

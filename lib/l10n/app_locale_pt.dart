@@ -1840,27 +1840,24 @@ const Map<String, dynamic> appLocalePt = {
   AppLocale.scrapeCompletedFromRomm: 'Scraping realizado a partir do RomM',
   AppLocale.scrapeCompletedFromScreenscraper:
       'Scraping realizado a partir do ScreenScraper',
-  AppLocale.scrapeCompletedFallback:
-      'O RomM não tinha nada para este jogo; scraping realizado a partir do ScreenScraper',
+  AppLocale.scrapeCompletedFallback: 'O RomM não tinha nada para este jogo; scraping realizado a partir do ScreenScraper',
   AppLocale.metadataRommOnly: 'Fazer scraping só do RomM',
   AppLocale.metadataRommOnlyDesc: 'O RomM está conectado, então você pode fazer scraping só dele. Conecte um provedor depois para completar o que o RomM não tiver.',
-  AppLocale.scrapeCompletedFromNeoAssets: 'Scraping realizado a partir do NeoAssets',
+  AppLocale.scrapeCompletedFromNeoAssets:
+      'Scraping realizado a partir do NeoAssets',
   AppLocale.scrapeCompletedFallbackNeoAssets: 'O RomM não tinha nada para este jogo; scraping realizado a partir do NeoAssets',
   AppLocale.scrapeFailedWithReason: 'Falha no scraping: {reason}',
-  AppLocale.scrapeNoSourceForGame:
-      "O RomM não tem dados deste jogo e você não está conectado ao ScreenScraper. Vincule o jogo ao RomM ou entre no ScreenScraper.",
-  AppLocale.scrapeRommUnreachable:
-      "Não foi possível conectar ao RomM e você não está conectado ao ScreenScraper. Verifique a conexão com o RomM ou entre no ScreenScraper.",
+  AppLocale.scrapeNoSourceForGame: "O RomM não tem dados deste jogo e você não está conectado ao ScreenScraper. Vincule o jogo ao RomM ou entre no ScreenScraper.",
+  AppLocale.scrapeRommUnreachable: "Não foi possível conectar ao RomM e você não está conectado ao ScreenScraper. Verifique a conexão com o RomM ou entre no ScreenScraper.",
   AppLocale.scrapeCompletedRommUnreachable:
       "RomM inacessível; obtido do ScreenScraper",
-  AppLocale.scrapeCompletedRommUnreachableNeoAssets: "RomM inacessível; obtido do NeoAssets",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets:
+      "RomM inacessível; obtido do NeoAssets",
   AppLocale.scrapeSummaryRommUnavailable: "RomM inacessível para: {count}",
-  AppLocale.scrapeStoppedRommUnreachable:
-      "Scraping interrompido: não foi possível conectar ao servidor do RomM. Os jogos já obtidos foram mantidos.",
+  AppLocale.scrapeStoppedRommUnreachable: "Scraping interrompido: não foi possível conectar ao servidor do RomM. Os jogos já obtidos foram mantidos.",
   AppLocale.scrapingProgressSources:
       "RomM {romm} · ScreenScraper {screenscraper}",
-  AppLocale.scrapeBulkRommFirstStarted:
-      "Scraping: primeiro o RomM, depois o ScreenScraper para os jogos que o RomM não tem",
+  AppLocale.scrapeBulkRommFirstStarted: "Scraping: primeiro o RomM, depois o ScreenScraper para os jogos que o RomM não tem",
   AppLocale.metadataSourceLabel: "Fonte dos metadados: {source}",
   AppLocale.metadataSourceRomm: "RomM",
   AppLocale.metadataSourceScreenscraper: "ScreenScraper",
@@ -1871,12 +1868,9 @@ const Map<String, dynamic> appLocalePt = {
   AppLocale.scrapeSummaryFromScreenscraper: 'Do ScreenScraper: {count}',
   AppLocale.scrapeBulkRommOnlyStarted:
       'Scraping apenas do RomM; o ScreenScraper não está configurado',
-  AppLocale.scrapeBulkNoSourceAvailable:
-      'Faça login no ScreenScraper ou conecte o RomM antes de iniciar o scraping',
-  AppLocale.scraperScreenscraperOptional:
-      'O RomM está conectado e é usado primeiro para scraping. Entre no ScreenScraper para adicioná-lo como fonte de reserva.',
+  AppLocale.scrapeBulkNoSourceAvailable: 'Faça login no ScreenScraper ou conecte o RomM antes de iniciar o scraping',
+  AppLocale.scraperScreenscraperOptional: 'O RomM está conectado e é usado primeiro para scraping. Entre no ScreenScraper para adicioná-lo como fonte de reserva.',
   AppLocale.scraperLoginToScreenscraper: 'Entrar no ScreenScraper',
-  AppLocale.scraperSubtitleBoth:
-      'Baixar metadados dos jogos do RomM, com o ScreenScraper para o que faltar no RomM',
+  AppLocale.scraperSubtitleBoth: 'Baixar metadados dos jogos do RomM, com o ScreenScraper para o que faltar no RomM',
   AppLocale.scraperSubtitleRomm: 'Baixar metadados dos jogos do RomM',
 };
