@@ -69,6 +69,7 @@ Map<String, dynamic> _detail(int romId) => {
   'fs_extension': 'sfc',
   'platform_id': 1,
   'platform_slug': 'snes',
+  'is_identified': true,
   'summary': 'A game.',
   'metadatum': const {
     'genres': ['RPG'],
