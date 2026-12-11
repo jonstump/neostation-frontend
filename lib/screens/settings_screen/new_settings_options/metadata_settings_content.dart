@@ -56,6 +56,15 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
 
   int get _chooserCount => _rommOnlyOffered ? 3 : 2;
 
+  /// The chooser cursor kept within the options shown: when RomM disconnects
+  /// with its row selected, the row goes and the cursor lands on the last
+  /// provider instead of an option that is no longer there.
+  int get _cursor => _choice.clamp(0, _chooserCount - 1);
+
+  /// Whether the ScreenScraper page was opened from the RomM-only row, with
+  /// no ScreenScraper session behind it.
+  bool _rommOnly = false;
+
   @override
   void initState() {
     super.initState();
@@ -109,7 +118,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
 
   /// Returns true when focus should go back to the category menu.
   bool navigateLeft() => switch (_mode) {
-    _Mode.chooser => _choice == 0 || !_moveChoice(-1),
+    _Mode.chooser => _cursor == 0 || !_moveChoice(-1),
     _Mode.neoAssets => _neoAssetsKey.currentState?.navigateLeft() ?? true,
     _Mode.screenScraper =>
       _screenScraperKey.currentState?.navigateLeft() ?? true,
@@ -139,12 +148,12 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
   void selectItem() {
     switch (_mode) {
       case _Mode.chooser:
-        if (_choice == 2 && _rommOnlyOffered) {
+        if (_cursor == 2) {
           _openRommOnly();
           return;
         }
         _choose(
-          _choice == 0
+          _cursor == 0
               ? MetadataProviderKind.neoAssets
               : MetadataProviderKind.screenScraper,
         );
@@ -158,8 +167,8 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
   }
 
   bool _moveChoice(int delta) {
-    final next = (_choice + delta).clamp(0, _chooserCount - 1);
-    if (next == _choice) return false;
+    final next = (_cursor + delta).clamp(0, _chooserCount - 1);
+    if (next == _cursor) return false;
     setState(() => _choice = next);
     return true;
   }
@@ -203,6 +212,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
   void _openRommOnly() {
     setState(() {
       _choice = 2;
+      _rommOnly = true;
       _mode = _Mode.screenScraper;
     });
   }
@@ -245,6 +255,15 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
       case _Mode.loading:
         return const Center(child: CircularProgressIndicator());
       case _Mode.screenScraper:
+        // Opened for RomM alone and RomM has gone: back to whatever the
+        // stored sessions say (the chooser, or a ScreenScraper sign-in made
+        // from this page meanwhile).
+        if (_rommOnly && !context.watch<RommProvider>().isConnected) {
+          _rommOnly = false;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _resolveMode();
+          });
+        }
         return ScreenScraperSettingsContent(
           key: _screenScraperKey,
           isContentFocused: widget.isContentFocused,
@@ -305,7 +324,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
                 Expanded(
                   flex: 1,
                   child: _ProviderCard(
-                    focused: widget.isContentFocused && _choice == 0,
+                    focused: widget.isContentFocused && _cursor == 0,
                     recommended: true,
                     accent: NeoAssetsBrand.accent(context),
                     logo: const NeoAssetsBadge(size: 34),
@@ -319,7 +338,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
                 Expanded(
                   flex: 1,
                   child: _ProviderCard(
-                    focused: widget.isContentFocused && _choice == 1,
+                    focused: widget.isContentFocused && _cursor == 1,
                     recommended: false,
                     accent: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                     logo: _ScreenScraperBadge(color: muted),
@@ -337,7 +356,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
           if (context.watch<RommProvider>().isConnected) ...[
             SizedBox(height: 8.r),
             _RommOnlyRow(
-              focused: widget.isContentFocused && _choice == 2,
+              focused: widget.isContentFocused && _cursor == 2,
               onTap: _openRommOnly,
             ),
           ],
