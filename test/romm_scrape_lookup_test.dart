@@ -56,6 +56,7 @@ Map<String, dynamic> romJson(int id, String name, String fsName) {
     'fs_extension': dot > 0 ? fsName.substring(dot + 1) : '',
     'platform_id': 1,
     'platform_slug': 'snes',
+    'is_identified': true,
     'summary': 'About $name.',
     'metadatum': const {
       'genres': ['RPG'],
@@ -551,7 +552,6 @@ void main() {
         },
         'snes',
         source: MetadataSource.screenscraper,
-        mode: MetadataWriteMode.replace,
       );
       final step = (await provider.bulkScrapeStep(media))!;
 

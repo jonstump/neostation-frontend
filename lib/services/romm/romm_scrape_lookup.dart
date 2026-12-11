@@ -82,11 +82,7 @@ class RommScrapeLookup {
   /// Catalog loads started, one per system at most. Test seam.
   int catalogLoads = 0;
 
-  RommScrapeLookup({
-    required RommCatalogLoader loadCatalog,
-    required RommCandidateSearch search,
-  }) : _loadCatalog = loadCatalog,
-       _search = search;
+  RommScrapeLookup({required this._loadCatalog, required this._search});
 
   /// Looks [filename] up in [system]'s catalog, loading it on first use.
   Future<RommScrapeLookupResult> findInCatalog(
