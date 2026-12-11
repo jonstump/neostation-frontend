@@ -1658,4 +1658,42 @@ const Map<String, dynamic> appLocaleZh = {
   AppLocale.rommSystemFetchFailedToStart: '无法获取 {system} 的 RomM 元数据：{error}',
   AppLocale.rommSystemFetchServerStop:
       '提前停止：RomM 服务器已停止响应或要求降低请求频率。已获取的游戏会保留其元数据。',
+  AppLocale.scrapeFetchingFromRomm: '正在从 RomM 获取元数据…',
+  AppLocale.scrapeCompletedFromRomm: '已从 RomM 抓取',
+  AppLocale.scrapeCompletedFromScreenscraper: '已从 ScreenScraper 抓取',
+  AppLocale.scrapeCompletedFallback: 'RomM 中没有此游戏的数据；已从 ScreenScraper 抓取',
+  AppLocale.metadataRommOnly: '仅从 RomM 抓取',
+  AppLocale.metadataRommOnlyDesc:
+      '已连接 RomM，可以仅从 RomM 抓取。之后可连接一个提供方来补全 RomM 中没有的数据。',
+  AppLocale.scrapeCompletedFromNeoAssets: '已从 NeoAssets 抓取',
+  AppLocale.scrapeCompletedFallbackNeoAssets: 'RomM 中没有此游戏的数据；已从 NeoAssets 抓取',
+  AppLocale.scrapeFailedWithReason: '抓取失败：{reason}',
+  AppLocale.scrapeNoSourceForGame:
+      "RomM 中没有这款游戏的数据，且尚未登录 ScreenScraper。请将游戏关联到 RomM，或登录 ScreenScraper。",
+  AppLocale.scrapeRommUnreachable:
+      "无法连接 RomM，且尚未登录 ScreenScraper。请检查 RomM 连接，或登录 ScreenScraper。",
+  AppLocale.scrapeCompletedRommUnreachable: "无法连接 RomM；已从 ScreenScraper 获取",
+  AppLocale.scrapeCompletedRommUnreachableNeoAssets:
+      "无法连接 RomM；已从 NeoAssets 获取",
+  AppLocale.scrapeSummaryRommUnavailable: "无法连接 RomM 的游戏：{count}",
+  AppLocale.scrapeStoppedRommUnreachable: "已停止抓取：无法连接 RomM 服务器。已抓取的游戏已保留。",
+  AppLocale.scrapingProgressSources:
+      "RomM {romm} · ScreenScraper {screenscraper}",
+  AppLocale.scrapeBulkRommFirstStarted:
+      "抓取：优先使用 RomM，RomM 没有的游戏使用 ScreenScraper",
+  AppLocale.metadataSourceLabel: "元数据来源：{source}",
+  AppLocale.metadataSourceRomm: "RomM",
+  AppLocale.metadataSourceScreenscraper: "ScreenScraper",
+  AppLocale.metadataSourceEsde: "ES-DE",
+  AppLocale.metadataSourceSteam: "Steam",
+  AppLocale.metadataSourceManual: "手动编辑",
+  AppLocale.scrapeSummaryFromRomm: '来自 RomM：{count}',
+  AppLocale.scrapeSummaryFromScreenscraper: '来自 ScreenScraper：{count}',
+  AppLocale.scrapeBulkRommOnlyStarted: '仅从 RomM 抓取；尚未设置 ScreenScraper',
+  AppLocale.scrapeBulkNoSourceAvailable: '开始抓取前请先登录 ScreenScraper 或连接 RomM',
+  AppLocale.scraperScreenscraperOptional:
+      '已连接 RomM，抓取时会优先使用。登录 ScreenScraper 可将其作为备用来源。',
+  AppLocale.scraperLoginToScreenscraper: '登录 ScreenScraper',
+  AppLocale.scraperSubtitleBoth: '从 RomM 下载游戏元数据，RomM 缺少的部分由 ScreenScraper 补充',
+  AppLocale.scraperSubtitleRomm: '从 RomM 下载游戏元数据',
 };

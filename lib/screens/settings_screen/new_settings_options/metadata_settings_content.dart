@@ -3,11 +3,13 @@ import 'package:flutter_localization/flutter_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:neostation/l10n/app_locale.dart';
+import 'package:neostation/providers/romm_provider.dart';
 import 'package:neostation/services/metadata_provider_service.dart';
 import 'package:neostation/services/neoassets_scraper/neoassets_scrape_service.dart';
 import 'package:neostation/services/sfx_service.dart';
 import 'package:neostation/widgets/confirm_action_dialog.dart';
 import 'package:neostation/widgets/custom_notification.dart';
+import 'package:provider/provider.dart';
 
 import 'neoassets/neoassets_brand.dart';
 import 'neoassets/neoassets_login_dialog.dart';
@@ -21,7 +23,10 @@ import 'settings_title.dart';
 ///
 /// Only one provider holds a session at a time. Signed out of both, the page
 /// is a chooser comparing the two; signed in, it hosts that provider's own
-/// page (the ScreenScraper one unchanged) and hands it the gamepad.
+/// page (the ScreenScraper one unchanged) and hands it the gamepad. With a
+/// RomM server connected the chooser also offers scraping from RomM alone,
+/// which opens the ScreenScraper page without a ScreenScraper account: RomM
+/// is the source there, and the page offers the sign-in as a fallback.
 class MetadataSettingsContent extends StatefulWidget {
   final bool isContentFocused;
 
@@ -41,8 +46,15 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
 
   _Mode _mode = _Mode.loading;
 
-  /// Chooser cursor: 0 NeoAssets, 1 ScreenScraper.
+  /// Chooser cursor: 0 NeoAssets, 1 ScreenScraper, 2 RomM only (offered
+  /// while a RomM server is connected).
   int _choice = 0;
+
+  /// Whether the chooser offers scraping from RomM alone.
+  // Governing: ADR-0006, SPEC-0006 (a RomM-only install can scrape)
+  bool get _rommOnlyOffered => context.read<RommProvider>().isConnected;
+
+  int get _chooserCount => _rommOnlyOffered ? 3 : 2;
 
   @override
   void initState() {
@@ -74,7 +86,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
 
   int getItemCount() => switch (_mode) {
     _Mode.loading => 0,
-    _Mode.chooser => 2,
+    _Mode.chooser => _chooserCount,
     _Mode.neoAssets => _neoAssetsKey.currentState?.getItemCount() ?? 0,
     _Mode.screenScraper => _screenScraperKey.currentState?.getItemCount() ?? 0,
   };
@@ -127,6 +139,10 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
   void selectItem() {
     switch (_mode) {
       case _Mode.chooser:
+        if (_choice == 2 && _rommOnlyOffered) {
+          _openRommOnly();
+          return;
+        }
         _choose(
           _choice == 0
               ? MetadataProviderKind.neoAssets
@@ -142,7 +158,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
   }
 
   bool _moveChoice(int delta) {
-    final next = (_choice + delta).clamp(0, 1);
+    final next = (_choice + delta).clamp(0, _chooserCount - 1);
     if (next == _choice) return false;
     setState(() => _choice = next);
     return true;
@@ -180,6 +196,15 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
           ? _Mode.neoAssets
           : _Mode.screenScraper,
     );
+  }
+
+  /// Opens the scraping page with RomM as its only source. No session is
+  /// stored, so the next visit shows the chooser again.
+  void _openRommOnly() {
+    setState(() {
+      _choice = 2;
+      _mode = _Mode.screenScraper;
+    });
   }
 
   /// Signs out of NeoAssets after confirming, back to the chooser.
@@ -309,6 +334,13 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
               ],
             ),
           ),
+          if (context.watch<RommProvider>().isConnected) ...[
+            SizedBox(height: 8.r),
+            _RommOnlyRow(
+              focused: widget.isContentFocused && _choice == 2,
+              onTap: _openRommOnly,
+            ),
+          ],
           SizedBox(height: 8.r),
           _ComparisonTable(),
           SizedBox(height: 8.r),
@@ -325,6 +357,73 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The chooser's third option: scrape from the connected RomM server alone.
+class _RommOnlyRow extends StatelessWidget {
+  final bool focused;
+  final VoidCallback onTap;
+
+  const _RommOnlyRow({required this.focused, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final onCard = theme.colorScheme.onSurface;
+    final accent = onCard.withValues(alpha: 0.7);
+    return InkWell(
+      canRequestFocus: false,
+      borderRadius: BorderRadius.circular(14.r),
+      onTap: () {
+        SfxService().playNavSound();
+        onTap();
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        padding: EdgeInsets.all(10.r),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14.r),
+          color: theme.cardColor.withValues(alpha: 0.25),
+          border: Border.all(
+            color: focused ? accent : accent.withValues(alpha: 0.15),
+            width: focused ? 2.r : 1.r,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(Symbols.dns_rounded, size: 18.r, color: accent),
+            SizedBox(width: 10.r),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppLocale.metadataRommOnly.getString(context),
+                    style: TextStyle(
+                      fontSize: 11.r,
+                      fontWeight: FontWeight.bold,
+                      color: onCard,
+                    ),
+                  ),
+                  Text(
+                    AppLocale.metadataRommOnlyDesc.getString(context),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 8.r,
+                      color: onCard.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Symbols.chevron_right_rounded, size: 16.r, color: accent),
+          ],
+        ),
       ),
     );
   }

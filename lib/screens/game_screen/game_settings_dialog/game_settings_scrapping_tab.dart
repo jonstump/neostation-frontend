@@ -25,6 +25,8 @@ import 'package:neostation/utils/romm_fetch_metadata_message.dart';
 import 'package:neostation/screens/game_screen/game_settings_dialog/romm_fetch_mode_dialog.dart';
 import 'package:neostation/utils/artwork_cache.dart';
 import 'package:neostation/utils/atomic_file_writer.dart';
+import 'package:neostation/utils/metadata_source_label.dart';
+import 'package:neostation/utils/scrape_result_message.dart';
 import 'package:neostation/widgets/custom_notification.dart';
 import 'package:neostation/widgets/image_file_picker.dart';
 import 'package:neostation/utils/user_data_move_guard.dart';
@@ -213,6 +215,10 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
 
   // ── Data ────────────────────────────────────────────────────────────────
 
+  /// The `AppLocale` key naming where this game's metadata came from, or null
+  /// when its row records no source (nothing is shown then).
+  String? _metadataSourceKey;
+
   Future<void> _loadMetadata() async {
     final systemId = _systemId;
     Map<String, dynamic>? row;
@@ -229,6 +235,7 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
     String field(String column, String snapshot) =>
         row == null ? snapshot : (row[column] as String?) ?? '';
     setState(() {
+      _metadataSourceKey = metadataSourceKey(row?['metadata_source']);
       _titleController.text =
           (row?['real_name'] as String?) ??
           (widget.game.name.isNotEmpty ? widget.game.name : '');
@@ -325,6 +332,13 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
   List<String> _artworkPaths() =>
       scrapedArtworkPaths(widget.game, _folder, widget.fileProvider);
 
+  static NotificationType _notificationTypeFor(ScrapeResultTone tone) =>
+      switch (tone) {
+        ScrapeResultTone.success => NotificationType.success,
+        ScrapeResultTone.info => NotificationType.info,
+        ScrapeResultTone.error => NotificationType.error,
+      };
+
   /// With [identifyAs], the ROM is first pointed at that ScreenScraper game
   /// (Identify…) and scraped from it.
   Future<void> _forceRescrape({int? identifyAs}) async {
@@ -333,6 +347,13 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
     if (refuseWhileUserDataMoves()) return;
     final romPath = widget.game.romPath;
     if (romPath == null) return;
+
+    // RomM goes first when connected; read the step before the first await
+    // so the context is still current. An Identify… scrape is a ScreenScraper
+    // correction of a wrong match and so stays ScreenScraper-only.
+    final rommStep = identifyAs == null
+        ? context.read<RommProvider>().scrapeStep(widget.fileProvider)
+        : null;
 
     setState(() {
       _isScraping = true;
@@ -376,6 +397,7 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
               romPath: romPath,
               gameName: widget.game.name,
               forceOverwrite: true,
+              rommStep: rommStep,
               onProgress: onProgress,
             );
 
@@ -385,15 +407,12 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
       GamesCarousel.evictArtworkCaches(_artworkPaths());
 
       if (mounted) {
-        // The service reports its outcome as an AppLocale key, success
-        // included, as on the games list's own scrape action.
-        final message = result['message'].toString().getString(context);
+        // The notification names the source that handled the game.
+        final message = scrapeResultMessageFor(result);
         AppNotification.showNotification(
           context,
-          message,
-          type: result['success'] == true
-              ? NotificationType.success
-              : NotificationType.error,
+          message.format((key) => key.getString(context)),
+          type: _notificationTypeFor(message.tone),
         );
       }
       if (result['success'] == true) {
@@ -813,6 +832,21 @@ class GameSettingsScrappingTabState extends State<GameSettingsScrappingTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (_metadataSourceKey != null)
+            Padding(
+              padding: EdgeInsets.only(bottom: 8.r),
+              child: Text(
+                AppLocale.metadataSourceLabel
+                    .getString(context)
+                    .replaceFirst(
+                      '{source}',
+                      _metadataSourceKey!.getString(context),
+                    ),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                ),
+              ),
+            ),
           // Force Rescrape.
           _NavRow(
             key: _itemKey(_idxRescrape),
