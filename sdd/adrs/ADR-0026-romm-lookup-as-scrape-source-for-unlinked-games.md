@@ -26,7 +26,7 @@ A second finding: the bulk run's workers are sized by the ScreenScraper account'
 * RomM must be useful for games that are *not* linked; that is the case the feature exists for.
 * No link may be required, and none is written by a scrape: linking stays its own feature with its own triggers.
 * A wrong match is worse than no match. A mismatch would put another game's description and artwork on a ROM, so only an unambiguous match is accepted and everything else falls through to the signed-in provider.
-* The matching rule stays in one place (`RommLocalMatcher`); a second, different idea of "the same game" must not appear.
+* The file-name rule stays in `RommLocalMatcher` and the scrape reuses it, so a scrape and a link never disagree about a name; the title tier is the scrape's alone.
 * The load on the user's RomM server stays bounded: the shared gate, the server guard, and the early abort from ADR-0006's follow-up all keep applying, and the lookup's own requests count toward them.
 * ScreenScraper's thread count must not cap RomM, and RomM must not raise ScreenScraper's.
 
