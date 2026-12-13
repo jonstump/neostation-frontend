@@ -17,7 +17,7 @@ requires: [SPEC-0001]
 
 ## Overview
 
-Every scrape action, per game and bulk, tries RomM first when the app is connected to a RomM server, looking the game up by name when it is not linked (ADR-0026), and falls back to ScreenScraper when RomM does not supply the game. With no RomM connection the actions behave exactly as before. A user with RomM but no ScreenScraper account can scrape from the same actions. See ADR-0006.
+Every scrape action, per game and bulk, tries RomM first when the app is connected to a RomM server, looking the game up by name when it is not linked (ADR-0026), and falls back to ScreenScraper when RomM does not supply the game. Since upstream added NeoAssets, the per-game fallback is whichever provider is signed in, ScreenScraper or NeoAssets; bulk runs try RomM first through ScreenScraper or RomM alone, not through NeoAssets (ADR-0026). With no RomM connection the actions behave exactly as before. A user with RomM but no ScreenScraper account can scrape from the same actions. See ADR-0006.
 
 The RomM part is the SPEC-0005 writer, driven through an injectable step so `ScreenScraperService` stays free of provider imports. The explicit RomM actions from SPEC-0005 (Manage tab row, per-system pass, link-confirm fill-gaps) are unchanged.
 
@@ -44,7 +44,7 @@ The system SHALL define a RomM scrape step that `RommProvider` produces when con
 
 ### Requirement: Lookup For Unlinked Games
 
-The step SHALL scrape a game that has no `app_romm_rom_map` row by looking it up in RomM, and MUST NOT write a mapping row when it does. The match MUST be unambiguous, in this order: the game's file name equals one of a RomM ROM's `RommLocalMatcher.candidateNames` under `RommLocalMatcher.normalizeName`; otherwise the game's normalized title equals the normalized title of exactly one RomM ROM on the same system. The title MUST drop the extension and any parenthesised or bracketed tags and MUST fold case, diacritics, `&` against "and", and a trailing ", The"; other punctuation is a space. A result with two or more candidates at a tier, or with no candidate, MUST be reported as not found and fall through to ScreenScraper. A bulk run MUST load each system's RomM catalog at most once for the run, shared by every worker, and MUST NOT retry a failed load; a single-game scrape MUST use one RomM search scoped to the system's platforms. Every lookup request MUST pass through the shared network gate and MUST be classified like a detail request: a timeout, socket or TLS error, `5xx` or `429` is transport-class and counts toward the server guard.
+The step SHALL scrape a game that has no `app_romm_rom_map` row by looking it up in RomM, and MUST NOT write a mapping row when it does. The match MUST be unambiguous, in this order: the game's file name equals one of a RomM ROM's `RommLocalMatcher.candidateNames` under `RommLocalMatcher.normalizeName`; otherwise the game's normalized title equals the normalized title of exactly one RomM ROM on the same system. The title MUST drop the extension and any parenthesised or bracketed tags and MUST fold case, diacritics, `&` against "and", and a trailing ", The"; other punctuation is a space. A result with two or more candidates at a tier, or with no candidate, MUST be reported as not found and fall through to the signed-in provider. A bulk run MUST load each system's RomM catalog at most once for the run, shared by every worker, and MUST NOT retry a failed load; a single-game scrape MUST use one RomM search scoped to the system's platforms. Every lookup request MUST pass through the shared network gate and MUST be classified like a detail request: a timeout, socket or TLS error, `5xx` or `429` is transport-class and counts toward the server guard.
 
 #### Scenario: Unlinked game found by name
 
@@ -59,7 +59,7 @@ The step SHALL scrape a game that has no `app_romm_rom_map` row by looking it up
 #### Scenario: Ambiguous or missing
 
 - **WHEN** two RomM ROMs share the game's normalized title, or none match
-- **THEN** the step returns not found, makes no write, and the game falls through to ScreenScraper
+- **THEN** the step returns not found, makes no write, and the game falls through to the signed-in provider
 
 #### Scenario: One catalog walk per system
 
