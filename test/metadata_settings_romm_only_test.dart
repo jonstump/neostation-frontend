@@ -142,6 +142,25 @@ void main() {
     expect(key.currentState!.navigateUp(), isTrue);
   });
 
+  testWidgets('RomM reconnecting does not put the cursor back on its row', (
+    tester,
+  ) async {
+    final romm = _FakeRomm(connected: true);
+    final key = await pumpPage(tester, romm: romm);
+
+    key.currentState!.navigateDown();
+    key.currentState!.navigateDown();
+    romm.dropConnection();
+    await tester.pump();
+    romm.reconnect();
+    await tester.pump();
+
+    expect(key.currentState!.getItemCount(), 3);
+    // On ScreenScraper's row: one step down reaches the RomM row.
+    expect(key.currentState!.navigateDown(), isTrue);
+    expect(key.currentState!.navigateDown(), isFalse);
+  });
+
   testWidgets('RomM disconnecting on the RomM-alone page returns to the '
       'chooser', (tester) async {
     final romm = _FakeRomm(connected: true);
@@ -184,6 +203,11 @@ class _FakeRomm extends RommProvider {
 
   void dropConnection() {
     connected = false;
+    notifyListeners();
+  }
+
+  void reconnect() {
+    connected = true;
     notifyListeners();
   }
 }

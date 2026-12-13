@@ -56,19 +56,52 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
 
   int get _chooserCount => _rommOnlyOffered ? 3 : 2;
 
-  /// The chooser cursor kept within the options shown: when RomM disconnects
-  /// with its row selected, the row goes and the cursor lands on the last
-  /// provider instead of an option that is no longer there.
+  /// The chooser cursor kept within the options shown. [_onRommChanged]
+  /// moves [_choice] off the RomM row when RomM disconnects; this covers the
+  /// frame in between, so an option that is gone can never be acted on.
   int get _cursor => _choice.clamp(0, _chooserCount - 1);
 
   /// Whether the ScreenScraper page was opened from the RomM-only row, with
   /// no ScreenScraper session behind it.
   bool _rommOnly = false;
 
+  /// The RomM provider this page listens to, so a disconnect is handled
+  /// outside `build`.
+  RommProvider? _romm;
+
   @override
   void initState() {
     super.initState();
     _resolveMode();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final romm = context.read<RommProvider>();
+    if (identical(romm, _romm)) return;
+    _romm?.removeListener(_onRommChanged);
+    _romm = romm..addListener(_onRommChanged);
+  }
+
+  @override
+  void dispose() {
+    _romm?.removeListener(_onRommChanged);
+    super.dispose();
+  }
+
+  /// RomM disconnecting takes the RomM-only row away. The cursor moves off it,
+  /// so a later reconnect does not put the cursor back on that row by itself,
+  /// and a page opened for RomM alone goes back to whatever the stored
+  /// sessions say: the chooser, or a ScreenScraper sign-in made from this
+  /// page meanwhile.
+  void _onRommChanged() {
+    if (!mounted || _romm?.isConnected != false) return;
+    if (_choice > 1) setState(() => _choice = 1);
+    if (_rommOnly) {
+      _rommOnly = false;
+      _resolveMode();
+    }
   }
 
   @override
@@ -200,11 +233,12 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
           : MetadataProviderKind.neoAssets,
     );
     if (!mounted) return;
-    setState(
-      () => _mode = kind == MetadataProviderKind.neoAssets
+    setState(() {
+      _rommOnly = false;
+      _mode = kind == MetadataProviderKind.neoAssets
           ? _Mode.neoAssets
-          : _Mode.screenScraper,
-    );
+          : _Mode.screenScraper;
+    });
   }
 
   /// Opens the scraping page with RomM as its only source. No session is
@@ -242,6 +276,7 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
     setState(() {
       _mode = _Mode.chooser;
       _choice = 0;
+      _rommOnly = false;
     });
   }
 
@@ -255,15 +290,6 @@ class MetadataSettingsContentState extends State<MetadataSettingsContent> {
       case _Mode.loading:
         return const Center(child: CircularProgressIndicator());
       case _Mode.screenScraper:
-        // Opened for RomM alone and RomM has gone: back to whatever the
-        // stored sessions say (the chooser, or a ScreenScraper sign-in made
-        // from this page meanwhile).
-        if (_rommOnly && !context.watch<RommProvider>().isConnected) {
-          _rommOnly = false;
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) _resolveMode();
-          });
-        }
         return ScreenScraperSettingsContent(
           key: _screenScraperKey,
           isContentFocused: widget.isContentFocused,
